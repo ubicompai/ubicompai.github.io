@@ -1,0 +1,20 @@
+[
+    {
+        "id": "jyun",
+        "name": "Jaeseok Yun",
+        "position": "Associate Professor",
+        "research": [
+            "Computer Vision",
+            "Robotics"
+        ]
+    },
+    {
+        "id": "student01",
+        "name": "Student A",
+        "position": "Ph.D. Student",
+        "research": [
+            "3D Object Detection",
+            "Sensor Fusion"
+        ]
+    }
+]

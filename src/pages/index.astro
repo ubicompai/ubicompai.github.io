@@ -1,0 +1,27 @@
+
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../data/site.json';
+---
+
+<BaseLayout title="Home">
+
+    <section>
+        <h1>{site.name}</h1>
+
+        <h2>{site.university}</h2>
+
+        <p>{site.description}</p>
+    </section>
+
+    <section>
+        <h2>Research Areas</h2>
+
+        <ul>
+            <li>Computer Vision</li>
+            <li>Robotics</li>
+            <li>AI Applications</li>
+        </ul>
+    </section>
+
+</BaseLayout>

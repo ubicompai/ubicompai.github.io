@@ -1,0 +1,31 @@
+
+---
+import site from '../data/site.json';
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="site-header">
+    <div class="container header-inner">
+
+        <a href="/" class="site-brand">
+            {site.name}
+        </a>
+
+        <nav aria-label="Main navigation">
+            {site.navigation.map(item => (
+                <a
+                    href={item.href}
+                    aria-current={
+                        currentPath === item.href
+                            ? 'page'
+                            : undefined
+                    }
+                >
+                    {item.label}
+                </a>
+            ))}
+        </nav>
+
+    </div>
+</header>

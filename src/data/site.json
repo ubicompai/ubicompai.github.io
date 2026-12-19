@@ -1,0 +1,36 @@
+{
+    "name": "UbiComp Lab",
+    "university": "Soonchunhyang University",
+    "department": "Department of Internet of Things",
+    "description": "Research in Computer Vision, Robotics, and AI Applications.",
+    "navigation": [
+        {
+            "label": "Home",
+            "href": "/"
+        },
+        {
+            "label": "Research",
+            "href": "/research/"
+        },
+        {
+            "label": "Members",
+            "href": "/members/"
+        },
+        {
+            "label": "Publications",
+            "href": "/publications/"
+        },
+        {
+            "label": "Projects",
+            "href": "/projects/"
+        },
+        {
+            "label": "News",
+            "href": "/news/"
+        },
+        {
+            "label": "Contact",
+            "href": "/contact/"
+        }
+    ]
+}

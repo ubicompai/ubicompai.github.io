@@ -1,0 +1,22 @@
+
+---
+import site from '../data/site.json';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+    <div class="container">
+
+        <p>
+            &copy; {year} {site.name}.
+            All rights reserved.
+        </p>
+
+        <p>
+            {site.department},
+            {site.university}
+        </p>
+
+    </div>
+</footer>
