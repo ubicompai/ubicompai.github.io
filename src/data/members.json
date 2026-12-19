@@ -16,5 +16,14 @@
             "3D Object Detection",
             "Sensor Fusion"
         ]
-    }
+    },
+    {
+        "id": "student02",
+        "name": "Student B",
+        "position": "M.S. Student",
+        "research": [
+            "On-Device AI",
+            "Computer Vision"
+        ]
+}
 ]
