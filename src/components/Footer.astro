@@ -1,15 +1,17 @@
+
 ---
 import site from "../data/site.json";
 
 import {
-    getOrganizationName
+    getOrganization
 } from "../utils/organizations";
 
-const university = getOrganizationName(
+
+const university = getOrganization(
     site.organization_id
 );
 
-const department = getOrganizationName(
+const department = getOrganization(
     site.department_id
 );
 
@@ -17,13 +19,116 @@ const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
-    <div class="container">
-        <p>
-            {department}, {university}
-        </p>
 
-        <p>
-            &copy; {year} {site.name}
-        </p>
+    <div class="container">
+
+        <div class="footer-main">
+
+            <div class="footer-brand">
+
+                <a href="/">
+                    {site.name}
+                </a>
+
+            </div>
+
+
+            <div class="footer-affiliation">
+
+                {
+                    department && (
+                        <p>{department.name}</p>
+                    )
+                }
+
+                {
+                    university && (
+                        <p>
+
+                            {
+                                university.website
+                                    ? (
+                                        <a href={university.website}>
+                                            {university.name}
+                                        </a>
+                                    )
+                                    : university.name
+                            }
+
+                        </p>
+                    )
+                }
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                &copy; {year} {site.name}
+            </p>
+
+        </div>
+
     </div>
+
 </footer>
+
+
+<style>
+
+    .site-footer {
+        padding-block: var(--space-8);
+
+        color: var(--color-footer-text);
+        background-color: var(--color-primary);
+
+        font-size: var(--font-size-sm);
+    }
+
+    .footer-main {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+
+        gap: var(--space-6);
+    }
+
+    .footer-brand a {
+        color: var(--color-white);
+
+        font-size: var(--font-size-xl);
+        font-weight: 600;
+    }
+
+    .footer-affiliation p {
+        margin-bottom: var(--space-1);
+    }
+
+    .footer-affiliation a {
+        color: inherit;
+    }
+
+    .footer-bottom {
+        margin-top: var(--space-6);
+        padding-top: var(--space-4);
+
+        border-top:
+            1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .footer-bottom p {
+        margin: 0;
+    }
+
+    @media (max-width: 600px) {
+
+        .footer-main {
+            flex-direction: column;
+            gap: var(--space-4);
+        }
+    }
+
+</style>

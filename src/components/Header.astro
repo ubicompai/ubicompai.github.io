@@ -1,31 +1,280 @@
 
 ---
-import site from '../data/site.json';
+import site from "../data/site.json";
+
 
 const currentPath = Astro.url.pathname;
+
+
+function normalizePath(path: string): string {
+
+    return path.replace(/\/+$/, "") || "/";
+}
+
+
+function isCurrentPage(href: string): boolean {
+
+    return normalizePath(currentPath)
+        === normalizePath(href);
+}
+
+
+function isActive(href: string): boolean {
+
+    const current = normalizePath(currentPath);
+    const target = normalizePath(href);
+
+    if (target === "/") {
+
+        return current === "/"
+            || current.startsWith("/news/");
+    }
+
+    return current === target
+        || current.startsWith(`${target}/`);
+}
 ---
 
 <header class="site-header">
+
     <div class="container header-inner">
 
-        <a href="/" class="site-brand">
+        <a
+            href="/"
+            class="site-brand"
+        >
             {site.name}
         </a>
 
-        <nav aria-label="Main navigation">
-            {site.navigation.map(item => (
-                <a
-                    href={item.href}
-                    aria-current={
-                        currentPath === item.href
-                            ? 'page'
-                            : undefined
-                    }
-                >
-                    {item.label}
-                </a>
-            ))}
+
+        <!-- Desktop Navigation -->
+
+        <nav
+            class="desktop-nav"
+            aria-label="Main navigation"
+        >
+
+            {
+                site.navigation.map(item => (
+
+                    <a
+                        href={item.href}
+
+                        class:list={[
+                            "nav-link",
+                            {
+                                active: isActive(item.href)
+                            }
+                        ]}
+
+                        aria-current={
+                            isCurrentPage(item.href)
+                                ? "page"
+                                : undefined
+                        }
+                    >
+                        {item.label}
+                    </a>
+
+                ))
+            }
+
         </nav>
 
+
+        <!-- Mobile Navigation -->
+
+        <details class="mobile-menu">
+
+            <summary class="menu-toggle">
+
+                <span>Menu</span>
+
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                >
+                    <path d="M4 6h16" />
+                    <path d="M4 12h16" />
+                    <path d="M4 18h16" />
+                </svg>
+
+            </summary>
+
+            <nav
+                class="mobile-nav"
+                aria-label="Mobile navigation"
+            >
+
+                {
+                    site.navigation.map(item => (
+
+                        <a
+                            href={item.href}
+
+                            class:list={[
+                                "nav-link",
+                                {
+                                    active: isActive(item.href)
+                                }
+                            ]}
+
+                            aria-current={
+                                isCurrentPage(item.href)
+                                    ? "page"
+                                    : undefined
+                            }
+                        >
+                            {item.label}
+                        </a>
+
+                    ))
+                }
+
+            </nav>
+
+        </details>
+
     </div>
+
 </header>
+
+
+<style>
+
+    .site-header {
+        background-color: var(--color-background);
+
+        border-bottom:
+            1px solid var(--color-border);
+    }
+
+    .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        min-height: 76px;
+        gap: var(--space-6);
+    }
+
+    .site-brand {
+        color: var(--color-primary);
+
+        font-size: 1.375rem;
+        font-weight: 700;
+
+        white-space: nowrap;
+        text-decoration: none;
+    }
+
+    .site-brand:hover {
+        text-decoration: none;
+    }
+
+    .desktop-nav {
+        display: flex;
+        align-items: center;
+        gap: var(--space-6);
+    }
+
+    .nav-link {
+        display: block;
+
+        padding-block: var(--space-2);
+
+        color: var(--color-text);
+
+        font-size: var(--font-size-sm);
+        font-weight: 500;
+
+        text-decoration: none;
+
+        border-bottom: 2px solid transparent;
+    }
+
+    .nav-link:hover {
+        color: var(--color-accent);
+        text-decoration: none;
+    }
+
+    .nav-link.active {
+        color: var(--color-accent);
+
+        border-bottom-color:
+            var(--color-accent);
+    }
+
+    .mobile-menu {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+
+        color: var(--color-primary);
+
+        font-size: var(--font-size-sm);
+        font-weight: 500;
+
+        cursor: pointer;
+        list-style: none;
+    }
+
+    .menu-toggle::-webkit-details-marker {
+        display: none;
+    }
+
+    .mobile-nav {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2);
+
+        padding-block: var(--space-4);
+    }
+
+
+    @media (max-width: 900px) {
+
+        .header-inner {
+            flex-wrap: wrap;
+            min-height: 0;
+            gap: 0;
+        }
+
+        .site-brand {
+            padding-block: var(--space-4);
+        }
+
+        .desktop-nav {
+            display: none;
+        }
+
+        .mobile-menu {
+            display: block;
+        }
+
+        .mobile-menu[open] {
+            flex-basis: 100%;
+        }
+
+        .mobile-menu[open] .menu-toggle {
+            justify-content: flex-end;
+        }
+
+        .mobile-nav {
+            border-top:
+                1px solid var(--color-border);
+        }
+    }
+
+</style>
