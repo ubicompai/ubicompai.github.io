@@ -4,40 +4,297 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 
 import MembersNav from "../../components/MembersNav.astro";
 
-import { getMember } from "../../utils/members";
+import FacultyHeader from "../../components/FacultyHeader.astro";
+
+import FacultyNav from "../../components/FacultyNav.astro";
+
+import AcademicHistory from "../../components/AcademicHistory.astro";
+
+import SectionHeading from "../../components/SectionHeading.astro";
+
+import PublicationItem from "../../components/PublicationItem.astro";
+
+
+import { getFacultyProfile } from "../../utils/faculty";
+
+import { getResearch } from "../../utils/research";
 
 import {
-    getOrganizationName
+    getPublicationsByMember
+} from "../../utils/publications";
+
+import {
+    getProjectsByMember
+} from "../../utils/projects";
+
+import {
+    getAwardsByMember
+} from "../../utils/awards";
+
+import {
+    resolveOrganizationName
 } from "../../utils/organizations";
 
-import site from "../../data/site.json";
+import {
+    formatYearRange
+} from "../../utils/common";
 
 
-const professor = getMember("jy");
+// ==========================================
+// 1. Retrieve Faculty Profile
+// ==========================================
+
+const memberId = "jy";
 
 
-if (!professor) {
+const profile = getFacultyProfile(memberId);
+
+
+if (!profile) {
 
     throw new Error(
-        "Professor record 'jy' was not found."
+        `Faculty profile '${memberId}' was not found.`
     );
 }
 
 
-const department = getOrganizationName(
-    professor.organization_id
+const { member, faculty } = profile;
+
+
+// ==========================================
+// 2. Research Interests
+// ==========================================
+
+const researchAreas = member.research_ids
+
+    .map(id => getResearch(id))
+
+    .filter(area => area !== null);
+
+
+// ==========================================
+// 3. Education
+// ==========================================
+
+const educationItems = faculty.education.map(
+
+    item => ({
+
+        title: item.field
+
+            ? `${item.degree} in ${item.field}`
+
+            : item.degree,
+
+
+        organization: resolveOrganizationName(
+
+            item.organization_id,
+
+            item.organization_name
+
+        ),
+
+
+        period: formatYearRange(
+
+            item.start_year,
+
+            item.end_year
+
+        ),
+
+
+        description: item.description
+
+    })
+
 );
 
 
-const university = getOrganizationName(
-    site.organization_id
+// ==========================================
+// 4. Professional Experience
+// ==========================================
+
+const experienceItems = faculty.experience.map(
+
+    item => ({
+
+        title: item.position,
+
+
+        organization: resolveOrganizationName(
+
+            item.organization_id,
+
+            item.organization_name
+
+        ),
+
+
+        period: formatYearRange(
+
+            item.start_year,
+
+            item.end_year,
+
+            item.current
+
+        ),
+
+
+        description: item.description
+
+    })
+
 );
+
+
+// ==========================================
+// 5. Academic Activities
+// ==========================================
+
+const activityItems = faculty.activities.map(
+
+    item => ({
+
+        title: item.role,
+
+
+        organization: resolveOrganizationName(
+
+            item.organization_id,
+
+            item.organization_name
+
+        ),
+
+
+        period: formatYearRange(
+
+            item.start_year,
+
+            item.end_year,
+
+            item.current
+
+        ),
+
+
+        description: item.description
+
+    })
+
+);
+
+
+// ==========================================
+// 6. Selected Publications
+// ==========================================
+
+const publications =
+    getPublicationsByMember(memberId);
+
+
+const featuredPublications = publications.filter(
+
+    publication => publication.featured
+
+);
+
+
+const selectedPublications = (
+
+    featuredPublications.length > 0
+
+        ? featuredPublications
+
+        : publications
+
+).slice(0, 5);
+
+
+// ==========================================
+// 7. Research Projects
+// ==========================================
+
+const projects =
+    getProjectsByMember(memberId).slice(0, 5);
+
+
+// ==========================================
+// 8. Honors and Awards
+// ==========================================
+
+const awards =
+    getAwardsByMember(memberId).slice(0, 5);
+
+
+// ==========================================
+// 9. Available Profile Sections
+// ==========================================
+
+const navigation = [
+
+    {
+        id: "biography",
+        label: "Biography",
+        visible: faculty.biography.length > 0
+    },
+
+    {
+        id: "research",
+        label: "Research",
+        visible: researchAreas.length > 0
+    },
+
+    {
+        id: "education",
+        label: "Education",
+        visible: educationItems.length > 0
+    },
+
+    {
+        id: "experience",
+        label: "Experience",
+        visible: experienceItems.length > 0
+    },
+
+    {
+        id: "activities",
+        label: "Activities",
+        visible: activityItems.length > 0
+    },
+
+    {
+        id: "publications",
+        label: "Publications",
+        visible: selectedPublications.length > 0
+    },
+
+    {
+        id: "projects",
+        label: "Projects",
+        visible: projects.length > 0
+    },
+
+    {
+        id: "awards",
+        label: "Awards",
+        visible: awards.length > 0
+    }
+
+].filter(item => item.visible);
 ---
 
 <BaseLayout
-    title={professor.name}
-    description={`${professor.name} — Academic profile`}
+    title={member.name}
+    description={`${member.name} — Academic profile`}
 >
+
+    <!-- ======================================
+         1. Page Heading
+         ====================================== -->
 
     <div class="page-heading">
 
@@ -49,39 +306,462 @@ const university = getOrganizationName(
     <MembersNav />
 
 
-    <section class="section">
+    <!-- ======================================
+         2. Faculty Header
+         ====================================== -->
 
-        <h2>{professor.name}</h2>
-
-        <p>{professor.position}</p>
-
-
-        {
-            department && (
-
-                <p>{department}</p>
-
-            )
-        }
+    <FacultyHeader profile={profile} />
 
 
-        {
-            university && (
+    <!-- ======================================
+         3. Internal Navigation
+         ====================================== -->
 
-                <p>{university}</p>
-
-            )
-        }
+    <FacultyNav items={navigation} />
 
 
-        <h3>Research Interests</h3>
+    <!-- ======================================
+         4. Biography
+         ====================================== -->
 
-        <p>
+    {
+        faculty.biography.length > 0 && (
 
-            {professor.research.join(", ")}
+            <section
+                id="biography"
+                class="section profile-section"
+            >
 
-        </p>
+                <SectionHeading title="Biography" />
 
-    </section>
+
+                {
+                    faculty.biography.map(paragraph => (
+
+                        <p>{paragraph}</p>
+
+                    ))
+                }
+
+            </section>
+
+        )
+    }
+
+
+    <!-- ======================================
+         5. Research Interests
+         ====================================== -->
+
+    {
+        researchAreas.length > 0 && (
+
+            <section
+                id="research"
+                class="section profile-section"
+            >
+
+                <SectionHeading
+                    title="Research Interests"
+                />
+
+
+                <div class="grid grid-3">
+
+                    {
+                        researchAreas.map(area => (
+
+                            <article class="card research-summary">
+
+                                <h3>{area.name}</h3>
+
+
+                                <p>
+
+                                    {area.topics.join(", ")}
+
+                                </p>
+
+                            </article>
+
+                        ))
+                    }
+
+                </div>
+
+
+                <a
+                    href="/research/"
+                    class="section-more"
+                >
+
+                    View laboratory research →
+
+                </a>
+
+            </section>
+
+        )
+    }
+
+
+    <!-- ======================================
+         6. Education
+         ====================================== -->
+
+    {
+        educationItems.length > 0 && (
+
+            <section
+                id="education"
+                class="section profile-section"
+            >
+
+                <SectionHeading title="Education" />
+
+
+                <AcademicHistory
+                    items={educationItems}
+                />
+
+            </section>
+
+        )
+    }
+
+
+    <!-- ======================================
+         7. Professional Experience
+         ====================================== -->
+
+    {
+        experienceItems.length > 0 && (
+
+            <section
+                id="experience"
+                class="section profile-section"
+            >
+
+                <SectionHeading
+                    title="Professional Experience"
+                />
+
+
+                <AcademicHistory
+                    items={experienceItems}
+                />
+
+            </section>
+
+        )
+    }
+
+
+    <!-- ======================================
+         8. Academic Activities
+         ====================================== -->
+
+    {
+        activityItems.length > 0 && (
+
+            <section
+                id="activities"
+                class="section profile-section"
+            >
+
+                <SectionHeading
+                    title="Academic Activities"
+                />
+
+
+                <AcademicHistory
+                    items={activityItems}
+                />
+
+            </section>
+
+        )
+    }
+
+
+    <!-- ======================================
+         9. Selected Publications
+         ====================================== -->
+
+    {
+        selectedPublications.length > 0 && (
+
+            <section
+                id="publications"
+                class="section profile-section"
+            >
+
+                <SectionHeading
+                    title={
+                        featuredPublications.length > 0
+
+                            ? "Selected Publications"
+
+                            : "Recent Publications"
+                    }
+                />
+
+
+                <div class="publication-list">
+
+                    {
+                        selectedPublications.map(
+                            publication => (
+
+                                <PublicationItem
+
+                                    publication={publication}
+
+                                    highlightMemberId={memberId}
+
+                                />
+
+                            )
+                        )
+                    }
+
+                </div>
+
+
+                <a
+                    href="/publications/"
+                    class="section-more"
+                >
+
+                    View laboratory publications →
+
+                </a>
+
+            </section>
+
+        )
+    }
+
+
+    <!-- ======================================
+         10. Research Projects
+         ====================================== -->
+
+    {
+        projects.length > 0 && (
+
+            <section
+                id="projects"
+                class="section profile-section"
+            >
+
+                <SectionHeading
+                    title="Research Projects"
+                />
+
+
+                <div class="item-list">
+
+                    {
+                        projects.map(project => {
+
+                            const participation =
+                                project.participants.find(
+
+                                    item =>
+                                        item.member_id === memberId
+
+                                );
+
+
+                            const role =
+                                participation?.role
+                                    .split("-")
+                                    .map(word =>
+                                        word.charAt(0).toUpperCase()
+                                        + word.slice(1)
+                                    )
+                                    .join(" ");
+
+
+                            return (
+
+                                <article class="list-item">
+
+                                    <h3 class="summary-title">
+
+                                        {project.title}
+
+                                    </h3>
+
+
+                                    <p class="summary-meta">
+
+                                        {
+                                            project.start_date
+                                                .slice(0, 4)
+                                        }
+
+                                        –
+
+                                        {
+                                            project.end_date
+                                                .slice(0, 4)
+                                        }
+
+
+                                        {
+                                            role && ` · ${role}`
+                                        }
+
+                                    </p>
+
+                                </article>
+
+                            );
+
+                        })
+                    }
+
+                </div>
+
+
+                <a
+                    href="/projects/"
+                    class="section-more"
+                >
+
+                    View laboratory projects →
+
+                </a>
+
+            </section>
+
+        )
+    }
+
+
+    <!-- ======================================
+         11. Honors and Awards
+         ====================================== -->
+
+    {
+        awards.length > 0 && (
+
+            <section
+                id="awards"
+                class="section profile-section"
+            >
+
+                <SectionHeading
+                    title="Honors and Awards"
+                />
+
+
+                <div class="item-list">
+
+                    {
+                        awards.map(award => (
+
+                            <article class="list-item">
+
+                                <h3 class="summary-title">
+
+                                    {award.title}
+
+                                </h3>
+
+
+                                <p class="summary-meta">
+
+                                    {award.date.slice(0, 4)}
+
+                                    {
+                                        award.event
+                                            && ` · ${award.event}`
+                                    }
+
+                                </p>
+
+                            </article>
+
+                        ))
+                    }
+
+                </div>
+
+
+                <a
+                    href="/awards/"
+                    class="section-more"
+                >
+
+                    View laboratory awards →
+
+                </a>
+
+            </section>
+
+        )
+    }
 
 </BaseLayout>
+
+
+<style>
+
+    .profile-section {
+        scroll-margin-top: var(--space-8);
+
+        padding-bottom: var(--space-8);
+
+        border-bottom:
+            1px solid var(--color-border);
+    }
+
+
+    .profile-section:last-child {
+        padding-bottom: 0;
+
+        border-bottom: none;
+    }
+
+
+    .research-summary h3 {
+        font-size: var(--font-size-base);
+    }
+
+
+    .research-summary p {
+        color: var(--color-muted);
+
+        font-size: var(--font-size-sm);
+    }
+
+
+    .summary-title {
+        margin-bottom: var(--space-1);
+
+        font-size: var(--font-size-base);
+    }
+
+
+    .summary-meta {
+        margin-bottom: 0;
+
+        color: var(--color-muted);
+
+        font-size: var(--font-size-sm);
+    }
+
+
+    .section-more {
+        display: inline-block;
+
+        margin-top: var(--space-4);
+
+        font-size: var(--font-size-sm);
+        font-weight: 500;
+    }
+
+</style>

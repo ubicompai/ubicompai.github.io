@@ -1,0 +1,498 @@
+
+---
+import type {
+    FacultyProfile
+} from "../utils/faculty";
+
+import {
+    getOrganization,
+    getOrganizationHierarchy
+} from "../utils/organizations";
+
+
+interface Props {
+
+    profile: FacultyProfile;
+}
+
+
+const { profile } = Astro.props;
+
+const { member, faculty } = profile;
+
+
+const department = getOrganization(
+    member.organization_id
+);
+
+
+const hierarchy = getOrganizationHierarchy(
+    member.organization_id
+);
+
+
+const university = hierarchy.find(
+    organization => organization.type === "university"
+);
+
+
+const displayName = faculty.degree
+
+    ? `${member.name}, ${faculty.degree}`
+
+    : member.name;
+
+
+const externalLinks = [
+
+    {
+        label: "Homepage",
+        url: member.links?.homepage
+    },
+
+    {
+        label: "Google Scholar",
+        url: member.links?.google_scholar
+    },
+
+    {
+        label: "ORCID",
+        url: member.links?.orcid
+    },
+
+    {
+        label: "GitHub",
+        url: member.links?.github
+    }
+
+].filter(link => Boolean(link.url));
+---
+
+<section
+    class="faculty-header section"
+    aria-label="Faculty profile"
+>
+
+    <!-- ======================================
+         1. Photograph and CV
+         ====================================== -->
+
+    <div class="faculty-visual">
+
+        <div class="faculty-photo">
+
+            {
+                member.photo
+
+                    ? (
+
+                        <img
+                            src={member.photo}
+                            alt={member.name}
+                            width="600"
+                            height="800"
+                        />
+
+                    )
+
+                    : (
+
+                        <div
+                            class="photo-placeholder"
+                            aria-hidden="true"
+                        >
+
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 120 120"
+                                fill="currentColor"
+                            >
+
+                                <circle
+                                    cx="60"
+                                    cy="38"
+                                    r="22"
+                                />
+
+                                <path
+                                    d="M16 110 V100
+                                       C16 50 104 50 104 100
+                                       V110 Z"
+                                />
+
+                            </svg>
+
+                        </div>
+
+                    )
+            }
+
+        </div>
+
+
+        {
+            faculty.cv && (
+
+                <a
+                    href={faculty.cv}
+                    class="button button-outline cv-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+
+                    Curriculum Vitae (PDF)
+
+                </a>
+
+            )
+        }
+
+    </div>
+
+
+    <!-- ======================================
+         2. Basic Academic Information
+         ====================================== -->
+
+    <div class="faculty-information">
+
+        <h2 class="faculty-name">
+
+            {displayName}
+
+        </h2>
+
+
+        {
+            member.name_ko && (
+
+                <p class="faculty-name-ko">
+
+                    {member.name_ko}
+
+                </p>
+
+            )
+        }
+
+
+        <p class="faculty-position">
+
+            {member.position}
+
+        </p>
+
+
+        <div class="faculty-affiliation">
+
+            {
+                department && (
+
+                    <p>{department.name}</p>
+
+                )
+            }
+
+
+            {
+                university
+                && university.id !== department?.id
+                && (
+
+                    <p>{university.name}</p>
+
+                )
+            }
+
+        </div>
+
+
+        <!-- ==================================
+             3. Contact Information
+             ================================== -->
+
+        {
+            (
+                member.email
+                || faculty.phone
+                || faculty.office
+            )
+            && (
+
+                <dl class="faculty-contact">
+
+                    {
+                        member.email && (
+
+                            <div>
+
+                                <dt>Email</dt>
+
+                                <dd>
+
+                                    <a
+                                        href={`mailto:${member.email}`}
+                                    >
+
+                                        {member.email}
+
+                                    </a>
+
+                                </dd>
+
+                            </div>
+
+                        )
+                    }
+
+
+                    {
+                        faculty.phone && (
+
+                            <div>
+
+                                <dt>Phone</dt>
+
+                                <dd>{faculty.phone}</dd>
+
+                            </div>
+
+                        )
+                    }
+
+
+                    {
+                        faculty.office && (
+
+                            <div>
+
+                                <dt>Office</dt>
+
+                                <dd>{faculty.office}</dd>
+
+                            </div>
+
+                        )
+                    }
+
+                </dl>
+
+            )
+        }
+
+
+        <!-- ==================================
+             4. Academic Profile Links
+             ================================== -->
+
+        {
+            externalLinks.length > 0 && (
+
+                <div class="faculty-links">
+
+                    {
+                        externalLinks.map(link => (
+
+                            <a
+                                href={link.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+
+                                {link.label}
+
+                            </a>
+
+                        ))
+                    }
+
+                </div>
+
+            )
+        }
+
+    </div>
+
+</section>
+
+
+<style>
+
+    .faculty-header {
+        display: grid;
+
+        grid-template-columns:
+            minmax(0, 240px)
+            minmax(0, 1fr);
+
+        gap: var(--space-8);
+
+        align-items: start;
+    }
+
+
+    .faculty-visual {
+        display: flex;
+        flex-direction: column;
+
+        gap: var(--space-3);
+    }
+
+
+    .faculty-photo {
+        aspect-ratio: 3 / 4;
+
+        overflow: hidden;
+
+        background-color:
+            var(--color-surface);
+
+        border-radius: var(--radius-md);
+    }
+
+
+    .faculty-photo img {
+        width: 100%;
+        height: 100%;
+
+        object-fit: cover;
+
+        object-position: center 30%;
+    }
+
+
+    .photo-placeholder {
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+
+        width: 100%;
+        height: 100%;
+
+        color: #94a3b8;
+    }
+
+
+    .photo-placeholder svg {
+        width: 50%;
+        max-width: 120px;
+    }
+
+
+    .cv-link {
+        text-align: center;
+    }
+
+
+    .faculty-information {
+        min-width: 0;
+    }
+
+
+    .faculty-name {
+        margin-bottom: var(--space-1);
+
+        font-size: var(--font-size-h1);
+    }
+
+
+    .faculty-name-ko {
+        margin-bottom: var(--space-4);
+
+        color: var(--color-muted);
+    }
+
+
+    .faculty-position {
+        margin-bottom: var(--space-2);
+
+        font-size: var(--font-size-lg);
+        font-weight: 600;
+    }
+
+
+    .faculty-affiliation p {
+        margin-bottom: var(--space-1);
+
+        color: var(--color-muted);
+    }
+
+
+    .faculty-contact {
+        display: grid;
+
+        gap: var(--space-2);
+
+        margin:
+            var(--space-4)
+            0
+            0;
+
+        padding-top: var(--space-4);
+
+        border-top:
+            1px solid var(--color-border);
+
+        font-size: var(--font-size-sm);
+    }
+
+
+    .faculty-contact > div {
+        display: grid;
+
+        grid-template-columns:
+            65px minmax(0, 1fr);
+
+        gap: var(--space-3);
+    }
+
+
+    .faculty-contact dt {
+        color: var(--color-muted);
+
+        font-weight: 500;
+    }
+
+
+    .faculty-contact dd {
+        margin: 0;
+
+        overflow-wrap: anywhere;
+    }
+
+
+    .faculty-links {
+        display: flex;
+        flex-wrap: wrap;
+
+        gap:
+            var(--space-2)
+            var(--space-4);
+
+        margin-top: var(--space-4);
+
+        font-size: var(--font-size-sm);
+    }
+
+
+    @media (max-width: 600px) {
+
+        .faculty-header {
+
+            grid-template-columns:
+                minmax(0, 1fr);
+
+            gap: var(--space-6);
+        }
+
+
+        .faculty-visual {
+
+            width: 200px;
+            max-width: 100%;
+        }
+
+    }
+
+</style>

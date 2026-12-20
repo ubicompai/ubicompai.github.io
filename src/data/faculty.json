@@ -1,0 +1,27 @@
+
+[
+    {
+        "member_id": "jy",
+        "degree": "Ph.D.",
+        "biography": [
+            "Jaeseok Yun is an Associate Professor at Soonchunhyang University.",
+            "His research interests include Computer Vision, Robotics, and AI Applications, with an emphasis on intelligent perception, autonomous systems, and practical AI technologies."
+        ],
+        "office": null,
+        "phone": null,
+        "cv": "/documents/members/jy-cv.pdf",
+        "education": [],
+        "experience": [
+            {
+                "position": "Associate Professor",
+                "organization_id": "schu",
+                "organization_name": null,
+                "start_year": null,
+                "end_year": null,
+                "current": true,
+                "description": null
+            }
+        ],
+        "activities": []
+    }
+]

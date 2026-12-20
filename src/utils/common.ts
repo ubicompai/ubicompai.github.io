@@ -42,3 +42,49 @@ export function getYear(
 
     return Number(date.slice(0, 4));
 }
+
+
+export function formatYearRange(
+
+    startYear: number | null,
+
+    endYear: number | null,
+
+    current: boolean = false
+
+): string | null {
+
+    if (current) {
+
+        return startYear
+
+            ? `${startYear}–Present`
+
+            : "Present";
+    }
+
+
+    if (startYear && endYear) {
+
+        return startYear === endYear
+
+            ? `${startYear}`
+
+            : `${startYear}–${endYear}`;
+    }
+
+
+    if (endYear) {
+
+        return `${endYear}`;
+    }
+
+
+    if (startYear) {
+
+        return `${startYear}`;
+    }
+
+
+    return null;
+}

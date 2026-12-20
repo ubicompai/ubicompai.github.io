@@ -1,0 +1,280 @@
+
+---
+import type {
+    Publication
+} from "../utils/publications";
+
+
+interface Props {
+
+    publication: Publication;
+
+    highlightMemberId?: string;
+}
+
+
+const {
+    publication,
+    highlightMemberId
+} = Astro.props;
+
+
+const doiUrl = publication.doi
+
+    ? `https://doi.org/${publication.doi}`
+
+    : null;
+
+
+const titleUrl =
+
+    publication.links?.paper
+
+    ?? doiUrl;
+
+
+const publicationDetails = [
+
+    publication.venue,
+
+    publication.volume
+        ? `vol. ${publication.volume}`
+        : null,
+
+    publication.issue
+        ? `no. ${publication.issue}`
+        : null,
+
+    publication.pages
+        ? `pp. ${publication.pages}`
+        : null,
+
+    publication.year
+
+].filter(
+    value => value !== null
+        && value !== undefined
+        && value !== ""
+).join(", ");
+
+
+const links = [
+
+    {
+        label: "Paper",
+        url: publication.links?.paper
+    },
+
+    {
+        label: "DOI",
+        url: doiUrl
+    },
+
+    {
+        label: "Code",
+        url: publication.links?.code
+    },
+
+    {
+        label: "Project",
+        url: publication.links?.project
+    }
+
+].filter(link => Boolean(link.url));
+---
+
+<article class="publication-item">
+
+    <!-- Publication Title -->
+
+    <h3 class="publication-title">
+
+        {
+            titleUrl
+
+                ? (
+
+                    <a
+                        href={titleUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+
+                        {publication.title}
+
+                    </a>
+
+                )
+
+                : publication.title
+        }
+
+    </h3>
+
+
+    <!-- Authors -->
+
+    <p class="publication-authors">
+
+        {
+            publication.authors.map(
+                (author, index) => (
+
+                    <>
+
+                        {
+                            index > 0
+                                ? ", "
+                                : ""
+                        }
+
+                        {
+                            highlightMemberId
+                            && author.member_id
+                                === highlightMemberId
+
+                                ? (
+
+                                    <strong>
+                                        {author.name}
+                                    </strong>
+
+                                )
+
+                                : (
+
+                                    <span>
+                                        {author.name}
+                                    </span>
+
+                                )
+                        }
+
+                    </>
+
+                )
+            )
+        }
+
+    </p>
+
+
+    <!-- Publication Details -->
+
+    <p class="publication-venue">
+
+        {publicationDetails}
+
+    </p>
+
+
+    <!-- External Links -->
+
+    {
+        links.length > 0 && (
+
+            <div class="publication-links">
+
+                {
+                    links.map(link => (
+
+                        <a
+                            href={link.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+
+                            {link.label}
+
+                        </a>
+
+                    ))
+                }
+
+            </div>
+
+        )
+    }
+
+</article>
+
+
+<style>
+
+    .publication-item {
+        padding-block: var(--space-4);
+
+        border-bottom:
+            1px solid var(--color-border);
+    }
+
+
+    .publication-item:first-child {
+        padding-top: 0;
+    }
+
+
+    .publication-item:last-child {
+        padding-bottom: 0;
+
+        border-bottom: none;
+    }
+
+
+    .publication-title {
+        margin-bottom: var(--space-2);
+
+        font-size: var(--font-size-base);
+        font-weight: 600;
+    }
+
+
+    .publication-authors {
+        margin-bottom: var(--space-1);
+
+        font-size: var(--font-size-sm);
+    }
+
+
+    .publication-venue {
+        margin-bottom: 0;
+
+        color: var(--color-muted);
+
+        font-size: var(--font-size-sm);
+        font-style: italic;
+    }
+
+
+    .publication-links {
+        display: flex;
+        flex-wrap: wrap;
+
+        gap: var(--space-2);
+
+        margin-top: var(--space-3);
+    }
+
+
+    .publication-links a {
+        padding:
+            var(--space-1)
+            var(--space-2);
+
+        border:
+            1px solid var(--color-border);
+
+        border-radius: var(--radius-sm);
+
+        font-size: var(--font-size-xs);
+    }
+
+
+    .publication-links a:hover {
+        background-color:
+            var(--color-surface);
+
+        text-decoration: none;
+    }
+
+</style>
