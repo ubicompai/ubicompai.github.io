@@ -1,0 +1,52 @@
+---
+import {
+    getOrganizationName,
+    getOrganizationHierarchy
+} from "../utils/organizations";
+
+import {
+    getMember,
+    getActiveMembers
+} from "../utils/members";
+
+import {
+    getResearchAreas
+} from "../utils/research";
+
+import {
+    getPublicationsByMember
+} from "../utils/publications";
+
+
+const results = {
+    university: getOrganizationName("schu"),
+
+    department: getOrganizationName("schu-aiot"),
+
+    hierarchy: getOrganizationHierarchy("schu-aiot")
+        .map(organization => organization.name),
+
+    professor: getMember("jy"),
+
+    activeMembers: getActiveMembers()
+        .map(member => member.name),
+
+    researchAreas: getResearchAreas()
+        .map(area => area.name),
+
+    publications: getPublicationsByMember("jy")
+        .map(publication => publication.title)
+};
+---
+
+<html lang="en">
+    <head>
+        <title>Data Utility Test</title>
+    </head>
+
+    <body>
+        <h1>Data Utility Test</h1>
+
+        <pre>{JSON.stringify(results, null, 4)}</pre>
+    </body>
+</html>

@@ -1,26 +1,13 @@
-import site from "../data/site.json";
 import organizations from "../data/organizations.json";
 
-interface Organization {
-    id: string;
-    name: string;
-    name_ko?: string | null;
-    short_name?: string | null;
-    website?: string | null;
-    logo?: string | null;
-}
 
-const files = import.meta.glob<Organization[]>(
-    "../data/organizations.json",
-    {
-        eager: true,
-        import: "default"
-    }
-);
+export type Organization = (typeof organizations)[number];
+
 
 export function getOrganization(
     id: string | null | undefined
-) {
+): Organization | null {
+
     if (!id) {
         return null;
     }
@@ -30,15 +17,6 @@ export function getOrganization(
     ) ?? null;
 }
 
-export function resolveOrganizationName(
-    id: string | null | undefined,
-    fallback: string | null | undefined
-): string | null {
-
-    const organization = getOrganization(id);
-
-    return organization?.name ?? fallback ?? null;
-}
 
 export function getOrganizationName(
     id: string | null | undefined
@@ -47,23 +25,30 @@ export function getOrganizationName(
     return getOrganization(id)?.name ?? null;
 }
 
+
+export function resolveOrganizationName(
+    id: string | null | undefined,
+    fallback: string | null | undefined = null
+): string | null {
+
+    return getOrganizationName(id) ?? fallback ?? null;
+}
+
+
 export function getOrganizationHierarchy(
     id: string | null | undefined
-) {
-    const hierarchy: typeof organizations = [];
+): Organization[] {
+
+    const hierarchy: Organization[] = [];
     const visited = new Set<string>();
 
     let current = getOrganization(id);
 
-    while (current) {
-        if (visited.has(current.id)) {
-            throw new Error(
-                `Circular organization hierarchy: ${current.id}`
-            );
-        }
+    while (current && !visited.has(current.id)) {
+
+        hierarchy.unshift(current);
 
         visited.add(current.id);
-        hierarchy.push(current);
 
         current = getOrganization(current.parent_id);
     }

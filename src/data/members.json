@@ -8,7 +8,7 @@
         "status": "active",
         "email": null,
         "photo": null,
-        "organization_id": "aiot",
+        "organization_id": "schu-aiot",
         "research_ids": [
             "computer-vision",
             "robotics",
@@ -38,7 +38,7 @@
         "status": "active",
         "email": null,
         "photo": null,
-        "organization_id": "aiot",
+        "organization_id": "schu-aiot",
         "research_ids": [
             "computer-vision"
         ],
@@ -65,7 +65,7 @@
         "status": "active",
         "email": null,
         "photo": null,
-        "organization_id": "aiot",
+        "organization_id": "schu-aiot",
         "research_ids": [
             "computer-vision",
             "ai-applications"

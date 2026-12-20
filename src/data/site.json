@@ -1,7 +1,7 @@
 {
     "name": "UbiComp Lab",
     "organization_id": "schu",
-    "department_id": "aiot",
+    "department_id": "schu-aiot",
     "description": "Research in Computer Vision, Robotics, and AI Applications.",
     "navigation": [
         {
