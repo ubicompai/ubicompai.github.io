@@ -7,67 +7,155 @@ interface Props {
 
     research: Research;
 
+    variant?: "compact" | "detailed";
+
     showTopics?: boolean;
 }
 
 
 const {
     research,
-    showTopics = false
+    variant = "compact",
+    showTopics = variant === "detailed"
 } = Astro.props;
 ---
 
-<article class="research-card card">
+<article
+    class:list={[
+        "research-card",
+        "card",
+        variant
+    ]}
+>
+
+    <!-- Research Image -->
 
     {
         research.image && (
-            <img
-                src={research.image}
-                alt={research.name}
-                class="research-image"
-                loading="lazy"
-            />
+
+            <div class="research-media">
+
+                <img
+                    src={research.image}
+                    alt={research.image_alt || research.name}
+                    class="research-image"
+                    loading="lazy"
+                />
+
+            </div>
+
         )
     }
 
-    <h3>{research.name}</h3>
 
-    <p class="research-description">
-        {research.description}
-    </p>
+    <!-- Research Content -->
 
-    {
-        showTopics
-        && research.topics.length > 0
-        && (
-            <ul class="research-topics">
+    <div class="research-content">
 
-                {
-                    research.topics.map(topic => (
-                        <li>{topic}</li>
-                    ))
-                }
+        <h3 id={research.id}>
+            {research.name}
+        </h3>
 
-            </ul>
-        )
-    }
+
+        <!-- Compact Description -->
+
+        {
+            variant === "compact" && (
+
+                <p class="research-description">
+                    {research.description}
+                </p>
+
+            )
+        }
+
+
+        <!-- Detailed Description -->
+
+        {
+            variant === "detailed" && (
+
+                <div class="research-details">
+
+                    {
+                        research.details.length > 0
+
+                            ? research.details.map(
+                                paragraph => (
+                                    <p>{paragraph}</p>
+                                )
+                            )
+
+                            : (
+                                <p>{research.description}</p>
+                            )
+                    }
+
+                </div>
+
+            )
+        }
+
+
+        <!-- Research Topics -->
+
+        {
+            showTopics
+            && research.topics.length > 0
+            && (
+
+                <div class="research-topics">
+
+                    <h4>Research Topics</h4>
+
+                    <ul>
+
+                        {
+                            research.topics.map(topic => (
+
+                                <li>{topic}</li>
+
+                            ))
+                        }
+
+                    </ul>
+
+                </div>
+
+            )
+        }
+
+    </div>
 
 </article>
 
 
 <style>
 
+    /* ==========================================
+       Common Research Card
+       ========================================== */
+
     .research-card {
-        border-top: 3px solid var(--color-primary);
+        border-top:
+            3px solid var(--color-primary);
+    }
+
+    .research-content {
+        min-width: 0;
+    }
+
+    .research-content h3 {
+        margin-top: 0;
+        scroll-margin-top: 10px;
     }
 
     .research-image {
+        display: block;
+
         width: 100%;
 
-        aspect-ratio: 16 / 9;
         object-fit: cover;
-
-        margin-bottom: var(--space-4);
 
         border-radius: var(--radius-sm);
     }
@@ -76,14 +164,96 @@ const {
         color: var(--color-muted);
     }
 
+    .research-details p {
+        line-height: 1.8;
+    }
+
     .research-topics {
+        margin-top: var(--space-4);
+    }
+
+    .research-topics h4 {
+        margin-bottom: var(--space-2);
+
+        font-size: var(--font-size-base);
+        font-weight: 600;
+    }
+
+    .research-topics ul {
+        margin-top: 0;
         margin-bottom: 0;
+
+        padding-left: var(--space-5);
 
         font-size: var(--font-size-sm);
     }
 
     .research-topics li {
         margin-bottom: var(--space-1);
+    }
+
+    .research-content p:last-child {
+        margin-bottom: 0;
+    }
+
+
+    /* ==========================================
+       Compact Variant
+       ========================================== */
+
+    .compact .research-media {
+        margin-bottom: var(--space-4);
+    }
+
+    .compact .research-image {
+        aspect-ratio: 16 / 9;
+    }
+
+
+    /* ==========================================
+       Detailed Variant
+       ========================================== */
+
+    .detailed {
+        display: grid;
+
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: var(--space-6);
+
+        align-items: start;
+    }
+
+    .detailed:has(.research-media) {
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 2fr);
+    }
+
+    .detailed .research-image {
+        aspect-ratio: 4 / 3;
+    }
+
+    .detailed .research-content h3 {
+        font-size: var(--font-size-xl);
+    }
+
+
+    /* ==========================================
+       Responsive Design
+       ========================================== */
+
+    @media (max-width: 768px) {
+
+        .detailed:has(.research-media) {
+            grid-template-columns:
+                minmax(0, 1fr);
+        }
+
+        .detailed .research-image {
+            aspect-ratio: 16 / 9;
+        }
+
     }
 
 </style>

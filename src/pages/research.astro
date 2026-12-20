@@ -1,40 +1,99 @@
 
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+import ResearchCard from "../components/ResearchCard.astro";
+
+import {
+    getResearchAreas
+} from "../utils/research";
+
+
+// Retrieve research areas
+
+const researchAreas = getResearchAreas();
+
+
+// Page metadata
+
+const pageTitle = "Research";
+
+const pageDescription =
+    "Our research focuses on intelligent systems that perceive, understand, and interact with the physical world.";
 ---
 
-<BaseLayout title="Research">
+<BaseLayout
+    title={pageTitle}
+    description={pageDescription}
+>
 
-    <h1>Research</h1>
+    <!-- ==========================================
+         1. Page Heading
+         ========================================== -->
 
-    <section>
-        <h2>Computer Vision</h2>
+    <div class="page-heading">
 
-        <p>
-            2D and 3D object recognition,
-            visual scene understanding,
-            and multimodal perception.
-        </p>
-    </section>
+        <h1>{pageTitle}</h1>
 
-    <section>
-        <h2>Robotics</h2>
+        <p>{pageDescription}</p>
 
-        <p>
-            Autonomous systems,
-            robot perception,
-            and mobile robot control.
-        </p>
-    </section>
+    </div>
 
-    <section>
-        <h2>AI Applications</h2>
 
-        <p>
-            On-device AI,
-            ubiquitous computing,
-            and intelligent IoT services.
-        </p>
+    <!-- ==========================================
+         2. Research Areas
+         ========================================== -->
+
+    <section
+        class="section"
+        aria-label="Research areas"
+    >
+
+        {
+            researchAreas.length > 0
+
+                ? (
+
+                    <div class="research-list">
+
+                        {
+                            researchAreas.map(area => (
+
+                                <ResearchCard
+                                    research={area}
+                                    variant="detailed"
+                                />
+
+                            ))
+                        }
+
+                    </div>
+
+                )
+
+                : (
+
+                    <p class="text-muted">
+                        No research areas available yet.
+                    </p>
+
+                )
+        }
+
     </section>
 
 </BaseLayout>
+
+
+<style>
+
+    .research-list {
+        display: grid;
+
+        grid-template-columns:
+            minmax(0, 1fr);
+
+        gap: var(--space-6);
+    }
+
+</style>

@@ -1,15 +1,21 @@
+
 [
     {
         "id": "computer-vision",
         "name": "Computer Vision",
         "name_ko": "컴퓨터 비전",
         "description": "Visual perception and scene understanding.",
+        "details": [
+            "Our research in computer vision focuses on enabling intelligent systems to perceive and understand the physical world through visual and multimodal sensor data.",
+            "We investigate robust object detection, scene understanding, and multimodal perception techniques for autonomous and intelligent systems."
+        ],
         "topics": [
             "2D/3D Object Detection",
             "Visual Scene Understanding",
             "Multimodal Sensor Fusion"
         ],
-        "image": null,
+        "image": "/images/research/computer-vision.jpg",
+        "image_alt": "Representative computer vision research",
         "order": 1
     },
     {
@@ -17,12 +23,17 @@
         "name": "Robotics",
         "name_ko": "로보틱스",
         "description": "Intelligent and autonomous robotic systems.",
+        "details": [
+            "Our robotics research focuses on developing intelligent robotic systems capable of perceiving their surroundings, making decisions, and interacting with the physical environment.",
+            "We investigate perception and control technologies for autonomous systems and mobile robots."
+        ],
         "topics": [
             "Autonomous Systems",
             "Robot Perception",
             "Mobile Robot Control"
         ],
-        "image": null,
+        "image": "/images/research/robotics.jpg",
+        "image_alt": "Representative robotics research",
         "order": 2
     },
     {
@@ -30,12 +41,17 @@
         "name": "AI Applications",
         "name_ko": "AI 응용",
         "description": "Practical AI technologies and intelligent services.",
+        "details": [
+            "Our research in AI applications explores the integration of artificial intelligence into practical computing systems, connected devices, and intelligent services.",
+            "We investigate efficient AI models and computing architectures that enable intelligent applications across diverse real-world environments."
+        ],
         "topics": [
             "On-Device AI",
             "Ubiquitous Computing",
             "AIoT Services"
         ],
-        "image": null,
+        "image": "/images/research/ai-applications.jpg",
+        "image_alt": "Representative applied AI research",
         "order": 3
     }
 ]
