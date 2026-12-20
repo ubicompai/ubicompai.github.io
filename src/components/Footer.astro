@@ -1,22 +1,29 @@
-
 ---
-import site from '../data/site.json';
+import site from "../data/site.json";
+
+import {
+    getOrganizationName
+} from "../utils/organizations";
+
+const university = getOrganizationName(
+    site.organization_id
+);
+
+const department = getOrganizationName(
+    site.department_id
+);
 
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
     <div class="container">
-
         <p>
-            &copy; {year} {site.name}.
-            All rights reserved.
+            {department}, {university}
         </p>
 
         <p>
-            {site.department},
-            {site.university}
+            &copy; {year} {site.name}
         </p>
-
     </div>
 </footer>

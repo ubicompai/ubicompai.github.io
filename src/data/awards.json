@@ -1,0 +1,32 @@
+[
+    {
+        "id": "award-2026-001",
+        "title": "Best Paper Award",
+        "title_ko": null,
+        "date": "2026-12-10",
+        "category": "best-paper",
+        "awarding_organization_id": "example-conference-committee",
+        "event": "Example International Conference",
+        "description": "Recognition for outstanding research on multimodal 3D object detection.",
+        "recipients": [
+            {
+                "name": "Student A",
+                "member_id": "student01"
+            },
+            {
+                "name": "Jaeseok Yun",
+                "member_id": "jyun"
+            }
+        ],
+        "publication_ids": [
+            "pub-2026-001"
+        ],
+        "project_ids": [
+            "proj-2026-001"
+        ],
+        "album_ids": [],
+        "image": null,
+        "url": null,
+        "featured": true
+    }
+]

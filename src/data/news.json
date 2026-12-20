@@ -1,0 +1,68 @@
+[
+    {
+        "id": "news-2026-003",
+        "date": "2026-12-20",
+        "category": "announcement",
+        "title": "New Laboratory Website Under Development",
+        "summary": "We are developing a new data-driven research laboratory website.",
+        "member_ids": [],
+        "publication_ids": [],
+        "project_ids": [],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": null
+    },
+    {
+        "id": "news-2026-002",
+        "date": "2026-12-10",
+        "category": "award",
+        "title": "Laboratory Members Receive a Best Paper Award",
+        "summary": null,
+        "member_ids": [],
+        "publication_ids": [],
+        "project_ids": [],
+        "award_ids": [
+            "award-2026-001"
+        ],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": null
+    },
+    {
+        "id": "news-2026-001",
+        "date": "2026-11-15",
+        "category": "photo",
+        "title": "New Laboratory Photo Album",
+        "summary": null,
+        "member_ids": [],
+        "publication_ids": [],
+        "project_ids": [],
+        "award_ids": [],
+        "album_ids": [
+            "album-2026-001"
+        ],
+        "organization_ids": [],
+        "image": null,
+        "url": null
+    },
+    {
+        "id": "news-2025-001",
+        "date": "2025-12-15",
+        "category": "event",
+        "title": "Example Year-End Laboratory Meeting",
+        "summary": "Laboratory members gathered for a year-end meeting.",
+        "member_ids": [],
+        "publication_ids": [],
+        "project_ids": [],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [
+            "sch"
+        ],
+        "image": null,
+        "url": null
+    }
+]

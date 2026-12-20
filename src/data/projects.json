@@ -1,0 +1,58 @@
+[
+    {
+        "id": "proj-2026-001",
+        "title": "Example Multimodal Perception Project",
+        "title_ko": null,
+        "description": "Research on robust multimodal perception for autonomous systems.",
+        "start_date": "2026-03-01",
+        "end_date": "2028-02-29",
+        "status": "active",
+        "funding_agency_id": "nrf",
+        "collaborators": [
+            {
+                "organization_id": "sejongu",
+                "role": "host-institution"
+            },
+            {
+                "organization_id": "yonseiu",
+                "role": "research-partner"
+            },
+            {
+                "organization_id": "kwangwoonu",
+                "role": "research-partner"
+            },
+            {
+                "organization_id": "schu",
+                "role": "research-partner"
+            }, 
+            {
+                "organization_id": "n2m",
+                "role": "industry-partner"
+            },
+            {
+                "organization_id": "byda",
+                "role": "industry-partner"
+            }    
+        ],
+        "participants": [
+            {
+                "member_id": "jy",
+                "role": "principal-investigator"
+            },
+            {
+                "member_id": "student01",
+                "role": "researcher"
+            },
+            {
+                "member_id": "student02",
+                "role": "researcher"
+            }
+        ],
+        "research_ids": [
+            "computer-vision",
+            "robotics"
+        ],
+        "image": null,
+        "featured": true
+    }
+]

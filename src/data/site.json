@@ -1,7 +1,7 @@
 {
     "name": "UbiComp Lab",
-    "university": "My University",
-    "department": "My Department",
+    "organization_id": "schu",
+    "department_id": "aiot",
     "description": "Research in Computer Vision, Robotics, and AI Applications.",
     "navigation": [
         {
@@ -25,12 +25,32 @@
             "href": "/projects/"
         },
         {
-            "label": "News",
-            "href": "/news/"
+            "label": "Photos",
+            "href": "/photos/"
+        },
+        {
+            "label": "Awards",
+            "href": "/awards/"
         },
         {
             "label": "Contact",
             "href": "/contact/"
         }
-    ]
+    ],
+    "home": {
+        "recent_news_count": 10,
+        "featured_publications_count": 3,
+        "featured_projects_count": 3,
+        "featured_albums_count": 3
+    },
+    "contact": {
+        "email": null,
+        "phone": null,
+        "address": null,
+        "office": null
+    },
+    "links": {
+        "github": "https://github.com/ubicompai",
+        "youtube": null
+    }
 }

@@ -1,0 +1,37 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import awards from "../data/awards.json";
+
+import {
+    getOrganizationName
+} from "../utils/organizations";
+---
+
+<BaseLayout title="Awards">
+    <h1>Awards &amp; Honors</h1>
+
+    {
+        awards.map(award => (
+            <article>
+                <h2>{award.title}</h2>
+                <p>{award.date}</p>
+
+                <p>
+                    {
+                        getOrganizationName(
+                            award.awarding_organization_id
+                        )
+                    }
+                </p>
+
+                <p>
+                    {
+                        award.recipients
+                            .map(recipient => recipient.name)
+                            .join(", ")
+                    }
+                </p>
+            </article>
+        ))
+    }
+</BaseLayout>

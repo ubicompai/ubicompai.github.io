@@ -1,0 +1,41 @@
+[
+    {
+        "id": "computer-vision",
+        "name": "Computer Vision",
+        "name_ko": "컴퓨터 비전",
+        "description": "Visual perception and scene understanding.",
+        "topics": [
+            "2D/3D Object Detection",
+            "Visual Scene Understanding",
+            "Multimodal Sensor Fusion"
+        ],
+        "image": null,
+        "order": 1
+    },
+    {
+        "id": "robotics",
+        "name": "Robotics",
+        "name_ko": "로보틱스",
+        "description": "Intelligent and autonomous robotic systems.",
+        "topics": [
+            "Autonomous Systems",
+            "Robot Perception",
+            "Mobile Robot Control"
+        ],
+        "image": null,
+        "order": 2
+    },
+    {
+        "id": "ai-applications",
+        "name": "AI Applications",
+        "name_ko": "AI 응용",
+        "description": "Practical AI technologies and intelligent services.",
+        "topics": [
+            "On-Device AI",
+            "Ubiquitous Computing",
+            "AIoT Services"
+        ],
+        "image": null,
+        "order": 3
+    }
+]

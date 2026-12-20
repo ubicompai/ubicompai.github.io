@@ -1,0 +1,88 @@
+[
+    {
+        "id": "schu",
+        "name": "Soonchunhyang University",
+        "name_ko": "순천향대학교",
+        "short_name": "SCHU",
+        "type": "university",
+        "country": "KR",
+        "location": "Asan, Chungcheongnam-do",
+        "website": "https://www.sch.ac.kr/",
+        "logo": null,
+        "parent_id": null,
+        "description": null
+    },
+    {
+        "id": "schu-dms",
+        "name": "Digital Medical School",
+        "name_ko": null,
+        "short_name": "DMS",
+        "type": "school",
+        "parent_id": "schu"
+    },
+    {
+        "id": "schu-aiot",
+        "name": "Major in Artificial Intelligence of Things",
+        "name_ko": "AI사물인터넷전공",
+        "short_name": "AIoT",
+        "type": "department",
+        "country": "KR",
+        "location": null,
+        "website": null,
+        "logo": null,
+        "parent_id": "schu-dms",
+        "description": null
+    },
+    {
+        "id": "nrf",
+        "name": "National Research Foundation of Korea",
+        "name_ko": "한국연구재단",
+        "short_name": "NRF",
+        "type": "funding-agency",
+        "country": "KR",
+        "location": null,
+        "website": "https://www.nrf.re.kr/",
+        "logo": null,
+        "parent_id": null,
+        "description": null
+    },
+    {
+        "id": "ieee",
+        "name": "Institute of Electrical and Electronics Engineers",
+        "name_ko": null,
+        "short_name": "IEEE",
+        "type": "professional-society",
+        "country": null,
+        "location": null,
+        "website": "https://www.ieee.org/",
+        "logo": null,
+        "parent_id": null,
+        "description": null
+    },
+    {
+        "id": "acm",
+        "name": "Association for Computing Machinery",
+        "name_ko": null,
+        "short_name": "ACM",
+        "type": "professional-society",
+        "country": null,
+        "location": null,
+        "website": "https://www.acm.org/",
+        "logo": null,
+        "parent_id": null,
+        "description": null
+    },
+    {
+        "id": "example-conference-committee",
+        "name": "Example International Conference Committee",
+        "name_ko": null,
+        "short_name": null,
+        "type": "committee",
+        "country": null,
+        "location": null,
+        "website": null,
+        "logo": null,
+        "parent_id": null,
+        "description": null
+    }
+]

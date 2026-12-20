@@ -1,29 +1,87 @@
 [
     {
-        "id": "jyun",
-        "name": "Prof",
+        "id": "jy",
+        "name": "Jaeseok Yun",
+        "name_ko": "윤재석",
+        "role": "faculty",
         "position": "Associate Professor",
+        "status": "active",
+        "email": null,
+        "photo": null,
+        "organization_id": "aiot",
+        "research_ids": [
+            "computer-vision",
+            "robotics",
+            "ai-applications"
+        ],
         "research": [
             "Computer Vision",
-            "Robotics"
-        ]
+            "Robotics",
+            "AI Applications"
+        ],
+        "joined": null,
+        "left": null,
+        "links": {
+            "homepage": null,
+            "google_scholar": null,
+            "orcid": null,
+            "github": null
+        },
+        "order": 1
     },
     {
         "id": "student01",
         "name": "Student A",
+        "name_ko": null,
+        "role": "phd",
         "position": "Ph.D. Student",
+        "status": "active",
+        "email": null,
+        "photo": null,
+        "organization_id": "aiot",
+        "research_ids": [
+            "computer-vision"
+        ],
         "research": [
             "3D Object Detection",
             "Sensor Fusion"
-        ]
+        ],
+        "joined": null,
+        "left": null,
+        "links": {
+            "homepage": null,
+            "google_scholar": null,
+            "orcid": null,
+            "github": null
+        },
+        "order": 2
     },
     {
         "id": "student02",
         "name": "Student B",
+        "name_ko": null,
+        "role": "ms",
         "position": "M.S. Student",
+        "status": "active",
+        "email": null,
+        "photo": null,
+        "organization_id": "aiot",
+        "research_ids": [
+            "computer-vision",
+            "ai-applications"
+        ],
         "research": [
             "On-Device AI",
             "Computer Vision"
-        ]
+        ],
+        "joined": null,
+        "left": null,
+        "links": {
+            "homepage": null,
+            "google_scholar": null,
+            "orcid": null,
+            "github": null
+        },
+        "order": 3
     }
 ]

@@ -1,0 +1,55 @@
+[
+    {
+        "id": "album-2026-001",
+        "title": "Example Laboratory Research Workshop",
+        "date": "2026-11-15",
+        "category": "workshop",
+        "description": "Laboratory members participating in a research workshop.",
+        "location": "Soonchunhyang University",
+        "cover_photo_id": "photo-2026-001",
+        "member_ids": [
+            "jy",
+            "student01",
+            "student02"
+        ],
+        "organization_ids": [
+            "schu"
+        ],
+        "photos": [
+            {
+                "id": "photo-2026-001",
+                "src": "/images/photos/2026/album-2026-001/01.jpg",
+                "caption": "Laboratory group photograph",
+                "alt": "Laboratory members gathered for a group photograph.",
+                "member_ids": [
+                    "jy",
+                    "student01",
+                    "student02"
+                ],
+                "order": 1
+            },
+            {
+                "id": "photo-2026-002",
+                "src": "/images/photos/2026/album-2026-001/02.jpg",
+                "caption": "Research presentation",
+                "alt": "A laboratory member presenting research results.",
+                "member_ids": [
+                    "student01"
+                ],
+                "order": 2
+            },
+            {
+                "id": "photo-2026-003",
+                "src": "/images/photos/2026/album-2026-001/03.jpg",
+                "caption": "Research discussion",
+                "alt": "Laboratory members discussing their research.",
+                "member_ids": [
+                    "student01",
+                    "student02"
+                ],
+                "order": 3
+            }
+        ],
+        "featured": true
+    }
+]

@@ -1,0 +1,39 @@
+[
+    {
+        "id": "pub-2026-001",
+        "title": "Example Research on Multimodal 3D Object Detection",
+        "type": "conference",
+        "year": 2026,
+        "venue": "Example International Conference",
+        "authors": [
+            {
+                "name": "Student A",
+                "member_id": "student01"
+            },
+            {
+                "name": "External Collaborator",
+                "member_id": null
+            },
+            {
+                "name": "Jaeseok Yun",
+                "member_id": "jy"
+            }
+        ],
+        "doi": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "research_ids": [
+            "computer-vision"
+        ],
+        "project_ids": [
+            "proj-2026-001"
+        ],
+        "links": {
+            "paper": null,
+            "code": null,
+            "project": null
+        },
+        "featured": true
+    }
+]
