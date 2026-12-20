@@ -1,0 +1,116 @@
+
+---
+import { getNewsYears } from "../utils/news";
+
+
+interface Props {
+
+    activeYear?: number;
+}
+
+
+const {
+    activeYear
+} = Astro.props;
+
+
+const newsYears = getNewsYears();
+---
+
+{
+    newsYears.length > 0 && (
+
+        <nav
+            class="news-archives"
+            aria-label="News archives"
+        >
+
+            <span class="archive-label">
+                News Archives
+            </span>
+
+            <div class="archive-years">
+
+                {
+                    newsYears.map(year => (
+
+                        <a
+                            href={`/news/${year}/`}
+
+                            class:list={[
+                                "archive-link",
+                                {
+                                    active: year === activeYear
+                                }
+                            ]}
+
+                            aria-current={
+                                year === activeYear
+                                    ? "page"
+                                    : undefined
+                            }
+                        >
+                            {year}
+                        </a>
+
+                    ))
+                }
+
+            </div>
+
+        </nav>
+
+    )
+}
+
+
+<style>
+
+    .news-archives {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+
+        gap: var(--space-4);
+
+        margin-block: var(--space-6);
+    }
+
+    .archive-label {
+        color: var(--color-muted);
+
+        font-size: var(--font-size-sm);
+        font-weight: 500;
+    }
+
+    .archive-years {
+        display: flex;
+        flex-wrap: wrap;
+
+        gap: var(--space-2);
+    }
+
+    .archive-link {
+        padding: var(--space-1)
+                 var(--space-3);
+
+        color: var(--color-primary);
+
+        font-size: var(--font-size-sm);
+
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-sm);
+    }
+
+    .archive-link:hover,
+    .archive-link.active {
+
+        color: var(--color-white);
+        background-color: var(--color-primary);
+
+        border-color: var(--color-primary);
+
+        text-decoration: none;
+    }
+
+</style>

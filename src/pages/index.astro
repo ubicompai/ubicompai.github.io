@@ -5,6 +5,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import ResearchCard from "../components/ResearchCard.astro";
 import NewsItem from "../components/NewsItem.astro";
+import NewsArchiveNav from "../components/NewsArchiveNav.astro";
 
 import site from "../data/site.json";
 
@@ -17,8 +18,7 @@ import {
 } from "../utils/research";
 
 import {
-    getRecentNews,
-    getNewsYears
+    getRecentNews
 } from "../utils/news";
 
 
@@ -38,10 +38,6 @@ const researchAreas = getResearchAreas();
 
 const recentNews = getRecentNews();
 
-
-// Available news years
-
-const newsYears = getNewsYears();
 ---
 
 <BaseLayout title="Home">
@@ -176,39 +172,9 @@ const newsYears = getNewsYears();
                 )
         }
 
-
         <!-- News Archive Navigation -->
 
-        {
-            newsYears.length > 0 && (
-
-                <div class="news-archives">
-
-                    <span class="archive-label">
-                        News Archives
-                    </span>
-
-                    <div class="archive-years">
-
-                        {
-                            newsYears.map(year => (
-
-                                <a
-                                    href={`/news/${year}/`}
-                                    class="archive-link"
-                                >
-                                    {year}
-                                </a>
-
-                            ))
-                        }
-
-                    </div>
-
-                </div>
-
-            )
-        }
+        <NewsArchiveNav />
 
     </section>
 
@@ -275,59 +241,6 @@ const newsYears = getNewsYears();
     .introduction p:last-child {
         margin-bottom: 0;
     }
-
-
-    /* News Archives */
-
-    .news-archives {
-        display: flex;
-        align-items: center;
-        flex-wrap: wrap;
-
-        gap: var(--space-4);
-
-        margin-top: var(--space-6);
-        padding-top: var(--space-4);
-
-        border-top:
-            1px solid var(--color-border);
-    }
-
-    .archive-label {
-        color: var(--color-muted);
-
-        font-size: var(--font-size-sm);
-        font-weight: 500;
-    }
-
-    .archive-years {
-        display: flex;
-        flex-wrap: wrap;
-
-        gap: var(--space-2);
-    }
-
-    .archive-link {
-        padding: var(--space-1)
-                 var(--space-3);
-
-        color: var(--color-primary);
-
-        font-size: var(--font-size-sm);
-
-        border: 1px solid var(--color-border);
-        border-radius: var(--radius-sm);
-    }
-
-    .archive-link:hover {
-        color: var(--color-white);
-        background-color: var(--color-primary);
-
-        border-color: var(--color-primary);
-
-        text-decoration: none;
-    }
-
 
     /* Responsive Design */
 

@@ -1,0 +1,159 @@
+
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+import NewsItem from "../../components/NewsItem.astro";
+import NewsArchiveNav from "../../components/NewsArchiveNav.astro";
+
+import {
+    getNewsYears,
+    getNewsByYear
+} from "../../utils/news";
+
+
+// Generate static routes
+
+export function getStaticPaths() {
+
+    return getNewsYears().map(year => ({
+
+        params: {
+            year: String(year)
+        }
+
+    }));
+}
+
+
+// Retrieve the current route parameter
+
+const year = Number(Astro.params.year);
+
+
+// Retrieve news records for the current year
+
+const yearlyNews = getNewsByYear(year);
+
+
+// Generate page metadata
+
+const pageTitle = `News Archive — ${year}`;
+
+const pageDescription =
+    `Laboratory news and activities in ${year}.`;
+---
+
+<BaseLayout
+    title={pageTitle}
+    description={pageDescription}
+>
+
+    <!-- ==========================================
+         1. Back Navigation
+         ========================================== -->
+
+    <div class="back-navigation">
+
+        <a href="/#news">
+            ← Back to Recent News
+        </a>
+
+    </div>
+
+
+    <!-- ==========================================
+         2. Page Heading
+         ========================================== -->
+
+    <div class="page-heading">
+
+        <h1>{pageTitle}</h1>
+
+        <p>{pageDescription}</p>
+
+    </div>
+
+
+    <!-- ==========================================
+         3. Archive Navigation
+         ========================================== -->
+
+    <NewsArchiveNav activeYear={year} />
+
+
+    <!-- ==========================================
+         4. Yearly News
+         ========================================== -->
+
+    <section class="section archive-content">
+
+        <p class="news-count">
+
+            {yearlyNews.length}
+
+            {
+                yearlyNews.length === 1
+                    ? " news item"
+                    : " news items"
+            }
+
+        </p>
+
+
+        {
+            yearlyNews.length > 0
+                ? (
+
+                    <div class="item-list">
+
+                        {
+                            yearlyNews.map(item => (
+
+                                <NewsItem
+                                    news={item}
+                                />
+
+                            ))
+                        }
+
+                    </div>
+
+                )
+                : (
+
+                    <p class="text-muted">
+                        No news available for this year.
+                    </p>
+
+                )
+        }
+
+    </section>
+
+</BaseLayout>
+
+
+<style>
+
+    .back-navigation {
+        margin-bottom: var(--space-6);
+
+        font-size: var(--font-size-sm);
+    }
+
+    .archive-content {
+        padding-top: var(--space-4);
+
+        border-top:
+            1px solid var(--color-border);
+    }
+
+    .news-count {
+        margin-bottom: var(--space-6);
+
+        color: var(--color-muted);
+
+        font-size: var(--font-size-sm);
+    }
+
+</style>
