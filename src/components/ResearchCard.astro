@@ -1,0 +1,89 @@
+
+---
+import type { Research } from "../utils/research";
+
+
+interface Props {
+
+    research: Research;
+
+    showTopics?: boolean;
+}
+
+
+const {
+    research,
+    showTopics = false
+} = Astro.props;
+---
+
+<article class="research-card card">
+
+    {
+        research.image && (
+            <img
+                src={research.image}
+                alt={research.name}
+                class="research-image"
+                loading="lazy"
+            />
+        )
+    }
+
+    <h3>{research.name}</h3>
+
+    <p class="research-description">
+        {research.description}
+    </p>
+
+    {
+        showTopics
+        && research.topics.length > 0
+        && (
+            <ul class="research-topics">
+
+                {
+                    research.topics.map(topic => (
+                        <li>{topic}</li>
+                    ))
+                }
+
+            </ul>
+        )
+    }
+
+</article>
+
+
+<style>
+
+    .research-card {
+        border-top: 3px solid var(--color-primary);
+    }
+
+    .research-image {
+        width: 100%;
+
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+
+        margin-bottom: var(--space-4);
+
+        border-radius: var(--radius-sm);
+    }
+
+    .research-description {
+        color: var(--color-muted);
+    }
+
+    .research-topics {
+        margin-bottom: 0;
+
+        font-size: var(--font-size-sm);
+    }
+
+    .research-topics li {
+        margin-bottom: var(--space-1);
+    }
+
+</style>

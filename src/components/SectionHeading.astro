@@ -1,0 +1,82 @@
+
+---
+interface Props {
+
+    title: string;
+
+    description?: string;
+
+    href?: string;
+
+    linkText?: string;
+}
+
+
+const {
+    title,
+    description,
+    href,
+    linkText = "View all"
+} = Astro.props;
+---
+
+<div class="section-heading">
+
+    <div class="heading-row">
+
+        <h2>{title}</h2>
+
+        {
+            href && (
+                <a
+                    href={href}
+                    class="heading-link"
+                >
+                    {linkText} →
+                </a>
+            )
+        }
+
+    </div>
+
+    {
+        description && (
+            <p class="heading-description">
+                {description}
+            </p>
+        )
+    }
+
+</div>
+
+
+<style>
+
+    .heading-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        flex-wrap: wrap;
+
+        gap: var(--space-3);
+    }
+
+    .heading-row h2 {
+        margin: 0;
+    }
+
+    .heading-link {
+        font-size: var(--font-size-sm);
+        font-weight: 500;
+
+        white-space: nowrap;
+    }
+
+    .heading-description {
+        margin-top: var(--space-2);
+        margin-bottom: 0;
+
+        color: var(--color-muted);
+    }
+
+</style>

@@ -23,3 +23,22 @@ export function groupByYear<T>(
         }))
         .sort((a, b) => b.year - a.year);
 }
+
+
+// Format an ISO date as YYYY.MM.DD
+
+export function formatDate(
+    date: string
+): string {
+
+    return date.replace(/-/g, ".");
+}
+
+// Extract the year from an ISO date
+
+export function getYear(
+    date: string
+): number {
+
+    return Number(date.slice(0, 4));
+}

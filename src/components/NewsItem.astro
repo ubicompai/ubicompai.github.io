@@ -1,0 +1,109 @@
+
+---
+import type { News } from "../utils/news";
+
+import { formatDate } from "../utils/common";
+
+
+interface Props {
+
+    news: News;
+
+    showSummary?: boolean;
+}
+
+
+const {
+    news,
+    showSummary = true
+} = Astro.props;
+---
+
+<article class="news-item list-item">
+
+    <time
+        class="news-date"
+        datetime={news.date}
+    >
+        {formatDate(news.date)}
+    </time>
+
+
+    <div class="news-content">
+
+        <h3 class="news-title">
+
+            {
+                news.url
+                    ? (
+                        <a href={news.url}>
+                            {news.title}
+                        </a>
+                    )
+                    : news.title
+            }
+
+        </h3>
+
+        {
+            showSummary && news.summary && (
+                <p class="news-summary">
+                    {news.summary}
+                </p>
+            )
+        }
+
+    </div>
+
+</article>
+
+
+<style>
+
+    .news-item {
+        display: grid;
+
+        grid-template-columns:
+            110px minmax(0, 1fr);
+
+        gap: var(--space-4);
+        align-items: baseline;
+    }
+
+    .news-date {
+        color: var(--color-muted);
+
+        font-size: var(--font-size-sm);
+
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+    }
+
+    .news-title {
+        margin: 0;
+
+        font-size: var(--font-size-base);
+        font-weight: 500;
+
+        line-height: 1.6;
+    }
+
+    .news-summary {
+        margin-top: var(--space-1);
+        margin-bottom: 0;
+
+        color: var(--color-muted);
+
+        font-size: var(--font-size-sm);
+    }
+
+    @media (max-width: 600px) {
+
+        .news-item {
+            grid-template-columns: 1fr;
+
+            gap: var(--space-1);
+        }
+    }
+
+</style>

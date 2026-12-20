@@ -38,6 +38,13 @@
         }
     ],
     "home": {
+        "headline": "Intelligent Systems for the Physical World",
+        "banner": null,
+        "banner_alt": "UbiComp laboratory",
+        "introduction": [
+            "Welcome to the UbiCompAI Lab at Soonchunhyang University. Our research focuses on visual perception, autonomous robotic systems, and practical artificial intelligence technologies.",
+            "We explore intelligent systems that perceive, understand, and interact with the physical world."
+        ],
         "recent_news_count": 10,
         "featured_publications_count": 3,
         "featured_projects_count": 3,

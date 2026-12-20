@@ -1,27 +1,351 @@
 
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import site from '../data/site.json';
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+import SectionHeading from "../components/SectionHeading.astro";
+import ResearchCard from "../components/ResearchCard.astro";
+import NewsItem from "../components/NewsItem.astro";
+
+import site from "../data/site.json";
+
+import {
+    getOrganizationName
+} from "../utils/organizations";
+
+import {
+    getResearchAreas
+} from "../utils/research";
+
+import {
+    getRecentNews,
+    getNewsYears
+} from "../utils/news";
+
+
+// Laboratory affiliation
+
+const university = getOrganizationName(
+    site.organization_id
+);
+
+
+// Research areas
+
+const researchAreas = getResearchAreas();
+
+
+// Recent news
+
+const recentNews = getRecentNews();
+
+
+// Available news years
+
+const newsYears = getNewsYears();
 ---
 
 <BaseLayout title="Home">
 
-    <section>
-        <h1>{site.name}</h1>
+    <!-- ==========================================
+         1. Hero / Banner
+         ========================================== -->
 
-        <h2>{site.university}</h2>
+    <section class="section hero">
 
-        <p>{site.description}</p>
+        <div class="hero-content">
+
+            {
+                university && (
+                    <p class="hero-affiliation">
+                        {university}
+                    </p>
+                )
+            }
+
+            <h1>{site.name}</h1>
+
+            <p class="hero-headline">
+                {site.home.headline}
+            </p>
+
+        </div>
+
+        {
+            site.home.banner && (
+                <img
+                    src={site.home.banner}
+                    alt={site.home.banner_alt}
+                    class="hero-image"
+                    fetchpriority="high"
+                />
+            )
+        }
+
     </section>
 
-    <section>
-        <h2>Research Areas</h2>
 
-        <ul>
-            <li>Computer Vision</li>
-            <li>Robotics</li>
-            <li>AI Applications</li>
-        </ul>
+    <!-- ==========================================
+         2. About Us
+         ========================================== -->
+
+    <section class="section">
+
+        <SectionHeading title="About Us" />
+
+        <div class="introduction">
+
+            {
+                site.home.introduction.map(
+                    paragraph => (
+                        <p>{paragraph}</p>
+                    )
+                )
+            }
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================
+         3. Research Areas
+         ========================================== -->
+
+    <section class="section">
+
+        <SectionHeading
+            title="Research Areas"
+            href="/research/"
+            linkText="Explore our research"
+        />
+
+        <div class="grid grid-3">
+
+            {
+                researchAreas.map(area => (
+
+                    <ResearchCard
+                        research={area}
+                    />
+
+                ))
+            }
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================
+         4. Recent News
+         ========================================== -->
+
+    <section
+        id="news"
+        class="section"
+    >
+
+        <SectionHeading title="Recent News" />
+
+
+        {
+            recentNews.length > 0
+                ? (
+
+                    <div class="item-list">
+
+                        {
+                            recentNews.map(item => (
+
+                                <NewsItem
+                                    news={item}
+                                />
+
+                            ))
+                        }
+
+                    </div>
+
+                )
+                : (
+
+                    <p class="text-muted">
+                        No news available yet.
+                    </p>
+
+                )
+        }
+
+
+        <!-- News Archive Navigation -->
+
+        {
+            newsYears.length > 0 && (
+
+                <div class="news-archives">
+
+                    <span class="archive-label">
+                        News Archives
+                    </span>
+
+                    <div class="archive-years">
+
+                        {
+                            newsYears.map(year => (
+
+                                <a
+                                    href={`/news/${year}/`}
+                                    class="archive-link"
+                                >
+                                    {year}
+                                </a>
+
+                            ))
+                        }
+
+                    </div>
+
+                </div>
+
+            )
+        }
+
     </section>
 
 </BaseLayout>
+
+
+<style>
+
+    /* Hero / Banner */
+
+    .hero {
+        overflow: hidden;
+
+        background-color: var(--color-surface);
+
+        border-radius: var(--radius-lg);
+    }
+
+    .hero-content {
+        padding: var(--space-16)
+                 var(--space-12);
+    }
+
+    .hero-affiliation {
+        margin-bottom: var(--space-3);
+
+        color: var(--color-muted);
+
+        font-size: var(--font-size-sm);
+        font-weight: 500;
+
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+    }
+
+    .hero h1 {
+        margin-bottom: var(--space-3);
+
+        font-size: clamp(2rem, 5vw, 3rem);
+    }
+
+    .hero-headline {
+        margin: 0;
+
+        color: var(--color-text);
+
+        font-size: var(--font-size-xl);
+    }
+
+    .hero-image {
+        width: 100%;
+
+        aspect-ratio: 3 / 1;
+        object-fit: cover;
+    }
+
+
+    /* Introduction */
+
+    .introduction {
+        max-width: 900px;
+    }
+
+    .introduction p:last-child {
+        margin-bottom: 0;
+    }
+
+
+    /* News Archives */
+
+    .news-archives {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+
+        gap: var(--space-4);
+
+        margin-top: var(--space-6);
+        padding-top: var(--space-4);
+
+        border-top:
+            1px solid var(--color-border);
+    }
+
+    .archive-label {
+        color: var(--color-muted);
+
+        font-size: var(--font-size-sm);
+        font-weight: 500;
+    }
+
+    .archive-years {
+        display: flex;
+        flex-wrap: wrap;
+
+        gap: var(--space-2);
+    }
+
+    .archive-link {
+        padding: var(--space-1)
+                 var(--space-3);
+
+        color: var(--color-primary);
+
+        font-size: var(--font-size-sm);
+
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-sm);
+    }
+
+    .archive-link:hover {
+        color: var(--color-white);
+        background-color: var(--color-primary);
+
+        border-color: var(--color-primary);
+
+        text-decoration: none;
+    }
+
+
+    /* Responsive Design */
+
+    @media (max-width: 600px) {
+
+        .hero-content {
+            padding: var(--space-8)
+                     var(--space-6);
+        }
+
+        .hero-headline {
+            font-size: var(--font-size-lg);
+        }
+
+        .hero-image {
+            aspect-ratio: 16 / 9;
+        }
+
+    }
+
+</style>
