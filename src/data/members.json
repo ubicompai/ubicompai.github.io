@@ -7,7 +7,7 @@
         "position": "Associate Professor",
         "status": "active",
         "email": null,
-        "photo": null,
+        "photo": "/images/members/jy.jpg",
         "organization_id": "schu-aiot",
         "research_ids": [
             "computer-vision",
@@ -37,7 +37,7 @@
         "position": "Ph.D. Student",
         "status": "active",
         "email": null,
-        "photo": null,
+        "photo": "/images/members/student01.jpg",
         "organization_id": "schu-aiot",
         "research_ids": [
             "computer-vision"
@@ -64,7 +64,7 @@
         "position": "M.S. Student",
         "status": "active",
         "email": null,
-        "photo": null,
+        "photo": "/images/members/student01.jpg",
         "organization_id": "schu-aiot",
         "research_ids": [
             "computer-vision",
@@ -83,5 +83,86 @@
             "github": null
         },
         "order": 3
+    },
+    {
+        "id": "student03",
+        "name": "Student C",
+        "name_ko": null,
+        "role": "undergraduate",
+        "position": "Undergraduate Student",
+        "status": "active",
+        "email": null,
+        "photo": "/images/members/student01.jpg",
+        "organization_id": "schu-aiot",
+        "research_ids": [
+            "computer-vision"
+        ],
+        "research": [
+            "Computer Vision",
+            "Object Detection"
+        ],
+        "joined": null,
+        "left": null,
+        "links": {
+            "homepage": null,
+            "google_scholar": null,
+            "orcid": null,
+            "github": null
+        },
+        "order": 4
+    },
+    {
+        "id": "student04",
+        "name": "Student D",
+        "name_ko": null,
+        "role": "undergraduate",
+        "position": "Undergraduate Student",
+        "status": "active",
+        "email": null,
+        "photo": "/images/members/student01.jpg",
+        "organization_id": "schu-aiot",
+        "research_ids": [
+            "robotics"
+        ],
+        "research": [
+            "Mobile Robotics",
+            "Autonomous Systems"
+        ],
+        "joined": null,
+        "left": null,
+        "links": {
+            "homepage": null,
+            "google_scholar": null,
+            "orcid": null,
+            "github": null
+        },
+        "order": 5
+    },
+    {
+        "id": "student05",
+        "name": "Student E",
+        "name_ko": null,
+        "role": "undergraduate",
+        "position": "Undergraduate Student",
+        "status": "active",
+        "email": null,
+        "photo": "/images/members/student01.jpg",
+        "organization_id": "schu-aiot",
+        "research_ids": [
+            "ai-applications"
+        ],
+        "research": [
+            "On-Device AI",
+            "AIoT Services"
+        ],
+        "joined": null,
+        "left": null,
+        "links": {
+            "homepage": null,
+            "google_scholar": null,
+            "orcid": null,
+            "github": null
+        },
+        "order": 6
     }
 ]

@@ -1,0 +1,104 @@
+
+---
+import MemberCard from "./MemberCard.astro";
+
+import SectionHeading from "./SectionHeading.astro";
+
+import type { Member } from "../utils/members";
+
+
+interface Props {
+
+    title: string;
+
+    members: Member[];
+
+    showResearch?: boolean;
+
+    showEmail?: boolean;
+
+    showLinks?: boolean;
+}
+
+
+const {
+    title,
+    members,
+    showResearch = true,
+    showEmail = false,
+    showLinks = true
+} = Astro.props;
+---
+
+{
+    members.length > 0 && (
+
+        <section class="section member-group">
+
+            <SectionHeading title={title} />
+
+
+            <div class="member-grid">
+
+                {
+                    members.map(member => (
+
+                        <MemberCard
+
+                            member={member}
+
+                            showResearch={showResearch}
+
+                            showEmail={showEmail}
+
+                            showLinks={showLinks}
+
+                        />
+
+                    ))
+                }
+
+            </div>
+
+        </section>
+
+    )
+}
+
+
+<style>
+
+    .member-grid {
+        display: grid;
+
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+        gap: var(--space-6);
+
+        align-items: stretch;
+    }
+
+
+    @media (max-width: 900px) {
+
+        .member-grid {
+
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+        }
+
+    }
+
+
+    @media (max-width: 600px) {
+
+        .member-grid {
+
+            grid-template-columns:
+                minmax(0, 1fr);
+        }
+
+    }
+
+</style>

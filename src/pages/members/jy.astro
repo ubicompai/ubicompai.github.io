@@ -1,0 +1,87 @@
+
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+import MembersNav from "../../components/MembersNav.astro";
+
+import { getMember } from "../../utils/members";
+
+import {
+    getOrganizationName
+} from "../../utils/organizations";
+
+import site from "../../data/site.json";
+
+
+const professor = getMember("jy");
+
+
+if (!professor) {
+
+    throw new Error(
+        "Professor record 'jy' was not found."
+    );
+}
+
+
+const department = getOrganizationName(
+    professor.organization_id
+);
+
+
+const university = getOrganizationName(
+    site.organization_id
+);
+---
+
+<BaseLayout
+    title={professor.name}
+    description={`${professor.name} — Academic profile`}
+>
+
+    <div class="page-heading">
+
+        <h1>Members</h1>
+
+    </div>
+
+
+    <MembersNav />
+
+
+    <section class="section">
+
+        <h2>{professor.name}</h2>
+
+        <p>{professor.position}</p>
+
+
+        {
+            department && (
+
+                <p>{department}</p>
+
+            )
+        }
+
+
+        {
+            university && (
+
+                <p>{university}</p>
+
+            )
+        }
+
+
+        <h3>Research Interests</h3>
+
+        <p>
+
+            {professor.research.join(", ")}
+
+        </p>
+
+    </section>
+
+</BaseLayout>

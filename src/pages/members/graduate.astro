@@ -1,0 +1,68 @@
+
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+import MembersNav from "../../components/MembersNav.astro";
+
+import MemberGroup from "../../components/MemberGroup.astro";
+
+import {
+    getGraduateStudentGroups
+} from "../../utils/members";
+
+
+const graduateGroups = getGraduateStudentGroups();
+---
+
+<BaseLayout
+    title="Graduate Students"
+    description="Graduate student members of UbiCompAI Lab."
+>
+
+    <!-- Page Heading -->
+
+    <div class="page-heading">
+
+        <h1>Members</h1>
+
+    </div>
+
+
+    <!-- Secondary Navigation -->
+
+    <MembersNav />
+
+
+    <!-- Graduate Student Groups -->
+
+    {
+        graduateGroups.length > 0
+
+            ? (
+
+                graduateGroups.map(group => (
+
+                    <MemberGroup
+
+                        title={group.title}
+
+                        members={group.members}
+
+                    />
+
+                ))
+
+            )
+
+            : (
+
+                <p class="text-muted">
+
+                    No graduate students currently listed.
+
+                </p>
+
+            )
+    }
+
+</BaseLayout>

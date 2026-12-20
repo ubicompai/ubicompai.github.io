@@ -1,0 +1,139 @@
+
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+import MembersNav from "../../components/MembersNav.astro";
+
+
+const memberCategories = [
+
+    {
+        title: "Professor",
+
+        description:
+            "Principal investigator and academic profile.",
+
+        href: "/members/jy/",
+
+        linkLabel: "View profile"
+    },
+
+    {
+        title: "Graduate Students",
+
+        description:
+            "Ph.D., integrated M.S./Ph.D., and M.S. students.",
+
+        href: "/members/graduate/",
+
+        linkLabel: "View members"
+    },
+
+    {
+        title: "Undergraduate Students",
+
+        description:
+            "Undergraduate research members.",
+
+        href: "/members/undergraduate/",
+
+        linkLabel: "View members"
+    }
+
+];
+---
+
+<BaseLayout
+    title="Members"
+    description="Meet the members of UbiCompAI Lab."
+>
+
+    <!-- Page Heading -->
+
+    <div class="page-heading">
+
+        <h1>Members</h1>
+
+        <p>Meet the members of UbiCompAI Lab.</p>
+
+    </div>
+
+
+    <!-- Secondary Navigation -->
+
+    <MembersNav />
+
+
+    <!-- Member Categories -->
+
+    <section
+        class="section"
+        aria-label="Member categories"
+    >
+
+        <div class="grid grid-3">
+
+            {
+                memberCategories.map(category => (
+
+                    <article class="card category-card">
+
+                        <h2>
+
+                            {category.title}
+
+                        </h2>
+
+
+                        <p class="text-muted">
+
+                            {category.description}
+
+                        </p>
+
+
+                        <a
+                            href={category.href}
+                            class="category-link"
+                        >
+
+                            {category.linkLabel} →
+
+                        </a>
+
+                    </article>
+
+                ))
+            }
+
+        </div>
+
+    </section>
+
+</BaseLayout>
+
+
+<style>
+
+    .category-card {
+        display: flex;
+        flex-direction: column;
+
+        border-top:
+            3px solid var(--color-primary);
+    }
+
+    .category-card h2 {
+        font-size: var(--font-size-xl);
+    }
+
+    .category-link {
+        margin-top: auto;
+
+        padding-top: var(--space-2);
+
+        font-size: var(--font-size-sm);
+        font-weight: 500;
+    }
+
+</style>

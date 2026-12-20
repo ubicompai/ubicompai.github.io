@@ -1,0 +1,65 @@
+
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+import MembersNav from "../../components/MembersNav.astro";
+
+import MemberGroup from "../../components/MemberGroup.astro";
+
+import {
+    getUndergraduateStudents
+} from "../../utils/members";
+
+
+const undergraduateStudents =
+    getUndergraduateStudents();
+---
+
+<BaseLayout
+    title="Undergraduate Students"
+    description="Undergraduate research members of UbiCompAI Lab."
+>
+
+    <!-- Page Heading -->
+
+    <div class="page-heading">
+
+        <h1>Members</h1>
+
+    </div>
+
+
+    <!-- Secondary Navigation -->
+
+    <MembersNav />
+
+
+    <!-- Undergraduate Student Group -->
+
+    {
+        undergraduateStudents.length > 0
+
+            ? (
+
+                <MemberGroup
+
+                    title="Undergraduate Students"
+
+                    members={undergraduateStudents}
+
+                />
+
+            )
+
+            : (
+
+                <p class="text-muted">
+
+                    No undergraduate students currently listed.
+
+                </p>
+
+            )
+    }
+
+</BaseLayout>
