@@ -30,23 +30,18 @@
         "order": 1
     },
     {
-        "id": "student01",
-        "name": "Student A",
-        "name_ko": null,
+        "id": "denis-bernard",
+        "name": "Denis Bernard",
+        "name_ko": "데니스 버나드",
         "role": "phd",
         "position": "Ph.D. Student",
         "status": "active",
-        "email": null,
-        "photo": "/images/members/student01.jpg",
+        "email": "denis2021.sch AT gmail.com",
+        "photo": null,
         "organization_id": "schu-aiot",
-        "research_ids": [
-            "computer-vision"
-        ],
-        "research": [
-            "3D Object Detection",
-            "Sensor Fusion"
-        ],
-        "joined": null,
+        "research_ids": [],
+        "research": [],
+        "joined": "2021",
         "left": null,
         "links": {
             "homepage": null,
@@ -54,27 +49,93 @@
             "orcid": null,
             "github": null
         },
-        "order": 2
+        "order": 2,
+        "memberships": [
+            {
+                "role": "ms",
+                "joined": "2021",
+                "left": "2023"
+            },
+            {
+                "role": "phd",
+                "joined": "2023",
+                "left": null
+            }
+        ],
+        "education": [
+            {
+                "degree": "M.S.",
+                "institution": "Soonchunhyang University",
+                "year": 2023
+            }
+        ],
+        "career": [
+            {
+                "year": 2023,
+                "description": "Ph.D. student at Soonchunhyang University"
+            }
+        ]
     },
     {
-        "id": "student02",
-        "name": "Student B",
-        "name_ko": null,
+        "id": "godwin-msigwa",
+        "name": "Godwin Msigwa",
+        "name_ko": "고드윈 므시그와",
+        "role": "phd",
+        "position": "Ph.D. Student",
+        "status": "active",
+        "email": "godwin2022.sch AT gmail.com",
+        "photo": null,
+        "organization_id": "schu-aiot",
+        "research_ids": [],
+        "research": [],
+        "joined": "2022",
+        "left": null,
+        "links": {
+            "homepage": null,
+            "google_scholar": null,
+            "orcid": null,
+            "github": null
+        },
+        "order": 3,
+        "memberships": [
+            {
+                "role": "ms",
+                "joined": "2022",
+                "left": "2024"
+            },
+            {
+                "role": "phd",
+                "joined": "2025",
+                "left": null
+            }
+        ],
+        "education": [
+            {
+                "degree": "M.S.",
+                "institution": "Soonchunhyang University",
+                "year": 2025
+            }
+        ],
+        "career": [
+            {
+                "year": 2025,
+                "description": "Ph.D. student at Soonchunhyang University"
+            }
+        ]
+    },
+    {
+        "id": "yeongyun-woo",
+        "name": "Yeongyun Woo",
+        "name_ko": "우영윤",
         "role": "ms",
         "position": "M.S. Student",
         "status": "active",
-        "email": null,
-        "photo": "/images/members/student01.jpg",
+        "email": "woo036325 AT gmail.com",
+        "photo": null,
         "organization_id": "schu-aiot",
-        "research_ids": [
-            "computer-vision",
-            "ai-applications"
-        ],
-        "research": [
-            "On-Device AI",
-            "Computer Vision"
-        ],
-        "joined": null,
+        "research_ids": [],
+        "research": [],
+        "joined": "2024",
         "left": null,
         "links": {
             "homepage": null,
@@ -82,26 +143,155 @@
             "orcid": null,
             "github": null
         },
-        "order": 3
+        "order": 4,
+        "memberships": [
+            {
+                "role": "undergraduate",
+                "joined": "2024",
+                "left": "2026"
+            },
+            {
+                "role": "ms",
+                "joined": "2026",
+                "left": null
+            }
+        ],
+        "education": [
+            {
+                "degree": "Bachelor's",
+                "institution": null,
+                "year": null
+            }
+        ],
+        "career": [
+            {
+                "year": 2026,
+                "description": "Master's student at Soonchunhyang University"
+            }
+        ]
     },
     {
-        "id": "student03",
-        "name": "Student C",
-        "name_ko": null,
+        "id": "hyodong-hwang",
+        "name": "Hyodong Hwang",
+        "name_ko": "황효동",
+        "role": "ms",
+        "position": "M.S. Student",
+        "status": "active",
+        "email": "gyehd0107 AT gmail.com",
+        "photo": null,
+        "organization_id": "schu-aiot",
+        "research_ids": [],
+        "research": [],
+        "joined": "2024",
+        "left": null,
+        "links": {
+            "homepage": null,
+            "google_scholar": null,
+            "orcid": null,
+            "github": null
+        },
+        "order": 5,
+        "memberships": [
+            {
+                "role": "undergraduate",
+                "joined": "2024",
+                "left": "2026"
+            },
+            {
+                "role": "ms",
+                "joined": "2026",
+                "left": null
+            }
+        ],
+        "education": [
+            {
+                "degree": "Bachelor's",
+                "institution": null,
+                "year": null
+            }
+        ],
+        "career": [
+            {
+                "year": 2026,
+                "description": "Master's student at Soonchunhyang University"
+            }
+        ]
+    },
+    {
+        "id": "peter-mkomange",
+        "name": "Peter Mkomange",
+        "name_ko": "피터 음코만게",
+        "role": "ms",
+        "position": "M.S. Student",
+        "status": "active",
+        "email": "mkomannge05 AT gmail.com",
+        "photo": null,
+        "organization_id": "schu-aiot",
+        "research_ids": [],
+        "research": [],
+        "joined": "2026",
+        "left": null,
+        "links": {
+            "homepage": null,
+            "google_scholar": null,
+            "orcid": null,
+            "github": null
+        },
+        "order": 6,
+        "memberships": [
+            {
+                "role": "ms",
+                "joined": "2026",
+                "left": null
+            }
+        ],
+        "education": [],
+        "career": []
+    },
+    {
+        "id": "john-adam",
+        "name": "John Adam",
+        "name_ko": "존 아담",
+        "role": "ms",
+        "position": "M.S. Student",
+        "status": "active",
+        "email": "johnudomc AT gmail.com",
+        "photo": null,
+        "organization_id": "schu-aiot",
+        "research_ids": [],
+        "research": [],
+        "joined": "2026",
+        "left": null,
+        "links": {
+            "homepage": null,
+            "google_scholar": null,
+            "orcid": null,
+            "github": null
+        },
+        "order": 7,
+        "memberships": [
+            {
+                "role": "ms",
+                "joined": "2026",
+                "left": null
+            }
+        ],
+        "education": [],
+        "career": []
+    },
+    {
+        "id": "junhyun-seok",
+        "name": "Junhyun Seok",
+        "name_ko": "석준현",
         "role": "undergraduate",
         "position": "Undergraduate Student",
         "status": "active",
-        "email": null,
-        "photo": "/images/members/student01.jpg",
+        "email": "sjoon0123 AT gmail.com",
+        "photo": null,
         "organization_id": "schu-aiot",
-        "research_ids": [
-            "computer-vision"
-        ],
-        "research": [
-            "Computer Vision",
-            "Object Detection"
-        ],
-        "joined": null,
+        "research_ids": [],
+        "research": [],
+        "joined": "2024",
         "left": null,
         "links": {
             "homepage": null,
@@ -109,26 +299,30 @@
             "orcid": null,
             "github": null
         },
-        "order": 4
+        "order": 8,
+        "memberships": [
+            {
+                "role": "undergraduate",
+                "joined": "2024",
+                "left": null
+            }
+        ],
+        "education": [],
+        "career": []
     },
     {
-        "id": "student04",
-        "name": "Student D",
-        "name_ko": null,
+        "id": "jimin-kim",
+        "name": "Jimin Kim",
+        "name_ko": "김지민",
         "role": "undergraduate",
         "position": "Undergraduate Student",
         "status": "active",
-        "email": null,
-        "photo": "/images/members/student01.jpg",
+        "email": "jimjim122509 AT gmail.com",
+        "photo": null,
         "organization_id": "schu-aiot",
-        "research_ids": [
-            "robotics"
-        ],
-        "research": [
-            "Mobile Robotics",
-            "Autonomous Systems"
-        ],
-        "joined": null,
+        "research_ids": [],
+        "research": [],
+        "joined": "2025",
         "left": null,
         "links": {
             "homepage": null,
@@ -136,26 +330,30 @@
             "orcid": null,
             "github": null
         },
-        "order": 5
+        "order": 9,
+        "memberships": [
+            {
+                "role": "undergraduate",
+                "joined": "2025",
+                "left": null
+            }
+        ],
+        "education": [],
+        "career": []
     },
     {
-        "id": "student05",
-        "name": "Student E",
-        "name_ko": null,
+        "id": "jeongwon-choi",
+        "name": "Jeongwon Choi",
+        "name_ko": "최정원",
         "role": "undergraduate",
         "position": "Undergraduate Student",
         "status": "active",
-        "email": null,
-        "photo": "/images/members/student01.jpg",
+        "email": "jungoari AT gmail.com",
+        "photo": null,
         "organization_id": "schu-aiot",
-        "research_ids": [
-            "ai-applications"
-        ],
-        "research": [
-            "On-Device AI",
-            "AIoT Services"
-        ],
-        "joined": null,
+        "research_ids": [],
+        "research": [],
+        "joined": "2025",
         "left": null,
         "links": {
             "homepage": null,
@@ -163,6 +361,1271 @@
             "orcid": null,
             "github": null
         },
-        "order": 6
+        "order": 10,
+        "memberships": [
+            {
+                "role": "undergraduate",
+                "joined": "2025",
+                "left": null
+            }
+        ],
+        "education": [],
+        "career": []
+    },
+    {
+        "id": "yeonji-kim",
+        "name": "Yeonji Kim",
+        "name_ko": "김연지",
+        "role": "undergraduate",
+        "position": "Undergraduate Student",
+        "status": "active",
+        "email": "kimyeonji1040 AT gmail.com",
+        "photo": null,
+        "organization_id": "schu-aiot",
+        "research_ids": [],
+        "research": [],
+        "joined": "2025",
+        "left": null,
+        "links": {
+            "homepage": null,
+            "google_scholar": null,
+            "orcid": null,
+            "github": null
+        },
+        "order": 11,
+        "memberships": [
+            {
+                "role": "undergraduate",
+                "joined": "2025",
+                "left": null
+            }
+        ],
+        "education": [],
+        "career": []
+    },
+    {
+        "id": "narae-baek",
+        "name": "Narae Baek",
+        "name_ko": "백나래",
+        "role": "undergraduate",
+        "position": "Undergraduate Student",
+        "status": "active",
+        "email": "narearangbnl AT gmail.com",
+        "photo": null,
+        "organization_id": "schu-aiot",
+        "research_ids": [],
+        "research": [],
+        "joined": "2025",
+        "left": null,
+        "links": {
+            "homepage": null,
+            "google_scholar": null,
+            "orcid": null,
+            "github": null
+        },
+        "order": 12,
+        "memberships": [
+            {
+                "role": "undergraduate",
+                "joined": "2025",
+                "left": null
+            }
+        ],
+        "education": [],
+        "career": []
+    },
+    {
+        "id": "jaeyeon-seo",
+        "name": "Jaeyeon Seo",
+        "name_ko": "서재연",
+        "role": "undergraduate",
+        "position": "Undergraduate Student",
+        "status": "active",
+        "email": "see12108 AT gmail.com",
+        "photo": null,
+        "organization_id": "schu-aiot",
+        "research_ids": [],
+        "research": [],
+        "joined": "2025",
+        "left": null,
+        "links": {
+            "homepage": null,
+            "google_scholar": null,
+            "orcid": null,
+            "github": null
+        },
+        "order": 13,
+        "memberships": [
+            {
+                "role": "undergraduate",
+                "joined": "2025",
+                "left": null
+            }
+        ],
+        "education": [],
+        "career": []
+    },
+    {
+        "id": "seoyoung-oh",
+        "name": "Seoyoung Oh",
+        "name_ko": "오서영",
+        "role": "undergraduate",
+        "position": "Undergraduate Student",
+        "status": "active",
+        "email": "ohseoyoung5532 AT gmail.com",
+        "photo": null,
+        "organization_id": "schu-aiot",
+        "research_ids": [],
+        "research": [],
+        "joined": "2025",
+        "left": null,
+        "links": {
+            "homepage": null,
+            "google_scholar": null,
+            "orcid": null,
+            "github": null
+        },
+        "order": 14,
+        "memberships": [
+            {
+                "role": "undergraduate",
+                "joined": "2025",
+                "left": null
+            }
+        ],
+        "education": [],
+        "career": []
+    },
+    {
+        "id": "hyungeun-kim",
+        "name": "Hyungeun Kim",
+        "name_ko": null,
+        "role": "intern",
+        "position": "Undergraduate Intern",
+        "status": "active",
+        "email": null,
+        "photo": null,
+        "organization_id": "schu-aiot",
+        "research_ids": [],
+        "research": [],
+        "joined": "2026",
+        "left": null,
+        "links": {
+            "homepage": null,
+            "google_scholar": null,
+            "orcid": null,
+            "github": null
+        },
+        "order": 15,
+        "memberships": [
+            {
+                "role": "intern",
+                "joined": "2026",
+                "left": null
+            }
+        ],
+        "education": [],
+        "career": []
+    },
+    {
+        "id": "seoyoung-heo",
+        "name": "Seoyoung Heo",
+        "name_ko": null,
+        "role": "intern",
+        "position": "Undergraduate Intern",
+        "status": "active",
+        "email": null,
+        "photo": null,
+        "organization_id": "schu-aiot",
+        "research_ids": [],
+        "research": [],
+        "joined": "2026",
+        "left": null,
+        "links": {
+            "homepage": null,
+            "google_scholar": null,
+            "orcid": null,
+            "github": null
+        },
+        "order": 16,
+        "memberships": [
+            {
+                "role": "intern",
+                "joined": "2026",
+                "left": null
+            }
+        ],
+        "education": [],
+        "career": []
+    },
+    {
+        "id": "edenia-siahaan",
+        "name": "Edenia Siahaan",
+        "name_ko": null,
+        "role": "intern",
+        "position": "Undergraduate Intern",
+        "status": "active",
+        "email": null,
+        "photo": null,
+        "organization_id": "schu-aiot",
+        "research_ids": [],
+        "research": [],
+        "joined": "2026",
+        "left": null,
+        "links": {
+            "homepage": null,
+            "google_scholar": null,
+            "orcid": null,
+            "github": null
+        },
+        "order": 17,
+        "memberships": [
+            {
+                "role": "intern",
+                "joined": "2026",
+                "left": null
+            }
+        ],
+        "education": [],
+        "career": []
+    },
+    {
+        "id": "kihun-yun",
+        "name": "Kihun Yun",
+        "name_ko": null,
+        "role": "intern",
+        "position": "Undergraduate Intern",
+        "status": "active",
+        "email": null,
+        "photo": null,
+        "organization_id": "schu-aiot",
+        "research_ids": [],
+        "research": [],
+        "joined": "2026",
+        "left": null,
+        "links": {
+            "homepage": null,
+            "google_scholar": null,
+            "orcid": null,
+            "github": null
+        },
+        "order": 18,
+        "memberships": [
+            {
+                "role": "intern",
+                "joined": "2026",
+                "left": null
+            }
+        ],
+        "education": [],
+        "career": []
+    },
+    {
+        "id": "constantino-msigwa",
+        "name": "Constantino Msigwa",
+        "name_ko": "콘스탄티노 '코스타' 므시그와",
+        "role": "ms",
+        "position": "M.S. Graduate",
+        "status": "alumni",
+        "email": "costa2021.sch AT gmail.com",
+        "photo": null,
+        "organization_id": "schu-aiot",
+        "research_ids": [],
+        "research": [],
+        "joined": "2021",
+        "left": "2023",
+        "links": {
+            "homepage": null,
+            "google_scholar": null,
+            "orcid": null,
+            "github": null
+        },
+        "order": 19,
+        "memberships": [
+            {
+                "role": "ms",
+                "joined": "2021",
+                "left": "2023"
+            }
+        ],
+        "education": [
+            {
+                "degree": "M.S.",
+                "institution": null,
+                "year": null
+            }
+        ],
+        "career": [
+            {
+                "year": 2023,
+                "description": "Ph.D. student at Soonchunhyang University"
+            }
+        ]
+    },
+    {
+        "id": "geonwoo-ji",
+        "name": "Geonwoo Ji",
+        "name_ko": "지건우",
+        "role": "ms",
+        "position": "M.S. Graduate",
+        "status": "alumni",
+        "email": "spacegray.ji AT gmail.com",
+        "photo": null,
+        "organization_id": "schu-aiot",
+        "research_ids": [],
+        "research": [],
+        "joined": "2017",
+        "left": "2024",
+        "links": {
+            "homepage": null,
+            "google_scholar": null,
+            "orcid": null,
+            "github": null
+        },
+        "order": 20,
+        "memberships": [
+            {
+                "role": "undergraduate",
+                "joined": "2017",
+                "left": "2022"
+            },
+            {
+                "role": "ms",
+                "joined": "2022",
+                "left": "2024"
+            }
+        ],
+        "education": [
+            {
+                "degree": "Bachelor's",
+                "institution": null,
+                "year": null
+            },
+            {
+                "degree": "M.S.",
+                "institution": null,
+                "year": null
+            }
+        ],
+        "career": [
+            {
+                "year": 2024,
+                "description": "Research assistant at Korea Electronics Technology Institute (KETI)"
+            }
+        ]
+    },
+    {
+        "id": "ester-ntambala",
+        "name": "Ester Ntambala",
+        "name_ko": "에스터 은탬발라",
+        "role": "ms",
+        "position": "M.S. Graduate",
+        "status": "alumni",
+        "email": "ester2022.sch AT gmail.com",
+        "photo": null,
+        "organization_id": "schu-aiot",
+        "research_ids": [],
+        "research": [],
+        "joined": "2022",
+        "left": "2024",
+        "links": {
+            "homepage": null,
+            "google_scholar": null,
+            "orcid": null,
+            "github": null
+        },
+        "order": 21,
+        "memberships": [
+            {
+                "role": "ms",
+                "joined": "2022",
+                "left": "2024"
+            }
+        ],
+        "education": [
+            {
+                "degree": "M.S.",
+                "institution": null,
+                "year": null
+            }
+        ],
+        "career": []
+    },
+    {
+        "id": "minji-an",
+        "name": "Minji An",
+        "name_ko": "안민지",
+        "role": "ms",
+        "position": "M.S. Graduate",
+        "status": "alumni",
+        "email": "minji010914 AT gmail.com",
+        "photo": null,
+        "organization_id": "schu-aiot",
+        "research_ids": [],
+        "research": [],
+        "joined": "2022",
+        "left": "2025",
+        "links": {
+            "homepage": null,
+            "google_scholar": null,
+            "orcid": null,
+            "github": null
+        },
+        "order": 22,
+        "memberships": [
+            {
+                "role": "undergraduate",
+                "joined": "2022",
+                "left": "2023"
+            },
+            {
+                "role": "ms",
+                "joined": "2023",
+                "left": "2025"
+            }
+        ],
+        "education": [
+            {
+                "degree": "Bachelor's",
+                "institution": null,
+                "year": null
+            },
+            {
+                "degree": "M.S.",
+                "institution": null,
+                "year": null
+            }
+        ],
+        "career": [
+            {
+                "year": 2025,
+                "description": "Research assistant at Korea Electronics Technology Institute (KETI)"
+            }
+        ]
+    },
+    {
+        "id": "seungwoo-baek",
+        "name": "Seungwoo Baek",
+        "name_ko": "백승우",
+        "role": "undergraduate",
+        "position": "Bachelor's Graduate",
+        "status": "alumni",
+        "email": "swbaek97 AT gmail.com",
+        "photo": null,
+        "organization_id": "schu-aiot",
+        "research_ids": [],
+        "research": [],
+        "joined": "2017",
+        "left": "2021",
+        "links": {
+            "homepage": null,
+            "google_scholar": null,
+            "orcid": null,
+            "github": null
+        },
+        "order": 23,
+        "memberships": [
+            {
+                "role": "undergraduate",
+                "joined": "2017",
+                "left": "2021"
+            }
+        ],
+        "education": [
+            {
+                "degree": "Bachelor's",
+                "institution": null,
+                "year": null
+            }
+        ],
+        "career": [
+            {
+                "year": 2022,
+                "description": "Master's student at Gwangju Institute of Science and Technology (GIST)"
+            }
+        ]
+    },
+    {
+        "id": "isu-jeong",
+        "name": "Isu Jeong",
+        "name_ko": "정이수",
+        "role": "undergraduate",
+        "position": "Bachelor's Graduate",
+        "status": "alumni",
+        "email": "isuu.jeong AT gmail.com",
+        "photo": null,
+        "organization_id": "schu-aiot",
+        "research_ids": [],
+        "research": [],
+        "joined": "2017",
+        "left": "2021",
+        "links": {
+            "homepage": null,
+            "google_scholar": null,
+            "orcid": null,
+            "github": null
+        },
+        "order": 24,
+        "memberships": [
+            {
+                "role": "undergraduate",
+                "joined": "2017",
+                "left": "2021"
+            }
+        ],
+        "education": [
+            {
+                "degree": "Bachelor's",
+                "institution": null,
+                "year": null
+            }
+        ],
+        "career": [
+            {
+                "year": 2025,
+                "description": "Integrated master's and Ph.D. program at Korea Advanced Institute of Science and Technology (KAIST)"
+            }
+        ]
+    },
+    {
+        "id": "eunsol-an",
+        "name": "Eunsol An",
+        "name_ko": "안은솔",
+        "role": "undergraduate",
+        "position": "Bachelor's Graduate",
+        "status": "alumni",
+        "email": "eunsol.iot AT gmail.com",
+        "photo": null,
+        "organization_id": "schu-aiot",
+        "research_ids": [],
+        "research": [],
+        "joined": "2017",
+        "left": "2021",
+        "links": {
+            "homepage": null,
+            "google_scholar": null,
+            "orcid": null,
+            "github": null
+        },
+        "order": 25,
+        "memberships": [
+            {
+                "role": "undergraduate",
+                "joined": "2017",
+                "left": "2021"
+            }
+        ],
+        "education": [
+            {
+                "degree": "Bachelor's",
+                "institution": null,
+                "year": null
+            }
+        ],
+        "career": [
+            {
+                "year": 2025,
+                "description": "Research staff at Korea Culture Technology Institute"
+            }
+        ]
+    },
+    {
+        "id": "yujin-kim",
+        "name": "Yujin Kim",
+        "name_ko": "김유진",
+        "role": "undergraduate",
+        "position": "Bachelor's Graduate",
+        "status": "alumni",
+        "email": "heyguys123 AT naver.com",
+        "photo": null,
+        "organization_id": "schu-aiot",
+        "research_ids": [],
+        "research": [],
+        "joined": "2017",
+        "left": "2022",
+        "links": {
+            "homepage": null,
+            "google_scholar": null,
+            "orcid": null,
+            "github": null
+        },
+        "order": 26,
+        "memberships": [
+            {
+                "role": "undergraduate",
+                "joined": "2017",
+                "left": "2022"
+            }
+        ],
+        "education": [
+            {
+                "degree": "Bachelor's",
+                "institution": null,
+                "year": null
+            }
+        ],
+        "career": [
+            {
+                "year": 2025,
+                "description": "Researcher at LG Electronics"
+            }
+        ]
+    },
+    {
+        "id": "seongchan-lee",
+        "name": "Seongchan Lee",
+        "name_ko": "이성찬",
+        "role": "undergraduate",
+        "position": "Bachelor's Graduate",
+        "status": "alumni",
+        "email": "seongchanno1 AT gmail.com",
+        "photo": null,
+        "organization_id": "schu-aiot",
+        "research_ids": [],
+        "research": [],
+        "joined": "2017",
+        "left": "2023",
+        "links": {
+            "homepage": null,
+            "google_scholar": null,
+            "orcid": null,
+            "github": null
+        },
+        "order": 27,
+        "memberships": [
+            {
+                "role": "undergraduate",
+                "joined": "2017",
+                "left": "2023"
+            }
+        ],
+        "education": [
+            {
+                "degree": "Bachelor's",
+                "institution": null,
+                "year": null
+            }
+        ],
+        "career": [
+            {
+                "year": 2025,
+                "description": "Master's student at Hanyang University"
+            }
+        ]
+    },
+    {
+        "id": "changwon-lee",
+        "name": "Changwon Lee",
+        "name_ko": "이창원",
+        "role": "undergraduate",
+        "position": "Bachelor's Graduate",
+        "status": "alumni",
+        "email": "lcw0115a AT gmail.com",
+        "photo": null,
+        "organization_id": "schu-aiot",
+        "research_ids": [],
+        "research": [],
+        "joined": "2021",
+        "left": "2023",
+        "links": {
+            "homepage": null,
+            "google_scholar": null,
+            "orcid": null,
+            "github": null
+        },
+        "order": 28,
+        "memberships": [
+            {
+                "role": "undergraduate",
+                "joined": "2021",
+                "left": "2023"
+            }
+        ],
+        "education": [
+            {
+                "degree": "Bachelor's",
+                "institution": null,
+                "year": null
+            }
+        ],
+        "career": [
+            {
+                "year": 2025,
+                "description": "Staff at VINE Telecom"
+            }
+        ]
+    },
+    {
+        "id": "chaewon-song",
+        "name": "Chaewon Song",
+        "name_ko": "송채원",
+        "role": "undergraduate",
+        "position": "Bachelor's Graduate",
+        "status": "alumni",
+        "email": "song8994 AT gmail.com",
+        "photo": null,
+        "organization_id": "schu-aiot",
+        "research_ids": [],
+        "research": [],
+        "joined": "2021",
+        "left": "2023",
+        "links": {
+            "homepage": null,
+            "google_scholar": null,
+            "orcid": null,
+            "github": null
+        },
+        "order": 29,
+        "memberships": [
+            {
+                "role": "undergraduate",
+                "joined": "2021",
+                "left": "2023"
+            }
+        ],
+        "education": [
+            {
+                "degree": "Bachelor's",
+                "institution": null,
+                "year": null
+            }
+        ],
+        "career": [
+            {
+                "year": 2026,
+                "description": "Researcher at HD Korea Shipbuilding & Offshore Engineering"
+            }
+        ]
+    },
+    {
+        "id": "kyeongho-jang",
+        "name": "Kyeongho Jang",
+        "name_ko": "장경호",
+        "role": "undergraduate",
+        "position": "Bachelor's Graduate",
+        "status": "alumni",
+        "email": "kh.jang.1227 AT gmail.com",
+        "photo": null,
+        "organization_id": "schu-aiot",
+        "research_ids": [],
+        "research": [],
+        "joined": "2022",
+        "left": "2024",
+        "links": {
+            "homepage": null,
+            "google_scholar": null,
+            "orcid": null,
+            "github": null
+        },
+        "order": 30,
+        "memberships": [
+            {
+                "role": "undergraduate",
+                "joined": "2022",
+                "left": "2024"
+            }
+        ],
+        "education": [
+            {
+                "degree": "Bachelor's",
+                "institution": null,
+                "year": null
+            }
+        ],
+        "career": [
+            {
+                "year": 2025,
+                "description": "Staff at dataX Inc., Japan"
+            }
+        ]
+    },
+    {
+        "id": "sion-jeon",
+        "name": "Sion Jeon",
+        "name_ko": "전시온",
+        "role": "undergraduate",
+        "position": "Bachelor's Graduate",
+        "status": "alumni",
+        "email": "a24349663 AT gmail.com",
+        "photo": null,
+        "organization_id": "schu-aiot",
+        "research_ids": [],
+        "research": [],
+        "joined": "2022",
+        "left": "2024",
+        "links": {
+            "homepage": null,
+            "google_scholar": null,
+            "orcid": null,
+            "github": null
+        },
+        "order": 31,
+        "memberships": [
+            {
+                "role": "undergraduate",
+                "joined": "2022",
+                "left": "2024"
+            }
+        ],
+        "education": [
+            {
+                "degree": "Bachelor's",
+                "institution": null,
+                "year": null
+            }
+        ],
+        "career": [
+            {
+                "year": 2025,
+                "description": "Staff at FNS, Inc., U.S."
+            }
+        ]
+    },
+    {
+        "id": "chanyeong-park",
+        "name": "Chanyeong Park",
+        "name_ko": "박찬영",
+        "role": "undergraduate",
+        "position": "Bachelor's Graduate",
+        "status": "alumni",
+        "email": "kksp98y142 AT gmail.com",
+        "photo": null,
+        "organization_id": "schu-aiot",
+        "research_ids": [],
+        "research": [],
+        "joined": "2022",
+        "left": "2024",
+        "links": {
+            "homepage": null,
+            "google_scholar": null,
+            "orcid": null,
+            "github": null
+        },
+        "order": 32,
+        "memberships": [
+            {
+                "role": "undergraduate",
+                "joined": "2022",
+                "left": "2024"
+            }
+        ],
+        "education": [
+            {
+                "degree": "Bachelor's",
+                "institution": null,
+                "year": null
+            }
+        ],
+        "career": [
+            {
+                "year": 2026,
+                "description": "Staff at PLANKLAB"
+            }
+        ]
+    },
+    {
+        "id": "ilhan-yu",
+        "name": "Ilhan Yu",
+        "name_ko": "유일한",
+        "role": "undergraduate",
+        "position": "Bachelor's Graduate",
+        "status": "alumni",
+        "email": "yih5025 AT gmail.com",
+        "photo": null,
+        "organization_id": "schu-aiot",
+        "research_ids": [],
+        "research": [],
+        "joined": "2022",
+        "left": "2024",
+        "links": {
+            "homepage": null,
+            "google_scholar": null,
+            "orcid": null,
+            "github": null
+        },
+        "order": 33,
+        "memberships": [
+            {
+                "role": "undergraduate",
+                "joined": "2022",
+                "left": "2024"
+            }
+        ],
+        "education": [
+            {
+                "degree": "Bachelor's",
+                "institution": null,
+                "year": null
+            }
+        ],
+        "career": [
+            {
+                "year": 2026,
+                "description": "Staff at AILingGo"
+            }
+        ]
+    },
+    {
+        "id": "hyunjin-choi",
+        "name": "Hyunjin Choi",
+        "name_ko": "최현진",
+        "role": "undergraduate",
+        "position": "Bachelor's Graduate",
+        "status": "alumni",
+        "email": "zn98520 AT gmail.com",
+        "photo": null,
+        "organization_id": "schu-aiot",
+        "research_ids": [],
+        "research": [],
+        "joined": "2024",
+        "left": "2024",
+        "links": {
+            "homepage": null,
+            "google_scholar": null,
+            "orcid": null,
+            "github": null
+        },
+        "order": 34,
+        "memberships": [
+            {
+                "role": "undergraduate",
+                "joined": "2024",
+                "left": "2024"
+            }
+        ],
+        "education": [
+            {
+                "degree": "Bachelor's",
+                "institution": null,
+                "year": null
+            }
+        ],
+        "career": [
+            {
+                "year": 2025,
+                "description": "Master's student at Gwangju Institute of Science and Technology (GIST)"
+            }
+        ]
+    },
+    {
+        "id": "hyeonjung-noh",
+        "name": "Hyeonjung Noh",
+        "name_ko": "노현정",
+        "role": "undergraduate",
+        "position": "Bachelor's Graduate",
+        "status": "alumni",
+        "email": "hjn010615 AT gmail.com",
+        "photo": null,
+        "organization_id": "schu-aiot",
+        "research_ids": [],
+        "research": [],
+        "joined": "2022",
+        "left": "2025",
+        "links": {
+            "homepage": null,
+            "google_scholar": null,
+            "orcid": null,
+            "github": null
+        },
+        "order": 35,
+        "memberships": [
+            {
+                "role": "undergraduate",
+                "joined": "2022",
+                "left": "2025"
+            }
+        ],
+        "education": [
+            {
+                "degree": "Bachelor's",
+                "institution": null,
+                "year": null
+            }
+        ],
+        "career": [
+            {
+                "year": 2026,
+                "description": "Staff at Ceragem"
+            }
+        ]
+    },
+    {
+        "id": "woojin-lim",
+        "name": "Woojin Lim",
+        "name_ko": "임우진",
+        "role": "undergraduate",
+        "position": "Bachelor's Graduate",
+        "status": "alumni",
+        "email": "woojin2296 AT gmail.com",
+        "photo": null,
+        "organization_id": "schu-aiot",
+        "research_ids": [],
+        "research": [],
+        "joined": "2022",
+        "left": "2026",
+        "links": {
+            "homepage": null,
+            "google_scholar": null,
+            "orcid": null,
+            "github": null
+        },
+        "order": 36,
+        "memberships": [
+            {
+                "role": "undergraduate",
+                "joined": "2022",
+                "left": "2026"
+            }
+        ],
+        "education": [
+            {
+                "degree": "Bachelor's",
+                "institution": null,
+                "year": null
+            }
+        ],
+        "career": [
+            {
+                "year": 2026,
+                "description": "Staff at Enki WhiteHat"
+            }
+        ]
+    },
+    {
+        "id": "sunnatulloh-mamurov",
+        "name": "Sunnatulloh Mamurov",
+        "name_ko": null,
+        "role": "intern",
+        "position": "Former Undergraduate Intern",
+        "status": "alumni",
+        "email": null,
+        "photo": null,
+        "organization_id": "schu-aiot",
+        "research_ids": [],
+        "research": [],
+        "joined": "2025",
+        "left": "2025",
+        "links": {
+            "homepage": null,
+            "google_scholar": null,
+            "orcid": null,
+            "github": null
+        },
+        "order": 37,
+        "memberships": [
+            {
+                "role": "intern",
+                "joined": "2025",
+                "left": "2025"
+            }
+        ],
+        "education": [],
+        "career": []
+    },
+    {
+        "id": "junseon-yeom",
+        "name": "Junseon Yeom",
+        "name_ko": null,
+        "role": "intern",
+        "position": "Former Undergraduate Intern",
+        "status": "alumni",
+        "email": null,
+        "photo": null,
+        "organization_id": "schu-aiot",
+        "research_ids": [],
+        "research": [],
+        "joined": "2024",
+        "left": "2026",
+        "links": {
+            "homepage": null,
+            "google_scholar": null,
+            "orcid": null,
+            "github": null
+        },
+        "order": 38,
+        "memberships": [
+            {
+                "role": "intern",
+                "joined": "2024",
+                "left": "2026"
+            }
+        ],
+        "education": [],
+        "career": []
+    },
+    {
+        "id": "jeongwon-cha",
+        "name": "Jeongwon Cha",
+        "name_ko": null,
+        "role": "intern",
+        "position": "Former Undergraduate Intern",
+        "status": "alumni",
+        "email": null,
+        "photo": null,
+        "organization_id": "schu-aiot",
+        "research_ids": [],
+        "research": [],
+        "joined": "2023",
+        "left": "2023",
+        "links": {
+            "homepage": null,
+            "google_scholar": null,
+            "orcid": null,
+            "github": null
+        },
+        "order": 39,
+        "memberships": [
+            {
+                "role": "intern",
+                "joined": "2023",
+                "left": "2023"
+            }
+        ],
+        "education": [],
+        "career": [
+            {
+                "year": 2025,
+                "description": "Student in the Department of Nursing at Chungnam National University"
+            }
+        ]
+    },
+    {
+        "id": "sunjin-na",
+        "name": "Sunjin Na",
+        "name_ko": null,
+        "role": "intern",
+        "position": "Former Undergraduate Intern",
+        "status": "alumni",
+        "email": null,
+        "photo": null,
+        "organization_id": "schu-aiot",
+        "research_ids": [],
+        "research": [],
+        "joined": "2022",
+        "left": "2022",
+        "links": {
+            "homepage": null,
+            "google_scholar": null,
+            "orcid": null,
+            "github": null
+        },
+        "order": 40,
+        "memberships": [
+            {
+                "role": "intern",
+                "joined": "2022",
+                "left": "2022"
+            }
+        ],
+        "education": [],
+        "career": []
+    },
+    {
+        "id": "youngeun-choi",
+        "name": "Youngeun Choi",
+        "name_ko": null,
+        "role": "intern",
+        "position": "Former Undergraduate Intern",
+        "status": "alumni",
+        "email": "cye6260 AT naver.com",
+        "photo": null,
+        "organization_id": "schu-aiot",
+        "research_ids": [],
+        "research": [],
+        "joined": "2019",
+        "left": "2021",
+        "links": {
+            "homepage": null,
+            "google_scholar": null,
+            "orcid": null,
+            "github": null
+        },
+        "order": 41,
+        "memberships": [
+            {
+                "role": "intern",
+                "joined": "2019",
+                "left": "2021"
+            }
+        ],
+        "education": [],
+        "career": [
+            {
+                "year": 2026,
+                "description": "Emma Healthcare"
+            }
+        ]
+    },
+    {
+        "id": "seungah-oh",
+        "name": "Seungah Oh",
+        "name_ko": null,
+        "role": "intern",
+        "position": "Former Undergraduate Intern",
+        "status": "alumni",
+        "email": "osa0215 AT gmail.com",
+        "photo": null,
+        "organization_id": "schu-aiot",
+        "research_ids": [],
+        "research": [],
+        "joined": "2021",
+        "left": "2021",
+        "links": {
+            "homepage": null,
+            "google_scholar": null,
+            "orcid": null,
+            "github": null
+        },
+        "order": 42,
+        "memberships": [
+            {
+                "role": "intern",
+                "joined": "2021",
+                "left": "2021"
+            }
+        ],
+        "education": [],
+        "career": [
+            {
+                "year": 2023,
+                "description": "Ericsson-LG"
+            }
+        ]
+    },
+    {
+        "id": "yeonju-kim",
+        "name": "Yeonju Kim",
+        "name_ko": null,
+        "role": "intern",
+        "position": "Former Undergraduate Intern",
+        "status": "alumni",
+        "email": "kyeonju23 AT gmail.com",
+        "photo": null,
+        "organization_id": "schu-aiot",
+        "research_ids": [],
+        "research": [],
+        "joined": "2021",
+        "left": "2021",
+        "links": {
+            "homepage": null,
+            "google_scholar": null,
+            "orcid": null,
+            "github": null
+        },
+        "order": 43,
+        "memberships": [
+            {
+                "role": "intern",
+                "joined": "2021",
+                "left": "2021"
+            }
+        ],
+        "education": [],
+        "career": [
+            {
+                "year": 2023,
+                "description": "AM"
+            }
+        ]
     }
 ]
