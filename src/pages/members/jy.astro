@@ -192,8 +192,11 @@ const activityItems = faculty.activities.map(
 // 6. Selected Publications
 // ==========================================
 
-const publications =
-    getPublicationsByMember(memberId);
+const publications = getPublicationsByMember(memberId)
+    .filter(publication =>
+        publication.category === "international_journal" ||
+        publication.category === "international_conference"
+    );
 
 
 const featuredPublications = publications.filter(

@@ -1,0 +1,39 @@
+---
+import {
+    getPublications,
+    getPublicationsByYear,
+    getPublicationsByMember,
+    getPublicationsByCategory
+} from "../utils/publications.next";
+
+const publications = getPublications();
+const publications2026 = getPublicationsByYear(2026);
+const myPublications = getPublicationsByMember("jy");
+
+const internationalJournals =
+    getPublicationsByCategory("international_journal");
+---
+
+<html lang="en">
+    <head>
+        <title>Publication Utility Test</title>
+    </head>
+    <body>
+        <h1>Publication Utility Test</h1>
+
+        <p>Total publications: {publications.length}</p>
+        <p>2026 publications: {publications2026.length}</p>
+        <p>Jaeseok Yun: {myPublications.length}</p>
+        <p>International journals: {internationalJournals.length}</p>
+
+        <h2>Publications</h2>
+
+        <ol>
+            {publications.map(publication => (
+                <li>
+                    {publication.title} ({publication.year})
+                </li>
+            ))}
+        </ol>
+    </body>
+</html>
