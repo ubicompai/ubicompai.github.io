@@ -1,0 +1,219 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PublicationItem from "../../components/PublicationItem.astro";
+
+import {
+    getPublicationsGroupedByYear
+} from "../../utils/publications";
+
+
+const yearGroups = getPublicationsGroupedByYear();
+---
+
+<BaseLayout
+    title="Publications"
+    description="Journal and conference publications from our research lab."
+>
+
+    <div class="page-heading">
+
+        <h1>Publications</h1>
+
+    </div>
+
+
+    {
+        yearGroups.length > 0 ? (
+
+            <>
+
+                <!-- Publication Year Navigation -->
+
+                <nav
+                    class="publication-years"
+                    aria-label="Publication years"
+                >
+
+                    {
+                        yearGroups.map(({ year }) => (
+
+                            <a href={`#year-${year}`}>
+
+                                {year}
+
+                            </a>
+
+                        ))
+                    }
+
+                </nav>
+
+
+                <!-- Publication Archive -->
+
+                <div class="publication-archive">
+
+                    {
+                        yearGroups.map(({ year, categories }) => (
+
+                            <section
+                                id={`year-${year}`}
+                                class="publication-year"
+                                aria-labelledby={`heading-${year}`}
+                            >
+
+                                <h2
+                                    id={`heading-${year}`}
+                                    class="publication-year-heading"
+                                >
+
+                                    {year}
+
+                                </h2>
+
+
+                                {
+                                    categories.map(group => (
+
+                                        <section
+                                            class="publication-category"
+                                            aria-labelledby={`heading-${year}-${group.category}`}
+                                        >
+
+                                            <h3
+                                                id={`heading-${year}-${group.category}`}
+                                                class="publication-category-heading"
+                                            >
+
+                                                {group.label}
+
+                                            </h3>
+
+
+                                            <div class="publication-list">
+
+                                                {
+                                                    group.publications.map(publication => (
+
+                                                        <PublicationItem
+                                                            publication={publication}
+                                                        />
+
+                                                    ))
+                                                }
+
+                                            </div>
+
+                                        </section>
+
+                                    ))
+                                }
+
+                            </section>
+
+                        ))
+                    }
+
+                </div>
+
+            </>
+
+        ) : (
+
+            <p>No publications are available yet.</p>
+
+        )
+    }
+
+</BaseLayout>
+
+
+<style>
+
+    .publication-years {
+        display: flex;
+        flex-wrap: wrap;
+
+        gap: var(--space-2, 0.5rem);
+
+        margin-bottom: var(--space-8, 2rem);
+    }
+
+
+    .publication-years a {
+        display: inline-flex;
+        align-items: center;
+
+        padding:
+            var(--space-1, 0.25rem)
+            var(--space-3, 0.75rem);
+
+        border:
+            1px solid var(--color-border, #e5e7eb);
+
+        border-radius: var(--radius-sm, 0.25rem);
+
+        color: inherit;
+
+        font-size: var(--font-size-sm, 0.875rem);
+        font-weight: 500;
+
+        text-decoration: none;
+    }
+
+
+    .publication-years a:hover {
+        background-color:
+            var(--color-surface, #f3f4f6);
+    }
+
+
+    .publication-years a:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+    }
+
+
+    .publication-year {
+        scroll-margin-top: 6rem;
+
+        padding-bottom: var(--space-8, 2rem);
+        margin-bottom: var(--space-8, 2rem);
+
+        border-bottom:
+            1px solid var(--color-border, #e5e7eb);
+    }
+
+
+    .publication-year:last-child {
+        padding-bottom: 0;
+        margin-bottom: 0;
+
+        border-bottom: none;
+    }
+
+
+    .publication-year-heading {
+        margin-top: 0;
+        margin-bottom: var(--space-6, 1.5rem);
+
+        font-size: var(--font-size-2xl, 1.75rem);
+        font-weight: 700;
+    }
+
+
+    .publication-category + .publication-category {
+        margin-top: var(--space-6, 1.5rem);
+    }
+
+
+    .publication-category-heading {
+        margin-bottom: var(--space-3, 0.75rem);
+
+        color: #2563eb;
+
+        font-size: 1.25rem;
+        font-weight: 700;
+    }
+
+</style>
