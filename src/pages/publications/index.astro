@@ -3,217 +3,431 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import PublicationItem from "../../components/PublicationItem.astro";
 
 import {
+    CATEGORY_LABELS,
+    PUBLICATION_CATEGORIES,
     getPublicationsGroupedByYear
 } from "../../utils/publications";
 
+import { getAwardsByPublication } from "../../utils/awards";
 
 const yearGroups = getPublicationsGroupedByYear();
+
+const total = yearGroups.reduce(
+    (count, group) => count + group.categories.reduce(
+        (subtotal, category) => subtotal + category.publications.length,
+        0
+    ),
+    0
+);
 ---
 
 <BaseLayout
     title="Publications"
     description="Journal and conference publications from our research lab."
 >
-
     <div class="page-heading">
-
         <h1>Publications</h1>
-
     </div>
 
+    {yearGroups.length > 0 ? (
+        <div data-publication-browser>
 
-    {
-        yearGroups.length > 0 ? (
-
-            <>
-
-                <!-- Publication Year Navigation -->
-
-                <nav
-                    class="publication-years"
-                    aria-label="Publication years"
-                >
-
-                    {
-                        yearGroups.map(({ year }) => (
-
-                            <a href={`#year-${year}`}>
-
-                                {year}
-
-                            </a>
-
-                        ))
-                    }
-
-                </nav>
-
-
-                <!-- Publication Archive -->
-
-                <div class="publication-archive">
-
-                    {
-                        yearGroups.map(({ year, categories }) => (
-
-                            <section
-                                id={`year-${year}`}
-                                class="publication-year"
-                                aria-labelledby={`heading-${year}`}
-                            >
-
-                                <h2
-                                    id={`heading-${year}`}
-                                    class="publication-year-heading"
-                                >
-
-                                    {year}
-
-                                </h2>
-
-
-                                {
-                                    categories.map(group => (
-
-                                        <section
-                                            class="publication-category"
-                                            aria-labelledby={`heading-${year}-${group.category}`}
-                                        >
-
-                                            <h3
-                                                id={`heading-${year}-${group.category}`}
-                                                class="publication-category-heading"
-                                            >
-
-                                                {group.label}
-
-                                            </h3>
-
-
-                                            <div class="publication-list">
-
-                                                {
-                                                    group.publications.map(publication => (
-
-                                                        <PublicationItem
-                                                            publication={publication}
-                                                        />
-
-                                                    ))
-                                                }
-
-                                            </div>
-
-                                        </section>
-
-                                    ))
-                                }
-
-                            </section>
-
-                        ))
-                    }
-
+            <!-- 1. Search and filters -->
+            <form
+                class="publication-filters"
+                data-publication-filters
+                aria-label="Filter publications"
+                hidden
+            >
+                <div class="filter-search">
+                    <label for="publication-search">Search</label>
+                    <input
+                        id="publication-search"
+                        type="search"
+                        placeholder="Title, author, venue, keyword..."
+                        autocomplete="off"
+                    />
                 </div>
 
-            </>
+                <div class="filter-options">
+                    <div class="filter-field">
+                        <label for="publication-year-filter">Year</label>
+                        <select id="publication-year-filter">
+                            <option value="">All years</option>
+                            {yearGroups.map(({ year }) => (
+                                <option value={String(year)}>{year}</option>
+                            ))}
+                        </select>
+                    </div>
 
-        ) : (
+                    <div class="filter-field">
+                        <label for="publication-category-filter">Category</label>
+                        <select id="publication-category-filter">
+                            <option value="">All categories</option>
+                            {PUBLICATION_CATEGORIES.map(category => (
+                                <option value={category}>
+                                    {CATEGORY_LABELS[category]}
+                                </option>
+                            ))}
+                        </select>
+                    </div>
+                </div>
 
-            <p>No publications are available yet.</p>
+                <div class="filter-actions">
+                    <label class="filter-checkbox">
+                        <input id="publication-award-filter" type="checkbox" />
+                        Award-winning papers only
+                    </label>
 
-        )
-    }
+                    <button type="reset" class="filter-reset">
+                        Reset filters
+                    </button>
+                </div>
 
+                <p class="publication-count" role="status" aria-live="polite">
+                    <span data-publication-count>{total}</span>
+                    of {total} publications
+                </p>
+            </form>
+
+            <!-- 2. Quick navigation -->
+            <nav class="publication-years" aria-label="Publication years" data-year-navigation>
+                {yearGroups.map(({ year }) => (
+                    <a href={`#year-${year}`} data-year-link={String(year)}>
+                        {year}
+                    </a>
+                ))}
+            </nav>
+
+            <p class="publication-empty" data-publication-empty hidden>
+                No publications match your filters.
+            </p>
+
+            <!-- 3. Year-first publication archive -->
+            <div class="publication-archive">
+                {yearGroups.map(({ year, categories }) => (
+                    <section
+                        id={`year-${year}`}
+                        class="publication-year"
+                        data-publication-year={String(year)}
+                        aria-labelledby={`heading-${year}`}
+                    >
+                        <h2 id={`heading-${year}`} class="publication-year-heading">
+                            {year}
+                        </h2>
+
+                        {categories.map(group => (
+                            <section
+                                class="publication-category"
+                                data-publication-category={group.category}
+                                aria-labelledby={`heading-${year}-${group.category}`}
+                            >
+                                <h3
+                                    id={`heading-${year}-${group.category}`}
+                                    class="publication-category-heading"
+                                >
+                                    {group.label}
+                                </h3>
+
+                                <div class="publication-list">
+                                    {group.publications.map(publication => (
+                                        <div
+                                            class="publication-entry"
+                                            data-publication-entry
+                                            data-id={publication.id}
+                                            data-year={String(year)}
+                                            data-category={group.category}
+                                            data-category-label={group.label}
+                                            data-doi={publication.doi ?? ""}
+                                            data-awarded={String(
+                                                getAwardsByPublication(publication.id).length > 0
+                                            )}
+                                        >
+                                            <PublicationItem publication={publication} />
+                                        </div>
+                                    ))}
+                                </div>
+                            </section>
+                        ))}
+                    </section>
+                ))}
+            </div>
+        </div>
+    ) : (
+        <p>No publications are available yet.</p>
+    )}
 </BaseLayout>
 
+<script>
+    function initPublicationFilters() {
+        const root = document.querySelector<HTMLElement>(
+            "[data-publication-browser]"
+        );
+
+        if (!root || root.dataset.initialized === "true") return;
+
+        const form = root.querySelector<HTMLFormElement>("[data-publication-filters]");
+        const search = root.querySelector<HTMLInputElement>("#publication-search");
+        const year = root.querySelector<HTMLSelectElement>("#publication-year-filter");
+        const category = root.querySelector<HTMLSelectElement>("#publication-category-filter");
+        const awarded = root.querySelector<HTMLInputElement>("#publication-award-filter");
+        const count = root.querySelector<HTMLElement>("[data-publication-count]");
+        const empty = root.querySelector<HTMLElement>("[data-publication-empty]");
+        const nav = root.querySelector<HTMLElement>("[data-year-navigation]");
+
+        if (!form || !search || !year || !category || !awarded || !count || !empty || !nav) {
+            return;
+        }
+
+        const entries = Array.from(root.querySelectorAll<HTMLElement>(
+            "[data-publication-entry]"
+        ));
+        const categoryGroups = Array.from(root.querySelectorAll<HTMLElement>(
+            "[data-publication-category]"
+        ));
+        const yearSections = Array.from(root.querySelectorAll<HTMLElement>(
+            "[data-publication-year]"
+        ));
+        const yearLinks = Array.from(root.querySelectorAll<HTMLElement>(
+            "[data-year-link]"
+        ));
+
+        const normalize = (value: string): string =>
+            value.normalize("NFKD")
+                .replace(/\p{M}/gu, "")
+                .toLowerCase()
+                .replace(/\s+/g, " ")
+                .trim();
+
+        // Precompute searchable text; publication content remains server-rendered.
+        // Include rendered author names, titles, venue, awards, DOI and cite key.
+        const indexed = entries.map(entry => ({
+            entry,
+            text: normalize([
+                entry.dataset.id ?? "",
+                entry.dataset.year ?? "",
+                entry.dataset.categoryLabel ?? "",
+                entry.dataset.doi ?? "",
+                entry.textContent ?? ""
+            ].join(" "))
+        }));
+
+        function applyFilters() {
+            const keywords = normalize(search!.value).split(" ").filter(Boolean);
+            const selectedYear = year!.value;
+            const selectedCategory = category!.value;
+            const onlyAwarded = awarded!.checked;
+
+            let visibleCount = 0;
+            const visibleYears = new Set<string>();
+
+            for (const { entry, text } of indexed) {
+                const matches =
+                    keywords.every(keyword => text.includes(keyword))
+                    && (!selectedYear || entry.dataset.year === selectedYear)
+                    && (!selectedCategory || entry.dataset.category === selectedCategory)
+                    && (!onlyAwarded || entry.dataset.awarded === "true");
+
+                entry.hidden = !matches;
+
+                if (matches) {
+                    visibleCount++;
+                    visibleYears.add(entry.dataset.year ?? "");
+                }
+            }
+
+            // Hide category and year headings when they have no visible publications.
+            for (const group of categoryGroups) {
+                group.hidden = !group.querySelector("[data-publication-entry]:not([hidden])");
+            }
+
+            for (const section of yearSections) {
+                section.hidden = !visibleYears.has(section.dataset.publicationYear ?? "");
+            }
+
+            for (const link of yearLinks) {
+                link.hidden = !visibleYears.has(link.dataset.yearLink ?? "");
+            }
+
+            nav!.hidden = visibleCount === 0;
+            count!.textContent = String(visibleCount);
+            empty!.hidden = visibleCount !== 0;
+        }
+
+        form.addEventListener("submit", event => event.preventDefault());
+        form.addEventListener("input", applyFilters);
+        form.addEventListener("change", applyFilters);
+
+        form.addEventListener("reset", event => {
+            event.preventDefault();
+            search.value = "";
+            year.value = "";
+            category.value = "";
+            awarded.checked = false;
+            applyFilters();
+        });
+
+        root.dataset.initialized = "true";
+        form.hidden = false;
+        applyFilters();
+    }
+
+    initPublicationFilters();
+    document.addEventListener("astro:page-load", initPublicationFilters);
+</script>
 
 <style>
+    /* Explicitly respect the hidden attribute even when a class sets display. */
+    [data-publication-browser] [hidden] {
+        display: none !important;
+    }
+
+    .publication-filters {
+        display: grid;
+        gap: var(--space-3, 0.75rem);
+        padding: var(--space-4, 1rem);
+        margin-bottom: var(--space-5, 1.25rem);
+        border: 1px solid var(--color-border, #e5e7eb);
+        border-radius: var(--radius-sm, 0.25rem);
+    }
+
+    .filter-search,
+    .filter-field {
+        display: grid;
+        gap: var(--space-1, 0.25rem);
+        min-width: 0;
+    }
+
+    .publication-filters label {
+        font-size: var(--font-size-sm, 0.875rem);
+        font-weight: 500;
+    }
+
+    .publication-filters input[type="search"],
+    .publication-filters select {
+        box-sizing: border-box;
+        width: 100%;
+        min-height: 2.5rem;
+        padding: 0.5rem 0.75rem;
+        border: 1px solid var(--color-border, #d1d5db);
+        border-radius: var(--radius-sm, 0.25rem);
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        font-size: var(--font-size-sm, 0.875rem);
+    }
+
+    .filter-options {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+        gap: var(--space-3, 0.75rem);
+    }
+
+    .filter-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-3, 0.75rem);
+    }
+
+    .filter-checkbox {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-2, 0.5rem);
+    }
+
+    .filter-reset {
+        padding: 0.4rem 0.75rem;
+        border: 1px solid var(--color-border, #d1d5db);
+        border-radius: var(--radius-sm, 0.25rem);
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        font-size: var(--font-size-sm, 0.875rem);
+        cursor: pointer;
+    }
+
+    .filter-reset:hover,
+    .publication-years a:hover {
+        background-color: var(--color-surface, #f3f4f6);
+    }
+
+    .publication-count {
+        margin: 0;
+        color: var(--color-muted, #64748b);
+        font-size: var(--font-size-sm, 0.875rem);
+    }
+
+    .publication-empty {
+        margin-block: var(--space-6, 1.5rem);
+        color: var(--color-muted, #64748b);
+    }
 
     .publication-years {
         display: flex;
         flex-wrap: wrap;
-
         gap: var(--space-2, 0.5rem);
-
         margin-bottom: var(--space-8, 2rem);
     }
-
 
     .publication-years a {
         display: inline-flex;
         align-items: center;
-
-        padding:
-            var(--space-1, 0.25rem)
-            var(--space-3, 0.75rem);
-
-        border:
-            1px solid var(--color-border, #e5e7eb);
-
+        padding: var(--space-1, 0.25rem) var(--space-3, 0.75rem);
+        border: 1px solid var(--color-border, #e5e7eb);
         border-radius: var(--radius-sm, 0.25rem);
-
         color: inherit;
-
         font-size: var(--font-size-sm, 0.875rem);
         font-weight: 500;
-
         text-decoration: none;
     }
 
-
-    .publication-years a:hover {
-        background-color:
-            var(--color-surface, #f3f4f6);
-    }
-
-
-    .publication-years a:focus-visible {
+    .publication-years a:focus-visible,
+    .publication-filters :is(button, input, select):focus-visible {
         outline: 2px solid currentColor;
         outline-offset: 2px;
     }
 
-
     .publication-year {
         scroll-margin-top: 6rem;
-
-        padding-bottom: var(--space-8, 2rem);
-        margin-bottom: var(--space-8, 2rem);
-
-        border-bottom:
-            1px solid var(--color-border, #e5e7eb);
     }
 
-
-    .publication-year:last-child {
-        padding-bottom: 0;
-        margin-bottom: 0;
-
-        border-bottom: none;
+    .publication-year:not([hidden]) ~ .publication-year:not([hidden]) {
+        margin-top: var(--space-8, 2rem);
+        padding-top: var(--space-8, 2rem);
+        border-top: 1px solid var(--color-border, #e5e7eb);
     }
-
 
     .publication-year-heading {
         margin-top: 0;
         margin-bottom: var(--space-6, 1.5rem);
-
         font-size: var(--font-size-2xl, 1.75rem);
         font-weight: 700;
     }
 
-
-    .publication-category + .publication-category {
+    .publication-category:not([hidden]) ~ .publication-category:not([hidden]) {
         margin-top: var(--space-6, 1.5rem);
     }
 
-
     .publication-category-heading {
         margin-bottom: var(--space-3, 0.75rem);
-
         color: #2563eb;
-
         font-size: 1.25rem;
-        font-weight: 700;
+        font-weight: 650;
     }
 
+    /* The wrapper handles spacing so only visible neighboring entries
+       have a separator, even when the list is filtered. */
+    .publication-entry:not([hidden]) ~ .publication-entry:not([hidden]) {
+        margin-top: var(--space-4, 1rem);
+        padding-top: var(--space-4, 1rem);
+        border-top: 1px solid var(--color-border, #e5e7eb);
+    }
+
+    @media (max-width: 560px) {
+        .filter-options {
+            grid-template-columns: 1fr;
+        }
+    }
 </style>
