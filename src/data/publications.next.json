@@ -2,8 +2,18 @@
   {
     "id": "MsigwaG-ieeeiotj26",
     "category": "international_journal",
-    "author_member_ids": ["godwin-msigwa", "minji-an", "ester-ntambala", "jy"],
-    "highlight_author_indices": [0, 1, 2, 3],
+    "author_member_ids": [
+      "godwin-msigwa",
+      "minji-an",
+      "ester-ntambala",
+      "jy"
+    ],
+    "highlight_author_indices": [
+      0,
+      1,
+      2,
+      3
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -13,19 +23,43 @@
   {
     "id": "MsigwaC-neurips26",
     "category": "international_conference",
-    "author_member_ids": ["constantino-msigwa", "denis-bernard", "jy"],
-    "highlight_author_indices": [0, 1, 2],
+    "author_member_ids": [
+      "constantino-msigwa",
+      "denis-bernard",
+      "jy"
+    ],
+    "highlight_author_indices": [
+      0,
+      1,
+      2
+    ],
     "research_ids": [],
     "project_ids": [],
-    "links": [],
+    "links": [
+      {
+        "type": "virtual",
+        "label": "Virtual",
+        "url": "https://neurips.cc/virtual/2026/loc/sydney/poster/154481"
+      }
+    ],
     "featured": false,
     "order": 1
   },
   {
     "id": "OhS-kcc26",
     "category": "domestic_conference",
-    "author_member_ids": ["seoyoung-oh", "hyodong-hwang", "godwin-msigwa", "jy"],
-    "highlight_author_indices": [0, 1, 2, 3],
+    "author_member_ids": [
+      "seoyoung-oh",
+      "hyodong-hwang",
+      "godwin-msigwa",
+      "jy"
+    ],
+    "highlight_author_indices": [
+      0,
+      1,
+      2,
+      3
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -35,8 +69,18 @@
   {
     "id": "SeoJ-kcc26",
     "category": "domestic_conference",
-    "author_member_ids": ["jaeyeon-seo", "yeongyun-woo", "godwin-msigwa", "jy"],
-    "highlight_author_indices": [0, 1, 2, 3],
+    "author_member_ids": [
+      "jaeyeon-seo",
+      "yeongyun-woo",
+      "godwin-msigwa",
+      "jy"
+    ],
+    "highlight_author_indices": [
+      0,
+      1,
+      2,
+      3
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -46,8 +90,18 @@
   {
     "id": "BaekN-kcc26",
     "category": "domestic_conference",
-    "author_member_ids": ["narae-baek", "hyodong-hwang", "constantino-msigwa", "jy"],
-    "highlight_author_indices": [0, 1, 2, 3],
+    "author_member_ids": [
+      "narae-baek",
+      "hyodong-hwang",
+      "constantino-msigwa",
+      "jy"
+    ],
+    "highlight_author_indices": [
+      0,
+      1,
+      2,
+      3
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -57,8 +111,19 @@
   {
     "id": "KimY-kcc26",
     "category": "domestic_conference",
-    "author_member_ids": ["yeonji-kim", "hyodong-hwang", "constantino-msigwa", null, "jy"],
-    "highlight_author_indices": [0, 1, 2, 4],
+    "author_member_ids": [
+      "yeonji-kim",
+      "hyodong-hwang",
+      "constantino-msigwa",
+      null,
+      "jy"
+    ],
+    "highlight_author_indices": [
+      0,
+      1,
+      2,
+      4
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -68,8 +133,18 @@
   {
     "id": "ChoiJ-kcc26",
     "category": "domestic_conference",
-    "author_member_ids": ["jeongwon-choi", "yeongyun-woo", "denis-bernard", "jy"],
-    "highlight_author_indices": [0, 1, 2, 3],
+    "author_member_ids": [
+      "jeongwon-choi",
+      "yeongyun-woo",
+      "denis-bernard",
+      "jy"
+    ],
+    "highlight_author_indices": [
+      0,
+      1,
+      2,
+      3
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -79,8 +154,19 @@
   {
     "id": "KimJ-kcc26",
     "category": "domestic_conference",
-    "author_member_ids": ["jimin-kim", "yeongyun-woo", "denis-bernard", null, "jy"],
-    "highlight_author_indices": [0, 1, 2, 4],
+    "author_member_ids": [
+      "jimin-kim",
+      "yeongyun-woo",
+      "denis-bernard",
+      null,
+      "jy"
+    ],
+    "highlight_author_indices": [
+      0,
+      1,
+      2,
+      4
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -90,8 +176,16 @@
   {
     "id": "BernardD-kbs25",
     "category": "international_journal",
-    "author_member_ids": ["denis-bernard", "constantino-msigwa", "jy"],
-    "highlight_author_indices": [0, 1, 2],
+    "author_member_ids": [
+      "denis-bernard",
+      "constantino-msigwa",
+      "jy"
+    ],
+    "highlight_author_indices": [
+      0,
+      1,
+      2
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -101,8 +195,16 @@
   {
     "id": "AnM-ieeeiotj25",
     "category": "international_journal",
-    "author_member_ids": ["minji-an", "godwin-msigwa", "jy"],
-    "highlight_author_indices": [0, 1, 2],
+    "author_member_ids": [
+      "minji-an",
+      "godwin-msigwa",
+      "jy"
+    ],
+    "highlight_author_indices": [
+      0,
+      1,
+      2
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -112,8 +214,18 @@
   {
     "id": "HwangH-ksc25",
     "category": "domestic_conference",
-    "author_member_ids": ["hyodong-hwang", "yeongyun-woo", "godwin-msigwa", "jy"],
-    "highlight_author_indices": [0, 1, 2, 3],
+    "author_member_ids": [
+      "hyodong-hwang",
+      "yeongyun-woo",
+      "godwin-msigwa",
+      "jy"
+    ],
+    "highlight_author_indices": [
+      0,
+      1,
+      2,
+      3
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -123,8 +235,18 @@
   {
     "id": "LimW-kcc25",
     "category": "domestic_conference",
-    "author_member_ids": ["woojin-lim", "jeongwon-choi", "minji-an", "jy"],
-    "highlight_author_indices": [0, 1, 2, 3],
+    "author_member_ids": [
+      "woojin-lim",
+      "jeongwon-choi",
+      "minji-an",
+      "jy"
+    ],
+    "highlight_author_indices": [
+      0,
+      1,
+      2,
+      3
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -134,8 +256,18 @@
   {
     "id": "SeokJ-kcc25",
     "category": "domestic_conference",
-    "author_member_ids": ["junhyun-seok", "jimin-kim", "minji-an", "jy"],
-    "highlight_author_indices": [0, 1, 2, 3],
+    "author_member_ids": [
+      "junhyun-seok",
+      "jimin-kim",
+      "minji-an",
+      "jy"
+    ],
+    "highlight_author_indices": [
+      0,
+      1,
+      2,
+      3
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -145,8 +277,18 @@
   {
     "id": "WooY-kcc25",
     "category": "domestic_conference",
-    "author_member_ids": ["yeongyun-woo", "hyodong-hwang", "minji-an", "jy"],
-    "highlight_author_indices": [0, 1, 2, 3],
+    "author_member_ids": [
+      "yeongyun-woo",
+      "hyodong-hwang",
+      "minji-an",
+      "jy"
+    ],
+    "highlight_author_indices": [
+      0,
+      1,
+      2,
+      3
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -156,8 +298,18 @@
   {
     "id": "KwonY-kcc25",
     "category": "domestic_conference",
-    "author_member_ids": [null, null, null, null, "minji-an", "jy"],
-    "highlight_author_indices": [4, 5],
+    "author_member_ids": [
+      null,
+      null,
+      null,
+      null,
+      "minji-an",
+      "jy"
+    ],
+    "highlight_author_indices": [
+      4,
+      5
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -167,8 +319,16 @@
   {
     "id": "MsigwaC-iot24",
     "category": "international_journal",
-    "author_member_ids": ["constantino-msigwa", "denis-bernard", "jy"],
-    "highlight_author_indices": [0, 1, 2],
+    "author_member_ids": [
+      "constantino-msigwa",
+      "denis-bernard",
+      "jy"
+    ],
+    "highlight_author_indices": [
+      0,
+      1,
+      2
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -178,8 +338,20 @@
   {
     "id": "JiG-ieeeiotj24",
     "category": "international_journal",
-    "author_member_ids": ["geonwoo-ji", null, null, "constantino-msigwa", "denis-bernard", "jy"],
-    "highlight_author_indices": [0, 3, 4, 5],
+    "author_member_ids": [
+      "geonwoo-ji",
+      null,
+      null,
+      "constantino-msigwa",
+      "denis-bernard",
+      "jy"
+    ],
+    "highlight_author_indices": [
+      0,
+      3,
+      4,
+      5
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -189,8 +361,16 @@
   {
     "id": "MsigwaG-eaai24",
     "category": "international_journal",
-    "author_member_ids": ["godwin-msigwa", "ester-ntambala", "jy"],
-    "highlight_author_indices": [0, 1, 2],
+    "author_member_ids": [
+      "godwin-msigwa",
+      "ester-ntambala",
+      "jy"
+    ],
+    "highlight_author_indices": [
+      0,
+      1,
+      2
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -200,8 +380,14 @@
   {
     "id": "SongC-ktcp24",
     "category": "domestic_journal",
-    "author_member_ids": ["chaewon-song", "jy"],
-    "highlight_author_indices": [0, 1],
+    "author_member_ids": [
+      "chaewon-song",
+      "jy"
+    ],
+    "highlight_author_indices": [
+      0,
+      1
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -211,8 +397,18 @@
   {
     "id": "YuI-kcc24",
     "category": "domestic_conference",
-    "author_member_ids": ["ilhan-yu", "geonwoo-ji", "minji-an", "jy"],
-    "highlight_author_indices": [0, 1, 2, 3],
+    "author_member_ids": [
+      "ilhan-yu",
+      "geonwoo-ji",
+      "minji-an",
+      "jy"
+    ],
+    "highlight_author_indices": [
+      0,
+      1,
+      2,
+      3
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -222,8 +418,18 @@
   {
     "id": "JeonS-kcc24",
     "category": "domestic_conference",
-    "author_member_ids": ["sion-jeon", "kyeongho-jang", "minji-an", "jy"],
-    "highlight_author_indices": [0, 1, 2, 3],
+    "author_member_ids": [
+      "sion-jeon",
+      "kyeongho-jang",
+      "minji-an",
+      "jy"
+    ],
+    "highlight_author_indices": [
+      0,
+      1,
+      2,
+      3
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -233,8 +439,19 @@
   {
     "id": "ChoiH-kcc24",
     "category": "domestic_conference",
-    "author_member_ids": ["hyunjin-choi", "chanyeong-park", "minji-an", null, "jy"],
-    "highlight_author_indices": [0, 1, 2, 4],
+    "author_member_ids": [
+      "hyunjin-choi",
+      "chanyeong-park",
+      "minji-an",
+      null,
+      "jy"
+    ],
+    "highlight_author_indices": [
+      0,
+      1,
+      2,
+      4
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -244,8 +461,17 @@
   {
     "id": "YimS-kcc24",
     "category": "domestic_conference",
-    "author_member_ids": [null, "geonwoo-ji", "minji-an", "jy"],
-    "highlight_author_indices": [1, 2, 3],
+    "author_member_ids": [
+      null,
+      "geonwoo-ji",
+      "minji-an",
+      "jy"
+    ],
+    "highlight_author_indices": [
+      1,
+      2,
+      3
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -255,8 +481,16 @@
   {
     "id": "BernardD-ieeeiotj23",
     "category": "international_journal",
-    "author_member_ids": ["denis-bernard", "constantino-msigwa", "jy"],
-    "highlight_author_indices": [0, 1, 2],
+    "author_member_ids": [
+      "denis-bernard",
+      "constantino-msigwa",
+      "jy"
+    ],
+    "highlight_author_indices": [
+      0,
+      1,
+      2
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -266,8 +500,16 @@
   {
     "id": "YunJ-eaai23",
     "category": "international_journal",
-    "author_member_ids": ["jy", null, null, null, null],
-    "highlight_author_indices": [0],
+    "author_member_ids": [
+      "jy",
+      null,
+      null,
+      null,
+      null
+    ],
+    "highlight_author_indices": [
+      0
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -277,8 +519,20 @@
   {
     "id": "JiG-bigcomp23",
     "category": "international_conference",
-    "author_member_ids": ["geonwoo-ji", "constantino-msigwa", "denis-bernard", null, null, "jy"],
-    "highlight_author_indices": [0, 1, 2, 5],
+    "author_member_ids": [
+      "geonwoo-ji",
+      "constantino-msigwa",
+      "denis-bernard",
+      null,
+      null,
+      "jy"
+    ],
+    "highlight_author_indices": [
+      0,
+      1,
+      2,
+      5
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -288,8 +542,18 @@
   {
     "id": "AnM-kcc23",
     "category": "domestic_conference",
-    "author_member_ids": ["minji-an", "chanyeong-park", "hyeonjung-noh", "jy"],
-    "highlight_author_indices": [0, 1, 2, 3],
+    "author_member_ids": [
+      "minji-an",
+      "chanyeong-park",
+      "hyeonjung-noh",
+      "jy"
+    ],
+    "highlight_author_indices": [
+      0,
+      1,
+      2,
+      3
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -299,8 +563,18 @@
   {
     "id": "JeonS-kcc23",
     "category": "domestic_conference",
-    "author_member_ids": ["sion-jeon", "kyeongho-jang", "geonwoo-ji", "jy"],
-    "highlight_author_indices": [0, 1, 2, 3],
+    "author_member_ids": [
+      "sion-jeon",
+      "kyeongho-jang",
+      "geonwoo-ji",
+      "jy"
+    ],
+    "highlight_author_indices": [
+      0,
+      1,
+      2,
+      3
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -310,8 +584,16 @@
   {
     "id": "AnM-jcci23",
     "category": "domestic_conference",
-    "author_member_ids": ["minji-an", "denis-bernard", "jy"],
-    "highlight_author_indices": [0, 1, 2],
+    "author_member_ids": [
+      "minji-an",
+      "denis-bernard",
+      "jy"
+    ],
+    "highlight_author_indices": [
+      0,
+      1,
+      2
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -321,8 +603,18 @@
   {
     "id": "MsigwaC-sensors22",
     "category": "international_journal",
-    "author_member_ids": ["constantino-msigwa", "seungwoo-baek", "denis-bernard", "jy"],
-    "highlight_author_indices": [0, 1, 2, 3],
+    "author_member_ids": [
+      "constantino-msigwa",
+      "seungwoo-baek",
+      "denis-bernard",
+      "jy"
+    ],
+    "highlight_author_indices": [
+      0,
+      1,
+      2,
+      3
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -332,8 +624,16 @@
   {
     "id": "JiG-jksci22",
     "category": "domestic_journal",
-    "author_member_ids": ["geonwoo-ji", "changwon-lee", "jy"],
-    "highlight_author_indices": [0, 1, 2],
+    "author_member_ids": [
+      "geonwoo-ji",
+      "changwon-lee",
+      "jy"
+    ],
+    "highlight_author_indices": [
+      0,
+      1,
+      2
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -343,8 +643,16 @@
   {
     "id": "LeeS-iemek22",
     "category": "domestic_journal",
-    "author_member_ids": ["seongchan-lee", null, null, "jy"],
-    "highlight_author_indices": [0, 3],
+    "author_member_ids": [
+      "seongchan-lee",
+      null,
+      null,
+      "jy"
+    ],
+    "highlight_author_indices": [
+      0,
+      3
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -354,8 +662,20 @@
   {
     "id": "JiG-ksci22",
     "category": "domestic_conference",
-    "author_member_ids": ["geonwoo-ji", "seongchan-lee", "constantino-msigwa", "denis-bernard", "jy"],
-    "highlight_author_indices": [0, 1, 2, 3, 4],
+    "author_member_ids": [
+      "geonwoo-ji",
+      "seongchan-lee",
+      "constantino-msigwa",
+      "denis-bernard",
+      "jy"
+    ],
+    "highlight_author_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -365,8 +685,13 @@
   {
     "id": "YunJ-ieeeiotj21",
     "category": "international_journal",
-    "author_member_ids": ["jy", null],
-    "highlight_author_indices": [0],
+    "author_member_ids": [
+      "jy",
+      null
+    ],
+    "highlight_author_indices": [
+      0
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -376,8 +701,18 @@
   {
     "id": "AnE-ktcp21",
     "category": "domestic_journal",
-    "author_member_ids": ["eunsol-an", "isu-jeong", "seungwoo-baek", "jy"],
-    "highlight_author_indices": [0, 1, 2, 3],
+    "author_member_ids": [
+      "eunsol-an",
+      "isu-jeong",
+      "seungwoo-baek",
+      "jy"
+    ],
+    "highlight_author_indices": [
+      0,
+      1,
+      2,
+      3
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -387,8 +722,13 @@
   {
     "id": "WooJ-sustainability20",
     "category": "international_journal",
-    "author_member_ids": [null, "jy"],
-    "highlight_author_indices": [1],
+    "author_member_ids": [
+      null,
+      "jy"
+    ],
+    "highlight_author_indices": [
+      1
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -398,8 +738,16 @@
   {
     "id": "DinhH-ieeeaccess20",
     "category": "international_journal",
-    "author_member_ids": [null, "jy", null, null, null],
-    "highlight_author_indices": [1],
+    "author_member_ids": [
+      null,
+      "jy",
+      null,
+      null,
+      null
+    ],
+    "highlight_author_indices": [
+      1
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -409,8 +757,13 @@
   {
     "id": "YunJ-ieeeiotj20",
     "category": "international_journal",
-    "author_member_ids": ["jy", null],
-    "highlight_author_indices": [0],
+    "author_member_ids": [
+      "jy",
+      null
+    ],
+    "highlight_author_indices": [
+      0
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -420,8 +773,21 @@
   {
     "id": "JeongI-jksci20",
     "category": "domestic_journal",
-    "author_member_ids": ["isu-jeong", "seungwoo-baek", "eunsol-an", "yujin-kim", null, "jy"],
-    "highlight_author_indices": [0, 1, 2, 3, 5],
+    "author_member_ids": [
+      "isu-jeong",
+      "seungwoo-baek",
+      "eunsol-an",
+      "yujin-kim",
+      null,
+      "jy"
+    ],
+    "highlight_author_indices": [
+      0,
+      1,
+      2,
+      3,
+      5
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -431,8 +797,19 @@
   {
     "id": "AnJ-ieeeiotj19",
     "category": "international_journal",
-    "author_member_ids": [null, null, null, "jy", null, null, null, null],
-    "highlight_author_indices": [3],
+    "author_member_ids": [
+      null,
+      null,
+      null,
+      "jy",
+      null,
+      null,
+      null,
+      null
+    ],
+    "highlight_author_indices": [
+      3
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -442,8 +819,15 @@
   {
     "id": "YunJ-sensors19",
     "category": "international_journal",
-    "author_member_ids": ["jy", null, null, null],
-    "highlight_author_indices": [0],
+    "author_member_ids": [
+      "jy",
+      null,
+      null,
+      null
+    ],
+    "highlight_author_indices": [
+      0
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -453,8 +837,15 @@
   {
     "id": "YunJ-ieeesensors19",
     "category": "international_conference",
-    "author_member_ids": ["jy", null, null, null],
-    "highlight_author_indices": [0],
+    "author_member_ids": [
+      "jy",
+      null,
+      null,
+      null
+    ],
+    "highlight_author_indices": [
+      0
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -464,8 +855,14 @@
   {
     "id": "JeongI-jksci19",
     "category": "domestic_journal",
-    "author_member_ids": ["isu-jeong", "jy"],
-    "highlight_author_indices": [0, 1],
+    "author_member_ids": [
+      "isu-jeong",
+      "jy"
+    ],
+    "highlight_author_indices": [
+      0,
+      1
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -475,8 +872,13 @@
   {
     "id": "WooJ-jksci19",
     "category": "domestic_journal",
-    "author_member_ids": [null, "jy"],
-    "highlight_author_indices": [1],
+    "author_member_ids": [
+      null,
+      "jy"
+    ],
+    "highlight_author_indices": [
+      1
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -486,8 +888,18 @@
   {
     "id": "JeongI-ksci19",
     "category": "domestic_conference",
-    "author_member_ids": ["isu-jeong", "seungwoo-baek", "seongchan-lee", "jy"],
-    "highlight_author_indices": [0, 1, 2, 3],
+    "author_member_ids": [
+      "isu-jeong",
+      "seungwoo-baek",
+      "seongchan-lee",
+      "jy"
+    ],
+    "highlight_author_indices": [
+      0,
+      1,
+      2,
+      3
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -497,8 +909,14 @@
   {
     "id": "AnE-ksci19",
     "category": "domestic_conference",
-    "author_member_ids": ["eunsol-an", "jy"],
-    "highlight_author_indices": [0, 1],
+    "author_member_ids": [
+      "eunsol-an",
+      "jy"
+    ],
+    "highlight_author_indices": [
+      0,
+      1
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -508,8 +926,15 @@
   {
     "id": "KimJ-ppna18",
     "category": "international_journal",
-    "author_member_ids": [null, null, "jy", null],
-    "highlight_author_indices": [2],
+    "author_member_ids": [
+      null,
+      null,
+      "jy",
+      null
+    ],
+    "highlight_author_indices": [
+      2
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -519,8 +944,12 @@
   {
     "id": "YunJ-jksci18",
     "category": "domestic_journal",
-    "author_member_ids": ["jy"],
-    "highlight_author_indices": [0],
+    "author_member_ids": [
+      "jy"
+    ],
+    "highlight_author_indices": [
+      0
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -530,8 +959,16 @@
   {
     "id": "FattahS-sensors17",
     "category": "international_journal",
-    "author_member_ids": [null, null, null, null, "jy"],
-    "highlight_author_indices": [4],
+    "author_member_ids": [
+      null,
+      null,
+      null,
+      null,
+      "jy"
+    ],
+    "highlight_author_indices": [
+      4
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -541,8 +978,13 @@
   {
     "id": "SungN-iemek17",
     "category": "domestic_journal",
-    "author_member_ids": [null, "jy"],
-    "highlight_author_indices": [1],
+    "author_member_ids": [
+      null,
+      "jy"
+    ],
+    "highlight_author_indices": [
+      1
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -552,8 +994,13 @@
   {
     "id": "SungN-jksci17",
     "category": "domestic_journal",
-    "author_member_ids": [null, "jy"],
-    "highlight_author_indices": [1],
+    "author_member_ids": [
+      null,
+      "jy"
+    ],
+    "highlight_author_indices": [
+      1
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -563,8 +1010,13 @@
   {
     "id": "RyuM-jksci17",
     "category": "domestic_journal",
-    "author_member_ids": [null, "jy"],
-    "highlight_author_indices": [1],
+    "author_member_ids": [
+      null,
+      "jy"
+    ],
+    "highlight_author_indices": [
+      1
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -574,8 +1026,17 @@
   {
     "id": "KovacsE-ieeecommag16",
     "category": "international_journal",
-    "author_member_ids": [null, null, null, "jy", null, null],
-    "highlight_author_indices": [3],
+    "author_member_ids": [
+      null,
+      null,
+      null,
+      "jy",
+      null,
+      null
+    ],
+    "highlight_author_indices": [
+      3
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -585,8 +1046,16 @@
   {
     "id": "KimJ-sensors16",
     "category": "international_journal",
-    "author_member_ids": [null, null, null, null, "jy"],
-    "highlight_author_indices": [4],
+    "author_member_ids": [
+      null,
+      null,
+      null,
+      null,
+      "jy"
+    ],
+    "highlight_author_indices": [
+      4
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],
@@ -596,8 +1065,16 @@
   {
     "id": "YunJ-ictc16",
     "category": "international_conference",
-    "author_member_ids": ["jy", null, null, null, null],
-    "highlight_author_indices": [0],
+    "author_member_ids": [
+      "jy",
+      null,
+      null,
+      null,
+      null
+    ],
+    "highlight_author_indices": [
+      0
+    ],
     "research_ids": [],
     "project_ids": [],
     "links": [],

@@ -1,300 +1,181 @@
 ---
 import type { Publication } from "../utils/publications";
-
-import {
-    getPublicationDetails
-} from "../utils/publications";
-
+import { getPublicationDetails } from "../utils/publications";
+import { getAwardsByPublication } from "../utils/awards";
 
 interface Props {
     publication: Publication;
     highlightMemberId?: string;
 }
 
+const { publication, highlightMemberId } = Astro.props;
 
-const {
-    publication,
-    highlightMemberId
-} = Astro.props;
-
-
-// Prepare resource links
-
+// Use verified links from the new metadata (including an automatically generated DOI).
 const candidates = [
-
     ...publication.resource_links,
-
-    {
-        type: "paper",
-        label: "Paper",
-        url: publication.links.paper
-    },
-
-    {
-        type: "code",
-        label: "Code",
-        url: publication.links.code
-    },
-
-    {
-        type: "project",
-        label: "Project",
-        url: publication.links.project
-    }
-
+    { type: "paper", label: "Paper", url: publication.links.paper },
+    { type: "code", label: "Code", url: publication.links.code },
+    { type: "project", label: "Project", url: publication.links.project }
 ];
 
-
 const seenUrls = new Set<string>();
-
-
 const links = candidates.filter(
-
-    (link): link is {
-        type: string;
-        label: string;
-        url: string;
-    } => {
-
-        if (!link.url || !/^https?:\/\//i.test(link.url))
-            return false;
-
-        if (seenUrls.has(link.url))
-            return false;
-
+    (link): link is { type: string; label: string; url: string } => {
+        if (!link.url || !/^https?:\/\//i.test(link.url)) return false;
+        if (seenUrls.has(link.url)) return false;
         seenUrls.add(link.url);
-
         return true;
     }
 );
 
-
 const titleUrl = links.find(link =>
     link.type === "paper" || link.type === "pdf"
-)?.url
-
-    ?? links.find(link => link.type === "doi")?.url
-
-    ?? null;
-
-
-// Format the publication title and details
+)?.url ?? links.find(link => link.type === "doi")?.url ?? null;
 
 const title = publication.title.trim().replace(/,+$/, "");
-
-
 const quotedTitle = /[!?]$/.test(title)
-
     ? `“${title}”,`
-
     : `“${title},”`;
 
-
 const details = getPublicationDetails(publication);
+const publicationAwards = getAwardsByPublication(publication.id);
 ---
 
 <article class="publication-item">
 
+    <!-- IEEE-inspired reference with full author names -->
+
     <p class="publication-reference">
-
-        <!-- Authors -->
-
         <span class="publication-authors">
-
-            {
-                publication.authors.map((author, index) => (
-
-                    <>
-
-                        {index > 0 ? ", " : ""}
-
-                        {
-                            (
-                                highlightMemberId
-                                    ? author.member_id === highlightMemberId
-                                    : author.highlight
-                            )
-
-                                ? <strong>{author.name}</strong>
-
-                                : <span>{author.name}</span>
-                        }
-
-                    </>
-
-                ))
-            }
-
+            {publication.authors.map((author, index) => (
+                <>
+                    {index > 0 ? ", " : ""}
+                    {(highlightMemberId
+                        ? author.member_id === highlightMemberId
+                        : author.highlight)
+                        ? <strong>{author.name}</strong>
+                        : <span>{author.name}</span>}
+                </>
+            ))}
         </span>
-
         {", "}
 
-
-        <!-- Publication Title -->
-
-        {
-            titleUrl ? (
-
-                <a
-                    class="publication-title"
-                    href={titleUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >{quotedTitle}</a>
-
-            ) : (
-
-                <span class="publication-title">
-                    {quotedTitle}
-                </span>
-
-            )
-        }
-
+        {titleUrl ? (
+            <a
+                class="publication-title"
+                href={titleUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+            >{quotedTitle}</a>
+        ) : (
+            <span class="publication-title">{quotedTitle}</span>
+        )}
         {" "}
 
-
-        <!-- Journal or Conference -->
-
-        {
-            publication.venue && (
-
-                <>
-
-                    <em class="publication-venue">
-                        {publication.venue}
-                    </em>
-
-                    {", "}
-
-                </>
-
-            )
-        }
-
-
-        <!-- Publication Details -->
-
-        <span class="publication-details">
-            {details}.
-        </span>
-
+        {publication.venue && (
+            <>
+                <em class="publication-venue">{publication.venue}</em>
+                {", "}
+            </>
+        )}
+        <span class="publication-details">{details}.</span>
     </p>
 
+    <!-- Publication awards -->
 
-    <!-- External Resources -->
+    {publicationAwards.length > 0 && (
+        <div class="publication-awards">
+            {publicationAwards.map(award => (
+                <span class="publication-award">
+                    {award.title}
+                    {award.title_ko ? ` (${award.title_ko})` : ""}
+                </span>
+            ))}
+        </div>
+    )}
 
-    {
-        links.length > 0 && (
+    <!-- External resources -->
 
-            <div class="publication-links">
-
-                {
-                    links.map(link => (
-
-                        <a
-                            href={link.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-
-                            {link.label}
-
-                        </a>
-
-                    ))
-                }
-
-            </div>
-
-        )
-    }
+    {links.length > 0 && (
+        <div class="publication-links">
+            {links.map(link => (
+                <a
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >{link.label}</a>
+            ))}
+        </div>
+    )}
 
 </article>
 
-
 <style>
-
     .publication-item {
         padding-block: var(--space-4, 1rem);
-
-        border-bottom:
-            1px solid var(--color-border, #e5e7eb);
+        border-bottom: 1px solid var(--color-border, #e5e7eb);
     }
-
 
     .publication-item:first-child {
         padding-top: 0;
     }
 
-
     .publication-item:last-child {
         padding-bottom: 0;
-
         border-bottom: none;
     }
 
-
     .publication-reference {
         margin: 0;
-
         font-size: var(--font-size-base, 1rem);
-
         line-height: 1.65;
-
         overflow-wrap: anywhere;
     }
-
 
     .publication-authors strong {
         font-weight: 650;
     }
 
-
     .publication-title {
         font-weight: inherit;
     }
-
 
     .publication-venue {
         font-style: italic;
     }
 
+    .publication-awards {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 0.5rem;
+    }
+
+    .publication-award {
+        color: #b91c1c;
+        font-size: var(--font-size-sm, 0.875rem);
+        font-weight: 600;
+    }
 
     .publication-links {
         display: flex;
         flex-wrap: wrap;
-
         gap: var(--space-2, 0.5rem);
-
         margin-top: var(--space-2, 0.5rem);
     }
-
 
     .publication-links a {
         display: inline-flex;
         align-items: center;
-
-        padding:
-            var(--space-1, 0.25rem)
-            var(--space-2, 0.5rem);
-
-        border:
-            1px solid var(--color-border, #e5e7eb);
-
+        padding: var(--space-1, 0.25rem) var(--space-2, 0.5rem);
+        border: 1px solid var(--color-border, #e5e7eb);
         border-radius: var(--radius-sm, 0.25rem);
-
         font-size: var(--font-size-xs, 0.75rem);
-
         text-decoration: none;
     }
-
 
     .publication-links a:hover {
-        background-color:
-            var(--color-surface, #f3f4f6);
-
+        background-color: var(--color-surface, #f3f4f6);
         text-decoration: none;
     }
-
 </style>

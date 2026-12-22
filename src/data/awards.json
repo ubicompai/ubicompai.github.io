@@ -1,29 +1,75 @@
 [
     {
-        "id": "award-2026-001",
+        "id": "award-2026-kcc-kimy",
+        "title": "Outstanding Undergraduate Paper",
+        "title_ko": "우수상",
+        "date": "2026",
+        "category": "outstanding-paper",
+        "awarding_organization_id": null,
+        "event": "2026 Korea Computer Congress",
+        "description": null,
+        "recipients": [],
+        "publication_ids": [
+            "KimY-kcc26"
+        ],
+        "project_ids": [],
+        "album_ids": [],
+        "image": null,
+        "url": null,
+        "featured": true
+    },
+    {
+        "id": "award-2025-ksc-hwangh",
+        "title": "Outstanding Undergraduate Paper",
+        "title_ko": "우수상",
+        "date": "2025",
+        "category": "outstanding-paper",
+        "awarding_organization_id": null,
+        "event": "2025 Korea Software Congress",
+        "description": null,
+        "recipients": [],
+        "publication_ids": [
+            "HwangH-ksc25"
+        ],
+        "project_ids": [],
+        "album_ids": [],
+        "image": null,
+        "url": null,
+        "featured": true
+    },
+    {
+        "id": "award-2024-kcc-yui",
+        "title": "Best Undergraduate Paper",
+        "title_ko": "최우수상",
+        "date": "2024",
+        "category": "best-paper",
+        "awarding_organization_id": null,
+        "event": "2024 Korea Computer Congress",
+        "description": null,
+        "recipients": [],
+        "publication_ids": [
+            "YuI-kcc24"
+        ],
+        "project_ids": [],
+        "album_ids": [],
+        "image": null,
+        "url": null,
+        "featured": true
+    },
+    {
+        "id": "award-2016-ictc-yunj",
         "title": "Best Paper Award",
         "title_ko": null,
-        "date": "2026-12-10",
+        "date": "2016",
         "category": "best-paper",
-        "awarding_organization_id": "example-conference-committee",
-        "event": "Example International Conference",
-        "description": "Recognition for outstanding research on multimodal 3D object detection.",
-        "recipients": [
-            {
-                "name": "Student A",
-                "member_id": "student01"
-            },
-            {
-                "name": "Jaeseok Yun",
-                "member_id": "jyun"
-            }
-        ],
+        "awarding_organization_id": null,
+        "event": "2016 International Conference on Information and Communication Technology Convergence (ICTC)",
+        "description": null,
+        "recipients": [],
         "publication_ids": [
-            "pub-2026-001"
+            "YunJ-ictc16"
         ],
-        "project_ids": [
-            "proj-2026-001"
-        ],
+        "project_ids": [],
         "album_ids": [],
         "image": null,
         "url": null,
