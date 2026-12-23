@@ -43,7 +43,9 @@ const displayName = faculty.degree
     : member.name;
 
 
-const externalLinks = [
+const contactEmails = faculty.contact_emails ?? [];
+
+const memberLinks = [
 
     {
         label: "Homepage",
@@ -65,7 +67,19 @@ const externalLinks = [
         url: member.links?.github
     }
 
-].filter(link => Boolean(link.url));
+];
+
+const seenUrls = new Set<string>();
+
+const externalLinks = [
+    ...(faculty.profile_links ?? []),
+    ...memberLinks
+].filter((link): link is { label: string; url: string } => {
+    if (!link.url || !/^https?:\/\//i.test(link.url)) return false;
+    if (seenUrls.has(link.url)) return false;
+    seenUrls.add(link.url);
+    return true;
+});
 ---
 
 <section
@@ -213,7 +227,8 @@ const externalLinks = [
 
         {
             (
-                member.email
+                contactEmails.length > 0
+                || member.email
                 || faculty.phone
                 || faculty.office
             )
@@ -222,26 +237,24 @@ const externalLinks = [
                 <dl class="faculty-contact">
 
                     {
-                        member.email && (
-
+                        contactEmails.length > 0 ? (
                             <div>
-
                                 <dt>Email</dt>
-
-                                <dd>
-
-                                    <a
-                                        href={`mailto:${member.email}`}
-                                    >
-
-                                        {member.email}
-
-                                    </a>
-
+                                <dd class="faculty-emails">
+                                    {contactEmails.map(email => (
+                                        <span>{email}</span>
+                                    ))}
                                 </dd>
-
                             </div>
-
+                        ) : member.email && (
+                            <div>
+                                <dt>Email</dt>
+                                <dd>
+                                    <a href={`mailto:${member.email}`}>
+                                        {member.email}
+                                    </a>
+                                </dd>
+                            </div>
                         )
                     }
 
@@ -459,6 +472,13 @@ const externalLinks = [
         margin: 0;
 
         overflow-wrap: anywhere;
+    }
+
+
+    .faculty-emails {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-1);
     }
 
 

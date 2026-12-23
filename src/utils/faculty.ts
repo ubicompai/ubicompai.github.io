@@ -39,7 +39,11 @@ export interface Experience {
 
     start_year: number | null;
 
+    start_month?: number | null;
+
     end_year: number | null;
+
+    end_month?: number | null;
 
     current: boolean;
 
@@ -65,6 +69,36 @@ export interface AcademicActivity {
 }
 
 
+export interface Teaching {
+
+    undergraduate: string[];
+
+    graduate: string[];
+
+    previously_taught: string[];
+}
+
+
+export interface AcademicService {
+
+    conferences: string[];
+
+    other_conferences: boolean;
+
+    journals: string[];
+
+    other_journals: boolean;
+}
+
+
+export interface FacultyProfileLink {
+
+    label: string;
+
+    url: string;
+}
+
+
 export interface Faculty {
 
     member_id: string;
@@ -84,6 +118,14 @@ export interface Faculty {
     experience: Experience[];
 
     activities: AcademicActivity[];
+
+    teaching?: Teaching;
+
+    academic_service?: AcademicService;
+
+    profile_links?: FacultyProfileLink[];
+
+    contact_emails?: string[];
 }
 
 

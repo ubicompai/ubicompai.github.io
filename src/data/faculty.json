@@ -1,27 +1,183 @@
-
 [
     {
         "member_id": "jy",
         "degree": "Ph.D.",
         "biography": [
-            "Jaeseok Yun is an Associate Professor at Soonchunhyang University.",
-            "His research interests include Computer Vision, Robotics, and AI Applications, with an emphasis on intelligent perception, autonomous systems, and practical AI technologies."
+            "Jaeseok Yun (윤재석) is an associate professor in the [Major of Artificial Intelligence of Things](https://amci.sch.ac.kr/digital/aiot) within the School of Digital Medicine and in the Department of Internet of Things at [Soonchunhyang University](https://www.sch.ac.kr/) (SCHU, 순천향대학교), Asan, South Korea.",
+            "Before joining SCHU, he was a senior researcher at the IoT Platform Research Center of the [Korea Electronics Technology Institute](https://www.keti.re.kr/) (KETI, 한국전자기술연구원), Seongnam, South Korea, from September 2009 to August 2016. From September 2006 to August 2009, he was a postdoctoral research scientist in the Ubiquitous Computing Research Group, supervised by Dr. [Gregory D. Abowd](https://research.gatech.edu/gregory-abowd), in the School of Interactive Computing at the Georgia Institute of Technology (Georgia Tech), Georgia, USA.",
+            "He earned his M.S. and Ph.D. (advised by Dr. [Jeha Ryu](https://hr.gist.ac.kr/prog/gsPerson/hr/P/P00001509/sub02_00/view.do) and Dr. [Woontack Woo](https://uvrlab.org/members/woontack-woo-91)) in Mechatronics Engineering from Gwangju Institute of Science and Technology (GIST, 광주과학기술원) in 1999 and 2006, respectively, and B.S. in Electronics Engineering from Chonnam National University (전남대학교) in 1997.",
+            "His research interests include computer vision, robotics, and AI applications for real-world problems."
         ],
         "office": null,
         "phone": null,
         "cv": "/documents/members/jy-cv.pdf",
-        "education": [],
+        "education": [
+            {
+                "degree": "Ph.D.",
+                "field": "Mechatronics Engineering",
+                "organization_id": null,
+                "organization_name": "Gwangju Institute of Science and Technology (GIST)",
+                "start_year": null,
+                "end_year": 2006,
+                "description": "Thesis: User Identification System using User’s Gait over the ubiFloor. Advisor: Dr. Jeha Ryu."
+            },
+            {
+                "degree": "M.S.",
+                "field": "Mechatronics Engineering",
+                "organization_id": null,
+                "organization_name": "Gwangju Institute of Science and Technology (GIST)",
+                "start_year": null,
+                "end_year": 1999,
+                "description": "Thesis: Implementation of a Stable Observer-Based Trajectory Controller in a Rigid Robot. Advisor: Dr. Byung-Ha Ahn."
+            },
+            {
+                "degree": "B.S.",
+                "field": "Electronics Engineering",
+                "organization_id": null,
+                "organization_name": "Chonnam National University",
+                "start_year": null,
+                "end_year": 1997,
+                "description": null
+            }
+        ],
         "experience": [
             {
                 "position": "Associate Professor",
                 "organization_id": "schu",
-                "organization_name": null,
-                "start_year": null,
+                "organization_name": "Soonchunhyang University",
+                "start_year": 2016,
+                "start_month": 9,
                 "end_year": null,
+                "end_month": null,
                 "current": true,
-                "description": null
+                "description": "Major of Artificial Intelligence of Things, School of Digital Medicine; Department of Internet of Things"
+            },
+            {
+                "position": "Senior Researcher",
+                "organization_id": null,
+                "organization_name": "Korea Electronics Technology Institute (KETI)",
+                "start_year": 2009,
+                "start_month": 9,
+                "end_year": 2016,
+                "end_month": 8,
+                "current": false,
+                "description": "IoT Platform Research Center (now the Autonomous IoT Research Center)"
+            },
+            {
+                "position": "Postdoctoral Research Scientist",
+                "organization_id": null,
+                "organization_name": "Georgia Institute of Technology (Georgia Tech)",
+                "start_year": 2006,
+                "start_month": 9,
+                "end_year": 2009,
+                "end_month": 8,
+                "current": false,
+                "description": "Ubiquitous Computing Research Group, School of Interactive Computing"
             }
         ],
-        "activities": []
+        "activities": [
+            {
+                "role": "Department Chair",
+                "organization_id": "schu",
+                "organization_name": "Soonchunhyang University",
+                "start_year": 2026,
+                "end_year": null,
+                "current": true,
+                "description": "Department of Internet of Things"
+            },
+            {
+                "role": "Associate Vice President for Admissions",
+                "organization_id": "schu",
+                "organization_name": "Soonchunhyang University",
+                "start_year": 2021,
+                "end_year": 2022,
+                "current": false,
+                "description": null
+            },
+            {
+                "role": "Department Chair",
+                "organization_id": "schu",
+                "organization_name": "Soonchunhyang University",
+                "start_year": 2016,
+                "end_year": 2020,
+                "current": false,
+                "description": "Department of Internet of Things"
+            }
+        ],
+        "teaching": {
+            "undergraduate": [
+                "Data Analysis",
+                "Applied Statistics",
+                "Machine Learning",
+                "Deep Learning",
+                "Computer Vision",
+                "Deep Reinforcement Learning"
+            ],
+            "graduate": [
+                "Mathematical Foundations for AI",
+                "Statistics for Data Science",
+                "Time Series Analysis",
+                "Generative Modeling",
+                "Special Topics in Artificial Intelligence"
+            ],
+            "previously_taught": [
+                "Intro to IoT",
+                "C Programming",
+                "Java Programming",
+                "Embedded Systems",
+                "IoT Platforms"
+            ]
+        },
+        "academic_service": {
+            "conferences": [
+                "AAAI",
+                "CVPR",
+                "ICML",
+                "NeurIPS"
+            ],
+            "other_conferences": true,
+            "journals": [
+                "Computers in Biology and Medicine",
+                "Engineering Applications of Artificial Intelligence",
+                "Expert Systems with Applications",
+                "IEEE Internet of Things Journal",
+                "IEEE Sensors Journal",
+                "IEEE Transactions on Cybernetics",
+                "IEEE Transactions on Industrial Informatics",
+                "IEEE Transactions on Systems, Man, and Cybernetics: Systems",
+                "Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies (IMWUT)"
+            ],
+            "other_journals": true
+        },
+        "profile_links": [
+            {
+                "label": "Google Scholar",
+                "url": "https://scholar.google.com/citations?user=FVKhoEEAAAAJ&hl=en"
+            },
+            {
+                "label": "DBLP",
+                "url": "https://dblp.org/pid/17/319.html"
+            },
+            {
+                "label": "ORCID",
+                "url": "https://orcid.org/0000-0003-3225-9597"
+            },
+            {
+                "label": "OpenReview",
+                "url": "https://openreview.net/profile?id=~Jaeseok_Yun1"
+            },
+            {
+                "label": "Scopus",
+                "url": "https://www.scopus.com/authid/detail.uri?authorId=13610667100"
+            },
+            {
+                "label": "LinkedIn",
+                "url": "https://www.linkedin.com/in/jaeseokyun"
+            }
+        ],
+        "contact_emails": [
+            "yun AT sch.ac.kr",
+            "jaeseok.sch AT gmail.com"
+        ]
     }
 ]

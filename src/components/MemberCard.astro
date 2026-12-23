@@ -1,386 +1,305 @@
-
 ---
 import type { Member } from "../utils/members";
 
-
 interface Props {
-
     member: Member;
-
     showResearch?: boolean;
-
     showEmail?: boolean;
-
     showLinks?: boolean;
 }
-
 
 const {
     member,
     showResearch = true,
-    showEmail = false,
+    showEmail = true,
     showLinks = true
 } = Astro.props;
 
 
+// 1. Overall laboratory membership period
+function getYear(value: string | number | null | undefined) {
+    const match = String(value ?? "").match(/^\d{4}/);
+    return match?.[0] ?? null;
+}
+
+const joinedYear = getYear(member.joined);
+const leftYear = getYear(member.left);
+
+const duration = joinedYear
+    ? member.status === "active"
+        ? `${joinedYear}–Present`
+        : leftYear && joinedYear !== leftYear
+            ? `${joinedYear}–${leftYear}`
+            : joinedYear
+    : null;
+
+
+// 2. Completed education (only when details are available)
+const educationItems = (member.education ?? [])
+    .filter(item => item.institution || item.year)
+    .map(item => [
+        item.degree,
+        item.institution,
+        item.year
+    ].filter(Boolean).join(", "));
+
+
+// 3. Email and external links
+const email = member.email?.trim() || null;
+
+// Preserve the original display text, but make " AT " addresses clickable.
+const normalizedEmail = email
+    ?.replace(/\s+AT\s+/i, "@")
+    .replace(/\s*@\s*/g, "@");
+
+const emailHref = normalizedEmail
+    && /^[^\s@?#&]+@[^\s@?#&]+\.[^\s@?#&]+$/.test(normalizedEmail)
+    ? `mailto:${normalizedEmail}`
+    : null;
+
 const externalLinks = [
+    { label: "GitHub", url: member.links?.github },
+    { label: "Homepage", url: member.links?.homepage },
+    { label: "Google Scholar", url: member.links?.google_scholar },
+    { label: "ORCID", url: member.links?.orcid }
+].filter(link => Boolean(link.url?.trim()));
 
-    {
-        label: "Homepage",
-        url: member.links?.homepage
-    },
-
-    {
-        label: "Google Scholar",
-        url: member.links?.google_scholar
-    },
-
-    {
-        label: "ORCID",
-        url: member.links?.orcid
-    },
-
-    {
-        label: "GitHub",
-        url: member.links?.github
-    }
-
-].filter(link => Boolean(link.url));
+const hasContacts = (showEmail && email)
+    || (showLinks && externalLinks.length > 0);
 ---
 
 <article class="member-card">
 
-    <!-- ==========================================
-         1. Profile Photograph
-         ========================================== -->
+    <!-- Compact portrait and identity -->
+    <div class="member-header">
 
-    <div class="member-photo">
-
-        {
-            member.photo
-
-                ? (
-
-                    <img
-                        src={member.photo}
-                        alt={member.name}
-                        loading="lazy"
-                        width="600"
-                        height="450"
-                    />
-
-                )
-
-                : (
-
-                    <div
-                        class="photo-placeholder"
-                        aria-hidden="true"
-                    >
-
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            viewBox="0 0 120 120"
-                            fill="currentColor"
-                        >
-
-                            <circle
-                                cx="60"
-                                cy="38"
-                                r="22"
-                            />
-
-                            <path
-                                d="M16 110 V100
-                                   C16 50 104 50 104 100
-                                   V110 Z"
-                            />
-
-                        </svg>
-
-                    </div>
-
-                )
-        }
-
-    </div>
-
-
-    <!-- ==========================================
-         2. Basic Information
-         ========================================== -->
-
-    <div class="member-content">
-
-        <h3 class="member-name">
-
-            {member.name}
-
-        </h3>
-
-
-        {
-            member.name_ko && (
-
-                <p class="member-name-ko">
-                    {member.name_ko}
-                </p>
-
-            )
-        }
-
-
-        <p class="member-position">
-
-            {member.position}
-
-        </p>
-
-
-        <!-- ======================================
-             3. Research Interests
-             ====================================== -->
-
-        {
-            showResearch
-            && member.research.length > 0
-            && (
-
-                <div class="member-research">
-
-                    <h4>Research Interests</h4>
-
-                    <p>
-
-                        {member.research.join(", ")}
-
-                    </p>
-
-                </div>
-
-            )
-        }
-
-
-        <!-- ======================================
-             4. Email
-             ====================================== -->
-
-        {
-            showEmail
-            && member.email
-            && (
-
-                <div class="member-email">
-
-                    <a href={`mailto:${member.email}`}>
-
-                        {member.email}
-
-                    </a>
-
-                </div>
-
-            )
-        }
-
-
-        <!-- ======================================
-             5. External Links
-             ====================================== -->
-
-        {
-            showLinks
-            && externalLinks.length > 0
-            && (
-
-                <div class="member-links">
-
-                    {
-                        externalLinks.map(link => (
-
-                            <a
-                                href={link.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
+        <div class="member-photo">
+            {
+                member.photo
+                    ? (
+                        <img
+                            src={member.photo}
+                            alt={member.name}
+                            loading="lazy"
+                            width="192"
+                            height="224"
+                        />
+                    )
+                    : (
+                        <div class="photo-placeholder" aria-hidden="true">
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 120 120"
+                                fill="currentColor"
+                                aria-hidden="true"
                             >
+                                <circle cx="60" cy="38" r="22" />
+                                <path d="M16 110 V100 C16 50 104 50 104 100 V110 Z" />
+                            </svg>
+                        </div>
+                    )
+            }
+        </div>
 
-                                {link.label}
+        <div class="member-content">
+            <h3 class="member-name">{member.name}</h3>
 
-                            </a>
+            {
+                member.name_ko && (
+                    <p class="member-name-ko" lang="ko">{member.name_ko}</p>
+                )
+            }
 
-                        ))
-                    }
+            <p class="member-position">{member.position}</p>
 
-                </div>
-
-            )
-        }
+            {
+                duration && (
+                    <p class="member-duration">{duration}</p>
+                )
+            }
+        </div>
 
     </div>
+
+    <!-- Completed degrees, where available -->
+    {
+        educationItems.length > 0 && (
+            <div class="member-education">
+                {
+                    educationItems.map(item => (
+                        <p>{item}</p>
+                    ))
+                }
+            </div>
+        )
+    }
+
+    <!-- Research interests -->
+    {
+        showResearch && member.research.length > 0 && (
+            <div class="member-research">
+                <h4>Research Interests</h4>
+                <p>{member.research.join(", ")}</p>
+            </div>
+        )
+    }
+
+    <!-- Optional contact information -->
+    {
+        hasContacts && (
+            <div class="member-contacts">
+                {
+                    showEmail && email && (
+                        <div class="member-email">
+                            {
+                                emailHref
+                                    ? <a href={emailHref}>{email}</a>
+                                    : <span>{email}</span>
+                            }
+                        </div>
+                    )
+                }
+
+                {
+                    showLinks && externalLinks.length > 0 && (
+                        <div class="member-links">
+                            {
+                                externalLinks.map(link => (
+                                    <a
+                                        href={link.url?.trim()}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        {link.label}
+                                    </a>
+                                ))
+                            }
+                        </div>
+                    )
+                }
+            </div>
+        )
+    }
 
 </article>
 
-
 <style>
-
-    /* ==========================================
-       Member Card
-       ========================================== */
-
     .member-card {
         display: flex;
         flex-direction: column;
+        gap: var(--space-3);
 
         min-width: 0;
         height: 100%;
+        padding: var(--space-4);
 
-        overflow: hidden;
-
-        background-color:
-            var(--color-background);
-
-        border:
-            1px solid var(--color-border);
-
+        background-color: var(--color-background);
+        border: 1px solid var(--color-border);
         border-radius: var(--radius-md);
     }
 
-
-    /* ==========================================
-       Profile Photograph
-       ========================================== */
+    .member-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: var(--space-3);
+    }
 
     .member-photo {
-        width: 100%;
-
-        aspect-ratio: 4 / 3;
-
+        flex: 0 0 auto;
+        width: 192px;
+        max-width: 100%;
+        aspect-ratio: 6 / 7;
         overflow: hidden;
 
-        background-color:
-            var(--color-surface);
+        border-radius: var(--radius-sm);
+        background-color: var(--color-surface);
     }
 
     .member-photo img {
         display: block;
-
         width: 100%;
         height: 100%;
-
         object-fit: cover;
-
         object-position: center 30%;
     }
 
     .photo-placeholder {
-        display: flex;
-
-        align-items: center;
-        justify-content: center;
-
+        display: grid;
+        place-items: center;
         width: 100%;
         height: 100%;
-
         color: #94a3b8;
     }
 
     .photo-placeholder svg {
-        width: 35%;
-        max-width: 100px;
+        width: 56%;
     }
 
-
-    /* ==========================================
-       Basic Information
-       ========================================== */
-
     .member-content {
-        display: flex;
-        flex-direction: column;
-
-        flex: 1;
-
-        padding: var(--space-4);
+        flex: 1 1 120px;
+        min-width: 0;
+        overflow-wrap: anywhere;
     }
 
     .member-name {
-        margin-bottom: var(--space-1);
-
+        margin: 0 0 var(--space-1);
         color: var(--color-primary);
-
         font-size: var(--font-size-lg);
     }
 
-    .member-name-ko {
-        margin-bottom: var(--space-1);
-
-        color: var(--color-muted);
-
+    .member-name-ko,
+    .member-position,
+    .member-duration {
+        margin: 0;
         font-size: var(--font-size-sm);
+        color: var(--color-muted);
     }
 
     .member-position {
-        margin-bottom: 0;
-
-        color: var(--color-muted);
-
-        font-size: var(--font-size-sm);
+        margin-top: var(--space-1);
+        color: var(--color-text);
     }
 
-
-    /* ==========================================
-       Research Interests
-       ========================================== */
-
+    .member-education,
     .member-research {
-        margin-top: var(--space-4);
+        font-size: var(--font-size-sm);
+        overflow-wrap: anywhere;
+    }
 
-        padding-top: var(--space-3);
+    .member-education {
+        color: var(--color-muted);
+    }
 
-        border-top:
-            1px solid var(--color-border);
+    .member-education p,
+    .member-research p {
+        margin: 0;
     }
 
     .member-research h4 {
-        margin-bottom: var(--space-2);
-
+        margin: 0 0 var(--space-1);
         font-size: var(--font-size-sm);
         font-weight: 600;
     }
 
-    .member-research p {
-        margin-bottom: 0;
-
+    .member-contacts {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2);
+        margin-top: auto;
+        padding-top: var(--space-3);
+        border-top: 1px solid var(--color-border);
         font-size: var(--font-size-sm);
+        min-width: 0;
     }
 
-
-    /* ==========================================
-       Email and External Links
-       ========================================== */
-
     .member-email {
-        margin-top: var(--space-3);
-
-        font-size: var(--font-size-sm);
-
         overflow-wrap: anywhere;
     }
 
     .member-links {
         display: flex;
         flex-wrap: wrap;
-
-        gap:
-            var(--space-2)
-            var(--space-3);
-
-        margin-top: auto;
-
-        padding-top: var(--space-4);
-
-        font-size: var(--font-size-sm);
+        gap: var(--space-2) var(--space-3);
     }
-
 </style>

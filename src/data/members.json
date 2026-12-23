@@ -96,7 +96,7 @@
             "orcid": null,
             "github": null
         },
-        "order": 3,
+        "order": 4,
         "memberships": [
             {
                 "role": "ms",
@@ -143,7 +143,7 @@
             "orcid": null,
             "github": null
         },
-        "order": 4,
+        "order": 5,
         "memberships": [
             {
                 "role": "undergraduate",
@@ -190,7 +190,7 @@
             "orcid": null,
             "github": null
         },
-        "order": 5,
+        "order": 6,
         "memberships": [
             {
                 "role": "undergraduate",
@@ -237,7 +237,7 @@
             "orcid": null,
             "github": null
         },
-        "order": 6,
+        "order": 7,
         "memberships": [
             {
                 "role": "ms",
@@ -268,7 +268,7 @@
             "orcid": null,
             "github": null
         },
-        "order": 7,
+        "order": 8,
         "memberships": [
             {
                 "role": "ms",
@@ -299,7 +299,7 @@
             "orcid": null,
             "github": null
         },
-        "order": 8,
+        "order": 9,
         "memberships": [
             {
                 "role": "undergraduate",
@@ -330,7 +330,7 @@
             "orcid": null,
             "github": null
         },
-        "order": 9,
+        "order": 10,
         "memberships": [
             {
                 "role": "undergraduate",
@@ -361,7 +361,7 @@
             "orcid": null,
             "github": null
         },
-        "order": 10,
+        "order": 11,
         "memberships": [
             {
                 "role": "undergraduate",
@@ -392,7 +392,7 @@
             "orcid": null,
             "github": null
         },
-        "order": 11,
+        "order": 12,
         "memberships": [
             {
                 "role": "undergraduate",
@@ -423,7 +423,7 @@
             "orcid": null,
             "github": null
         },
-        "order": 12,
+        "order": 13,
         "memberships": [
             {
                 "role": "undergraduate",
@@ -454,7 +454,7 @@
             "orcid": null,
             "github": null
         },
-        "order": 13,
+        "order": 14,
         "memberships": [
             {
                 "role": "undergraduate",
@@ -485,7 +485,7 @@
             "orcid": null,
             "github": null
         },
-        "order": 14,
+        "order": 15,
         "memberships": [
             {
                 "role": "undergraduate",
@@ -516,7 +516,7 @@
             "orcid": null,
             "github": null
         },
-        "order": 15,
+        "order": 16,
         "memberships": [
             {
                 "role": "intern",
@@ -547,7 +547,7 @@
             "orcid": null,
             "github": null
         },
-        "order": 16,
+        "order": 17,
         "memberships": [
             {
                 "role": "intern",
@@ -578,7 +578,7 @@
             "orcid": null,
             "github": null
         },
-        "order": 17,
+        "order": 18,
         "memberships": [
             {
                 "role": "intern",
@@ -609,7 +609,7 @@
             "orcid": null,
             "github": null
         },
-        "order": 18,
+        "order": 19,
         "memberships": [
             {
                 "role": "intern",
@@ -624,35 +624,40 @@
         "id": "constantino-msigwa",
         "name": "Constantino Msigwa",
         "name_ko": "콘스탄티노 '코스타' 므시그와",
-        "role": "ms",
-        "position": "M.S. Graduate",
-        "status": "alumni",
+        "role": "phd",
+        "position": "Ph.D. Student",
+        "status": "active",
         "email": "costa2021.sch AT gmail.com",
         "photo": null,
         "organization_id": "schu-aiot",
         "research_ids": [],
         "research": [],
         "joined": "2021",
-        "left": "2023",
+        "left": null,
         "links": {
             "homepage": null,
             "google_scholar": null,
             "orcid": null,
             "github": null
         },
-        "order": 19,
+        "order": 3,
         "memberships": [
             {
                 "role": "ms",
                 "joined": "2021",
                 "left": "2023"
+            },
+            {
+                "role": "phd",
+                "joined": "2023",
+                "left": null
             }
         ],
         "education": [
             {
                 "degree": "M.S.",
-                "institution": null,
-                "year": null
+                "institution": "Soonchunhyang University",
+                "year": 2023
             }
         ],
         "career": [

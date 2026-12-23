@@ -25,7 +25,7 @@ const total = yearGroups.reduce(
     title="Publications"
     description="Journal and conference publications from our research lab."
 >
-    <div class="page-heading" id="publication-top">
+    <div class="page-heading">
         <h1>Publications</h1>
     </div>
 
@@ -156,14 +156,6 @@ const total = yearGroups.reduce(
     ) : (
         <p>No publications are available yet.</p>
     )}
-    <a
-        href="#publication-top"
-        class="back-to-top"
-        aria-label="Back to top"
-    >
-        <span aria-hidden="true">↑</span>
-        Top
-    </a>
 </BaseLayout>
 
 <script>
@@ -435,43 +427,6 @@ const total = yearGroups.reduce(
 
     #publication-top {
         scroll-margin-top: 6rem;
-    }
-
-    .back-to-top {
-        position: fixed;
-        right: 1.5rem;
-        bottom: 1.5rem;
-        z-index: 100;
-
-        display: inline-flex;
-        align-items: center;
-        gap: 0.4rem;
-
-        padding: 0.65rem 1rem;
-
-        background-color: #2563eb;
-        color: #ffffff;
-
-        border-radius: 999px;
-
-        font-size: 0.875rem;
-        font-weight: 600;
-        text-decoration: none;
-
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-
-        transition: background-color 0.2s;
-    }
-
-    .back-to-top:hover {
-        background-color: #1d4ed8;
-        color: #ffffff;
-        text-decoration: none;
-    }
-
-    .back-to-top:focus-visible {
-        outline: 2px solid #2563eb;
-        outline-offset: 3px;
     }
 
     @media (max-width: 560px) {
