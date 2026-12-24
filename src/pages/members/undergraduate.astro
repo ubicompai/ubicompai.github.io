@@ -1,4 +1,3 @@
-
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
@@ -7,59 +6,380 @@ import MembersNav from "../../components/MembersNav.astro";
 import MemberGroup from "../../components/MemberGroup.astro";
 
 import {
-    getUndergraduateStudents
+    getUndergraduateStudents,
+    getMembersByRole,
+    type Member
 } from "../../utils/members";
 
+import capstoneTeams from "../../data/capstone-teams.json";
 
-const undergraduateStudents =
-    getUndergraduateStudents();
+const undergraduateStudents = getUndergraduateStudents();
+
+const interns = getMembersByRole("intern");
+
+const currentInterns = interns.filter(
+    member => member.status === "active"
+);
+
+function getYear(value: string | number | null | undefined): string | null {
+    return String(value ?? "").match(/^\d{4}/)?.[0] ?? null;
+}
+
+const formerInterns = interns
+    .filter(member => member.status === "alumni")
+    .sort((a, b) =>
+        Number(getYear(b.left) ?? 0) - Number(getYear(a.left) ?? 0)
+        || a.order - b.order
+    );
+
+function getDuration(member: Member): string | null {
+    const joined = getYear(member.joined);
+    const left = getYear(member.left);
+
+    if (!joined) return null;
+    if (member.status === "active") return `${joined}–Present`;
+    return left && left !== joined ? `${joined}–${left}` : joined;
+}
+
+function getEmailHref(value: unknown): string | null {
+    if (typeof value !== "string") return null;
+
+    const email = value.trim()
+        .replace(/\s+AT\s+/i, "@")
+        .replace(/\s*@\s*/g, "@");
+
+    return /^[^\s@?#&]+@[^\s@?#&]+\.[^\s@?#&]+$/.test(email)
+        ? `mailto:${email}`
+        : null;
+}
+
+function getCareerUrl(career: unknown): string | null {
+    if (!career || typeof career !== "object" || !("url" in career)) {
+        return null;
+    }
+
+    if (typeof career.url !== "string") return null;
+
+    try {
+        const url = new URL(career.url);
+        return url.protocol === "https:" || url.protocol === "http:"
+            ? url.href
+            : null;
+    } catch {
+        return null;
+    }
+}
+
+const formerInternRows = formerInterns.map(member => {
+    // Show the latest recorded affiliation; do not infer current employment.
+    const career = [...(member.career ?? [])]
+        .sort((a, b) => Number(b.year ?? 0) - Number(a.year ?? 0))[0];
+
+    return {
+        member,
+        duration: getDuration(member),
+        emailHref: getEmailHref(member.email),
+        career,
+        careerUrl: getCareerUrl(career)
+    };
+});
+
+const capstoneGroups = [...new Set(capstoneTeams.map(team => team.year))]
+    .sort((a, b) => b - a)
+    .map(year => ({
+        year,
+        teams: capstoneTeams.filter(team => team.year === year)
+    }));
 ---
 
 <BaseLayout
     title="Undergraduate Students"
-    description="Undergraduate research members of UbiCompAI Lab."
+    description="Undergraduate research students, research interns, and capstone design teams of UbiCompAI Lab."
 >
 
     <!-- Page Heading -->
-
     <div class="page-heading">
-
         <h1>Members</h1>
-
     </div>
 
-
     <!-- Secondary Navigation -->
-
     <MembersNav />
 
-
-    <!-- Undergraduate Student Group -->
-
+    <!-- Undergraduate Students: the existing photo cards -->
     {
         undergraduateStudents.length > 0
-
             ? (
-
                 <MemberGroup
-
                     title="Undergraduate Students"
-
                     members={undergraduateStudents}
-
                 />
-
             )
-
             : (
-
-                <p class="text-muted">
-
-                    No undergraduate students currently listed.
-
-                </p>
-
+                <section aria-labelledby="undergraduate-title">
+                    <h2 id="undergraduate-title">Undergraduate Students</h2>
+                    <p class="text-muted">No undergraduate students currently listed.</p>
+                </section>
             )
     }
 
+    <!-- Research interns: compact text lists, without photos -->
+    {
+        (currentInterns.length > 0 || formerInternRows.length > 0) && (
+            <section class="undergraduate-section" aria-labelledby="intern-title">
+                <h2 id="intern-title">Undergraduate Research Interns</h2>
+
+                {
+                    currentInterns.length > 0 && (
+                        <div class="undergraduate-subgroup">
+                            <h3>Current Interns</h3>
+
+                            <ul class="intern-list" role="list">
+                                {
+                                    currentInterns.map(member => (
+                                        <li class="intern-row">
+                                            <span class="intern-name">{member.name}</span>
+                                            {
+                                                getDuration(member) && (
+                                                    <span class="intern-duration">{getDuration(member)}</span>
+                                                )
+                                            }
+                                        </li>
+                                    ))
+                                }
+                            </ul>
+                        </div>
+                    )
+                }
+
+                {
+                    formerInternRows.length > 0 && (
+                        <div class="undergraduate-subgroup">
+                            <h3>Former Interns</h3>
+
+                            <ul class="intern-list" role="list">
+                                {
+                                    formerInternRows.map(({ member, duration, emailHref, career, careerUrl }) => (
+                                        <li class="intern-row">
+                                            <div class="intern-details">
+                                                <div class="intern-identity">
+                                                    <span class="intern-name">{member.name}</span>
+                                                    {
+                                                        emailHref && (
+                                                            <a
+                                                                class="intern-email"
+                                                                href={emailHref}
+                                                                aria-label={`Email ${member.name}`}
+                                                                title={member.email ?? "Email"}
+                                                            >
+                                                                <svg
+                                                                    viewBox="0 0 24 24"
+                                                                    fill="none"
+                                                                    stroke="currentColor"
+                                                                    stroke-width="1.8"
+                                                                    stroke-linecap="round"
+                                                                    stroke-linejoin="round"
+                                                                    aria-hidden="true"
+                                                                >
+                                                                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                                                                    <path d="m3 7 9 6 9-6" />
+                                                                </svg>
+                                                            </a>
+                                                        )
+                                                    }
+                                                </div>
+
+                                                {
+                                                    career?.description && (
+                                                        <div class="intern-affiliation">
+                                                            {
+                                                                careerUrl
+                                                                    ? (
+                                                                        <a href={careerUrl} target="_blank" rel="noopener noreferrer">
+                                                                            {career.description}
+                                                                        </a>
+                                                                    )
+                                                                    : <span>{career.description}</span>
+                                                            }
+                                                            {career.year ? ` (${career.year})` : ""}
+                                                        </div>
+                                                    )
+                                                }
+
+                                                {
+                                                    !emailHref && member.email && (
+                                                        <div class="intern-affiliation">{member.email}</div>
+                                                    )
+                                                }
+                                            </div>
+
+                                            {duration && <span class="intern-duration">{duration}</span>}
+                                        </li>
+                                    ))
+                                }
+                            </ul>
+                        </div>
+                    )
+                }
+            </section>
+        )
+    }
+
+    <!-- Capstone teams: one line per team, grouped by year -->
+    {
+        capstoneGroups.length > 0 && (
+            <section class="undergraduate-section" aria-labelledby="capstone-title">
+                <h2 id="capstone-title">Capstone Design Teams</h2>
+
+                {
+                    capstoneGroups.map(({ year, teams }) => (
+                        <div class="undergraduate-subgroup capstone-year">
+                            <h3>{year}</h3>
+                            <ul class="capstone-list">
+                                {
+                                    teams.map(team => (
+                                        <li>{team.members.join(", ")}</li>
+                                    ))
+                                }
+                            </ul>
+                        </div>
+                    ))
+                }
+            </section>
+        )
+    }
+
 </BaseLayout>
+
+<style>
+    .undergraduate-section {
+        margin-top: var(--space-6, 2rem);
+    }
+
+    .undergraduate-section h2 {
+        margin-bottom: var(--space-4, 1rem);
+    }
+
+    .undergraduate-subgroup + .undergraduate-subgroup {
+        margin-top: var(--space-4, 1rem);
+    }
+
+    .undergraduate-subgroup h3 {
+        margin: 0 0 var(--space-2, .5rem);
+        color: var(--color-primary);
+        font-size: var(--font-size-lg, 1.125rem);
+    }
+
+    .intern-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        background: var(--color-background);
+    }
+
+    .intern-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: start;
+        gap: var(--space-3, .75rem);
+        padding: var(--space-3, .75rem) var(--space-4, 1rem);
+    }
+
+    .intern-row + .intern-row {
+        border-top: 1px solid var(--color-border);
+    }
+
+    .intern-name {
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+
+    .intern-details {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-1, .25rem);
+        min-width: 0;
+    }
+
+    .intern-identity {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: var(--space-2, .5rem);
+    }
+
+    .intern-duration {
+        color: var(--color-muted);
+        font-size: var(--font-size-sm, .875rem);
+        white-space: nowrap;
+        text-align: right;
+        align-self: start;
+    }
+
+    .intern-affiliation {
+        font-size: var(--font-size-sm, .875rem);
+        color: var(--color-muted);
+        overflow-wrap: anywhere;
+    }
+
+    .intern-affiliation a {
+        color: var(--color-primary);
+        text-decoration: underline;
+        text-underline-offset: .15em;
+    }
+
+    .intern-email {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        color: var(--color-primary);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-sm);
+        text-decoration: none;
+    }
+
+    .intern-email:hover {
+        background: var(--color-surface);
+    }
+
+    .intern-email:focus-visible,
+    .intern-affiliation a:focus-visible {
+        outline: 2px solid var(--color-accent);
+        outline-offset: 2px;
+    }
+
+    .intern-email svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .capstone-year + .capstone-year {
+        padding-top: var(--space-3, .75rem);
+        border-top: 1px solid var(--color-border);
+    }
+
+    .capstone-list {
+        margin: 0;
+        padding-inline-start: 1.25rem;
+        list-style: disc;
+    }
+
+    .capstone-list li {
+        padding: .2rem 0;
+        overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 360px) {
+        .intern-row {
+            grid-template-columns: minmax(0, 1fr);
+            gap: var(--space-1, .25rem);
+        }
+
+        .intern-duration {
+            text-align: left;
+        }
+    }
+</style>

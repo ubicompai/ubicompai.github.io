@@ -39,6 +39,8 @@ export interface PublicationLink {
 
 interface PublicationMetadata {
     id: string;
+    short_title?: string;
+    short_venue?: string;
     category: PublicationCategory;
     author_member_ids: (string | null)[];
     highlight_author_indices?: number[];
@@ -59,6 +61,8 @@ export interface PublicationAuthor {
 export interface Publication {
     id: string;
     title: string;
+    short_title?: string;
+    short_venue?: string;
     type: 'journal' | 'conference';
     year: number;
     venue: string;
@@ -180,6 +184,8 @@ function createPublications(
         return {
             id: citation.id,
             title: citation.title,
+            short_title: record.short_title,
+            short_venue: record.short_venue,
             type,
             year: citation.year,
             venue: citation.venue,

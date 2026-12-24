@@ -2,7 +2,14 @@
 import members from "../data/members.json";
 
 
-export type Member = (typeof members)[number];
+export interface MemberPhotoStyle {
+    position?: string;
+    zoom?: number;
+}
+
+export type Member = (typeof members)[number] & {
+    photo_style?: MemberPhotoStyle;
+};
 
 
 export interface MemberGroup {

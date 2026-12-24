@@ -1,29 +1,80 @@
 ---
 import type { Member } from "../utils/members";
+import { getPublication, type Publication } from "../utils/publications";
 
 interface Props {
     member: Member;
     showResearch?: boolean;
     showEmail?: boolean;
     showLinks?: boolean;
+    variant?: "default" | "compact";
 }
 
 const {
     member,
     showResearch = true,
     showEmail = true,
-    showLinks = true
+    showLinks = true,
+    variant
 } = Astro.props;
 
 
-// 1. Overall laboratory membership period
+// Active and former undergraduate members use the compact presentation by default.
+// An explicit variant can override this without changing member data.
+const isCompact = variant === "compact"
+    || (variant === undefined
+        && member.role === "undergraduate"
+        && (member.status === "active" || member.status === "alumni"));
+
+const photoWidth = isCompact ? 144 : 192;
+const photoHeight = isCompact ? 168 : 224;
+
+
+// Optional portrait crop controls. Keep the original position by default.
+function getPhotoPosition(value: unknown): string {
+    if (typeof value !== "string") return "50% 30%";
+
+    const match = value.trim().match(/^(\d+(?:\.\d+)?)%\s+(\d+(?:\.\d+)?)%$/);
+    if (!match) return "50% 30%";
+
+    const x = Number(match[1]);
+    const y = Number(match[2]);
+
+    return Number.isFinite(x) && Number.isFinite(y) && x <= 100 && y <= 100
+        ? `${x}% ${y}%`
+        : "50% 30%";
+}
+
+const photoPosition = getPhotoPosition(member.photo_style?.position);
+const requestedZoom = member.photo_style?.zoom;
+const photoZoom = typeof requestedZoom === "number"
+    && Number.isFinite(requestedZoom)
+    && requestedZoom >= 1
+    ? requestedZoom
+    : 1;
+
+
+// 1. Overall laboratory membership period for active members.
+// Alumni cards display their final degree-specific period without losing history.
 function getYear(value: string | number | null | undefined) {
     const match = String(value ?? "").match(/^\d{4}/);
     return match?.[0] ?? null;
 }
 
-const joinedYear = getYear(member.joined);
-const leftYear = getYear(member.left);
+const isAlumniCard = member.status === "alumni"
+    && ["phd", "integrated", "ms", "undergraduate"].includes(member.role);
+
+const finalMembership = isAlumniCard
+    ? (member.memberships ?? [])
+        .filter(item => item.role === member.role)
+        .sort((a, b) =>
+            Number(getYear(b.joined) ?? 0) - Number(getYear(a.joined) ?? 0)
+            || Number(getYear(b.left) ?? 0) - Number(getYear(a.left) ?? 0)
+        )[0]
+    : undefined;
+
+const joinedYear = getYear(finalMembership?.joined) ?? getYear(member.joined);
+const leftYear = getYear(finalMembership?.left) ?? getYear(member.left);
 
 const duration = joinedYear
     ? member.status === "active"
@@ -44,10 +95,8 @@ const educationItems = (member.education ?? [])
     ].filter(Boolean).join(", "));
 
 
-// 3. Email and external links
+// 3. Contact and academic profile links
 const email = member.email?.trim() || null;
-
-// Preserve the original display text, but make " AT " addresses clickable.
 const normalizedEmail = email
     ?.replace(/\s+AT\s+/i, "@")
     .replace(/\s*@\s*/g, "@");
@@ -57,20 +106,148 @@ const emailHref = normalizedEmail
     ? `mailto:${normalizedEmail}`
     : null;
 
-const externalLinks = [
-    { label: "GitHub", url: member.links?.github },
-    { label: "Homepage", url: member.links?.homepage },
-    { label: "Google Scholar", url: member.links?.google_scholar },
-    { label: "ORCID", url: member.links?.orcid }
-].filter(link => Boolean(link.url?.trim()));
+// Only render actual HTTP(S) profile URLs. No external icon requests
+// are required because the icons are built into this component.
+// GitHub mark: based on the MIT-licensed GitHub Octicons mark-github glyph
+// (https://github.com/primer/octicons). Remaining symbols/monograms are
+// lightweight local representations, not a bundled brand icon library.
+function profileUrl(value: unknown): string | null {
+    if (typeof value !== "string" || !value.trim()) return null;
 
-const hasContacts = (showEmail && email)
-    || (showLinks && externalLinks.length > 0);
+    try {
+        const url = new URL(value.trim());
+        return url.protocol === "https:" || url.protocol === "http:"
+            ? value.trim()
+            : null;
+    } catch {
+        return null;
+    }
+}
+
+type ProfileIcon = "email" | "scholar" | "github" | "homepage"
+    | "linkedin" | "orcid" | "dblp" | "openreview" | "scopus" | "researchgate";
+
+interface ProfileLink {
+    icon: ProfileIcon;
+    label: string;
+    href: string;
+    external: boolean;
+    abbreviation?: string;
+}
+
+const profileDefinitions = [
+    { icon: "scholar", label: "Google Scholar", url: member.links?.google_scholar },
+    { icon: "github", label: "GitHub", url: member.links?.github },
+    { icon: "homepage", label: "Homepage", url: member.links?.homepage },
+    { icon: "linkedin", label: "LinkedIn", url: member.links?.linkedin, abbreviation: "in" },
+    { icon: "orcid", label: "ORCID", url: member.links?.orcid, abbreviation: "iD" },
+    { icon: "dblp", label: "DBLP", url: member.links?.dblp, abbreviation: "DB" },
+    { icon: "openreview", label: "OpenReview", url: member.links?.openreview, abbreviation: "OR" },
+    { icon: "scopus", label: "Scopus", url: member.links?.scopus, abbreviation: "Sc" },
+    { icon: "researchgate", label: "ResearchGate", url: member.links?.researchgate, abbreviation: "RG" }
+] as const;
+
+const profileLinks: ProfileLink[] = [];
+
+if (showEmail && emailHref) {
+    profileLinks.push({
+        icon: "email",
+        label: email ? `Email: ${email}` : "Email",
+        href: emailHref,
+        external: false
+    });
+}
+
+if (showLinks && !isCompact) {
+    for (const definition of profileDefinitions) {
+        const href = profileUrl(definition.url);
+        if (!href) continue;
+        profileLinks.push({
+            icon: definition.icon,
+            label: definition.label,
+            href,
+            external: true,
+            abbreviation: "abbreviation" in definition
+                ? definition.abbreviation
+                : undefined
+        });
+    }
+}
+
+// Keep a non-clickable address visible if it cannot be normalized.
+const fallbackEmail = showEmail && email && !emailHref ? email : null;
+
+
+// 4. Compact research tags
+// The existing research[] field stores the specific interests.
+// Do not guess interests from publications or display empty placeholders.
+const researchTags = showResearch && !isCompact
+    ? [...new Set((member.research ?? [])
+        .map(tag => tag.trim())
+        .filter(Boolean))]
+    : [];
+
+// 5. Selected publications: ordered IDs, first authorship, and international venues.
+// Eligible current graduate students and graduate alumni receive this section.
+const isGraduateMember = !isCompact
+    && (member.status === "active" || member.status === "alumni")
+    && ["phd", "integrated", "ms"].includes(member.role);
+
+const publicationLimit = member.role === "ms" ? 1 : 2;
+
+const selectedPublicationIds = isGraduateMember
+    && "selected_publication_ids" in member
+    && Array.isArray(member.selected_publication_ids)
+    ? [...new Set(member.selected_publication_ids.filter(
+        (id): id is string => typeof id === "string" && Boolean(id.trim())
+    ).map(id => id.trim()))]
+    : [];
+
+const selectedPublications = selectedPublicationIds
+    .map(id => getPublication(id))
+    .filter((publication): publication is Publication =>
+        publication !== null
+        && (publication.category === "international_journal"
+            || publication.category === "international_conference")
+        && publication.authors[0]?.member_id === member.id
+    )
+    .slice(0, publicationLimit);
+
+function getPublicationHref(publication: Publication): string | null {
+    // Prefer the DOI or paper itself; also support conference virtual pages.
+    for (const type of ["doi", "paper", "pdf", "virtual", "openreview", "arxiv", "website", "project"]) {
+        for (const link of publication.resource_links.filter(item => item.type === type)) {
+            const href = profileUrl(link.url);
+            if (href) return href;
+        }
+    }
+
+    return profileUrl(publication.links.paper) ?? profileUrl(publication.url);
+}
+
+// 6. Latest recorded career/academic affiliation for alumni.
+const latestCareer = isAlumniCard
+    ? [...(member.career ?? [])]
+        .filter(item => Boolean(item.description?.trim()))
+        .sort((a, b) => Number(b.year ?? 0) - Number(a.year ?? 0))[0]
+    : undefined;
+
+const careerHref = latestCareer && "url" in latestCareer
+    ? profileUrl(latestCareer.url)
+    : null;
+
+const hasProfileOrResearch = profileLinks.length > 0
+    || Boolean(fallbackEmail)
+    || researchTags.length > 0;
+
+const hasFooter = !isCompact && (
+    hasProfileOrResearch || selectedPublications.length > 0
+);
 ---
 
-<article class="member-card">
+<article class:list={["member-card", { "member-card--compact": isCompact }]}>
 
-    <!-- Compact portrait and identity -->
+    <!-- Portrait and identity -->
     <div class="member-header">
 
         <div class="member-photo">
@@ -81,8 +258,9 @@ const hasContacts = (showEmail && email)
                             src={member.photo}
                             alt={member.name}
                             loading="lazy"
-                            width="192"
-                            height="224"
+                            width={photoWidth}
+                            height={photoHeight}
+                            style={`--photo-position: ${photoPosition}; --photo-zoom: ${photoZoom};`}
                         />
                     )
                     : (
@@ -110,11 +288,35 @@ const hasContacts = (showEmail && email)
                 )
             }
 
-            <p class="member-position">{member.position}</p>
+            {!isCompact && <p class="member-position">{member.position}</p>}
 
             {
                 duration && (
                     <p class="member-duration">{duration}</p>
+                )
+            }
+
+            {
+                isCompact && showEmail && emailHref && (
+                    <div class="compact-contact">
+                        <a
+                            class="profile-icon profile-email"
+                            href={emailHref}
+                            aria-label={`Email ${member.name}`}
+                            title={email ?? "Email"}
+                        >
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="3" y="5" width="18" height="14" rx="2" />
+                                <path d="m3 7 9 6 9-6" />
+                            </svg>
+                        </a>
+                    </div>
+                )
+            }
+
+            {
+                isCompact && fallbackEmail && (
+                    <p class="member-email compact-contact">{fallbackEmail}</p>
                 )
             }
         </div>
@@ -123,7 +325,7 @@ const hasContacts = (showEmail && email)
 
     <!-- Completed degrees, where available -->
     {
-        educationItems.length > 0 && (
+        !isCompact && educationItems.length > 0 && (
             <div class="member-education">
                 {
                     educationItems.map(item => (
@@ -134,49 +336,157 @@ const hasContacts = (showEmail && email)
         )
     }
 
-    <!-- Research interests -->
+    <!-- Academic profiles and research interests -->
     {
-        showResearch && member.research.length > 0 && (
-            <div class="member-research">
-                <h4>Research Interests</h4>
-                <p>{member.research.join(", ")}</p>
-            </div>
-        )
-    }
-
-    <!-- Optional contact information -->
-    {
-        hasContacts && (
-            <div class="member-contacts">
-                {
-                    showEmail && email && (
-                        <div class="member-email">
-                            {
-                                emailHref
-                                    ? <a href={emailHref}>{email}</a>
-                                    : <span>{email}</span>
-                            }
-                        </div>
-                    )
-                }
+        hasFooter && (
+            <div class="member-footer">
 
                 {
-                    showLinks && externalLinks.length > 0 && (
-                        <div class="member-links">
+                    profileLinks.length > 0 && (
+                        <div
+                            class="member-links"
+                            role="group"
+                            aria-label={`Contact and academic profiles for ${member.name}`}
+                        >
                             {
-                                externalLinks.map(link => (
+                                profileLinks.map(link => (
                                     <a
-                                        href={link.url?.trim()}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
+                                        class:list={["profile-icon", `profile-${link.icon}`]}
+                                        href={link.href}
+                                        target={link.external ? "_blank" : undefined}
+                                        rel={link.external ? "noopener noreferrer" : undefined}
+                                        aria-label={`${member.name} — ${link.label}`}
+                                        title={link.label}
                                     >
-                                        {link.label}
+                                        {
+                                            link.icon === "email" ? (
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                                                    <path d="m3 7 9 6 9-6" />
+                                                </svg>
+                                            ) : link.icon === "scholar" ? (
+                                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                                    <path d="M12 1 1 9.5l5.3 4.2A7.8 7.8 0 0 1 12 11a7.8 7.8 0 0 1 5.7 2.7L23 9.5 12 1Z" />
+                                                    <circle cx="12" cy="17.5" r="5.5" />
+                                                </svg>
+                                            ) : link.icon === "github" ? (
+                                                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                                    <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.44-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
+                                                </svg>
+                                            ) : link.icon === "homepage" ? (
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+                                                    <circle cx="12" cy="12" r="9" />
+                                                    <ellipse cx="12" cy="12" rx="4" ry="9" />
+                                                    <path d="M3 12h18" />
+                                                </svg>
+                                            ) : (
+                                                <span class="profile-monogram" aria-hidden="true">{link.abbreviation}</span>
+                                            )
+                                        }
                                     </a>
                                 ))
                             }
                         </div>
                     )
                 }
+
+                {fallbackEmail && <p class="member-email">{fallbackEmail}</p>}
+
+                {
+                    researchTags.length > 0 && (
+                        <ul class="member-research" aria-label="Research interests">
+                            {
+                                researchTags.map(tag => (
+                                    <li class="research-tag">{tag}</li>
+                                ))
+                            }
+                        </ul>
+                    )
+                }
+
+                {
+                    selectedPublications.length > 0 && (
+                        <section class:list={["member-publications", { "member-publications--divided": hasProfileOrResearch }]}>
+                            <h4 class="member-publications-title">Selected Publications</h4>
+
+                            <ul class="member-publication-list" role="list">
+                                {
+                                    selectedPublications.map(publication => {
+                                        const href = getPublicationHref(publication);
+                                        const title = publication.short_title?.trim() || publication.title;
+                                        const venue = publication.short_venue?.trim() || publication.venue;
+
+                                        return (
+                                            <li class="member-publication">
+                                                <svg
+                                                    viewBox="0 0 24 24"
+                                                    fill="none"
+                                                    stroke="currentColor"
+                                                    stroke-width="1.7"
+                                                    stroke-linecap="round"
+                                                    stroke-linejoin="round"
+                                                    aria-hidden="true"
+                                                >
+                                                    <path d="M6 2h8l4 4v16H6z M14 2v5h5 M9 12h6 M9 16h6" />
+                                                </svg>
+                                                <div class="member-publication-content">
+                                                    {
+                                                        href
+                                                            ? (
+                                                                <a
+                                                                    href={href}
+                                                                    target="_blank"
+                                                                    rel="noopener noreferrer"
+                                                                    title={publication.title}
+                                                                >
+                                                                    {title}
+                                                                </a>
+                                                            )
+                                                            : <span title={publication.title}>{title}</span>
+                                                    }
+                                                    <span class="member-publication-venue">{[venue, publication.year].filter(Boolean).join(", ")}</span>
+                                                </div>
+                                            </li>
+                                        );
+                                    })
+                                }
+                            </ul>
+                        </section>
+                    )
+                }
+
+            </div>
+        )
+    }
+
+    <!-- Latest known career or academic affiliation (alumni only). -->
+    {
+        latestCareer && (
+            <div class="member-career" aria-label="Latest recorded affiliation">
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                >
+                    <rect x="3" y="7" width="18" height="14" rx="2" />
+                    <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m-13 7h18m-9-2v4" />
+                </svg>
+                <div class="member-career-content">
+                    {
+                        careerHref
+                            ? (
+                                <a href={careerHref} target="_blank" rel="noopener noreferrer">
+                                    {latestCareer.description}
+                                </a>
+                            )
+                            : <span>{latestCareer.description}</span>
+                    }
+                    {latestCareer.year && <span class="member-career-year">{latestCareer.year}</span>}
+                </div>
             </div>
         )
     }
@@ -221,7 +531,9 @@ const hasContacts = (showEmail && email)
         width: 100%;
         height: 100%;
         object-fit: cover;
-        object-position: center 30%;
+        object-position: var(--photo-position, 50% 30%);
+        transform: scale(var(--photo-zoom, 1));
+        transform-origin: var(--photo-position, 50% 30%);
     }
 
     .photo-placeholder {
@@ -261,45 +573,266 @@ const hasContacts = (showEmail && email)
         color: var(--color-text);
     }
 
-    .member-education,
-    .member-research {
+    .member-education {
+        color: var(--color-muted);
         font-size: var(--font-size-sm);
         overflow-wrap: anywhere;
     }
 
-    .member-education {
-        color: var(--color-muted);
-    }
-
-    .member-education p,
-    .member-research p {
+    .member-education p {
         margin: 0;
     }
 
-    .member-research h4 {
-        margin: 0 0 var(--space-1);
-        font-size: var(--font-size-sm);
-        font-weight: 600;
-    }
-
-    .member-contacts {
+    .member-footer {
         display: flex;
         flex-direction: column;
-        gap: var(--space-2);
+        gap: var(--space-3);
         margin-top: auto;
         padding-top: var(--space-3);
         border-top: 1px solid var(--color-border);
-        font-size: var(--font-size-sm);
         min-width: 0;
     }
 
     .member-email {
+        margin: 0;
+        font-size: var(--font-size-sm);
         overflow-wrap: anywhere;
     }
 
     .member-links {
         display: flex;
         flex-wrap: wrap;
-        gap: var(--space-2) var(--space-3);
+        align-items: center;
+        gap: var(--space-2);
+    }
+
+    .profile-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+        width: 36px;
+        height: 36px;
+        box-sizing: border-box;
+        color: var(--color-primary);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        background: var(--color-background);
+        text-decoration: none;
+        transition: background-color .15s ease, border-color .15s ease;
+    }
+
+    .profile-icon:hover {
+        background-color: var(--color-surface);
+        border-color: var(--color-muted);
+        text-decoration: none;
+    }
+
+    .profile-icon:focus-visible {
+        outline: 2px solid var(--color-accent);
+        outline-offset: 2px;
+    }
+
+    .profile-icon svg {
+        display: block;
+        width: 20px;
+        height: 20px;
+        pointer-events: none;
+    }
+
+    .profile-monogram {
+        font-size: .83rem;
+        font-weight: 750;
+        line-height: 1;
+    }
+
+    .profile-scholar { color: #2563eb; }
+    .profile-github { color: #24292f; }
+    .profile-linkedin { color: #0a66c2; }
+    .profile-orcid { color: #4f711c; }
+    .profile-dblp { color: #365f90; }
+    .profile-openreview { color: #8b2332; }
+    .profile-scopus { color: #b45309; }
+    .profile-researchgate { color: #087f75; }
+
+    /* Selected papers are compact two-line entries, not full citations. */
+    .member-publications {
+        min-width: 0;
+    }
+
+    .member-publications--divided {
+        border-top: 1px solid var(--color-border);
+        padding-top: var(--space-3);
+    }
+
+    .member-publications-title {
+        margin: 0 0 var(--space-2);
+        font-size: var(--font-size-sm);
+        color: var(--color-text);
+        font-weight: 600;
+    }
+
+    .member-publication-list {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2);
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .member-publication {
+        display: grid;
+        grid-template-columns: 16px minmax(0, 1fr);
+        gap: var(--space-2);
+        align-items: start;
+        font-size: var(--font-size-sm);
+        line-height: 1.4;
+    }
+
+    .member-publication > svg {
+        display: block;
+        width: 16px;
+        height: 16px;
+        margin-top: 2px;
+        color: var(--color-muted);
+    }
+
+    .member-publication-content {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .member-publication-content a {
+        color: var(--color-primary);
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    .member-publication-content a:hover {
+        text-decoration: underline;
+    }
+
+    .member-publication-content a:focus-visible {
+        outline: 2px solid var(--color-accent);
+        outline-offset: 2px;
+    }
+
+    .member-publication-venue {
+        color: var(--color-muted);
+        font-size: var(--font-size-xs, .8rem);
+    }
+
+    /* The most recent recorded alumni affiliation, linked when available. */
+    .member-career {
+        display: grid;
+        grid-template-columns: 18px minmax(0, 1fr);
+        align-items: start;
+        gap: var(--space-2);
+        margin-top: auto;
+        border-top: 1px solid var(--color-border);
+        padding-top: var(--space-3);
+        min-width: 0;
+        font-size: var(--font-size-sm);
+        line-height: 1.4;
+    }
+
+    .member-career > svg {
+        width: 18px;
+        height: 18px;
+        margin-top: 2px;
+        color: var(--color-muted);
+    }
+
+    .member-career-content {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .member-career-content a {
+        color: var(--color-primary);
+        text-decoration: none;
+    }
+
+    .member-career-content a:hover {
+        text-decoration: underline;
+    }
+
+    .member-career-content a:focus-visible {
+        outline: 2px solid var(--color-accent);
+        outline-offset: 2px;
+    }
+
+    .member-career-year {
+        color: var(--color-muted);
+        font-size: var(--font-size-xs, .8rem);
+    }
+
+    /* Compact cards apply to active and former undergraduate members. */
+    .member-card--compact {
+        gap: var(--space-2);
+        padding: var(--space-3);
+    }
+
+    .member-card--compact .member-header {
+        gap: var(--space-2);
+    }
+
+    .member-card--compact .member-career {
+        padding-top: var(--space-2);
+    }
+
+    .member-card--compact .member-photo {
+        width: 144px;
+    }
+
+    .member-card--compact .member-content {
+        flex: 1 1 100px;
+    }
+
+    .member-card--compact .member-duration {
+        margin-top: var(--space-1);
+    }
+
+    .compact-contact {
+        display: flex;
+        margin-top: var(--space-2);
+    }
+
+    .compact-contact .profile-icon {
+        width: 32px;
+        height: 32px;
+    }
+
+    .compact-contact .profile-icon svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    /* Research tags are compact, uniform, and non-interactive. */
+    .member-research {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-1) var(--space-2);
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .research-tag {
+        max-width: 100%;
+        padding: .2rem .55rem;
+        border: 1px solid #dbe5f5;
+        border-radius: 999px;
+
+        background-color: #eff6ff;
+        color: #29466f;
+        font-size: var(--font-size-xs);
+        line-height: 1.5;
+        overflow-wrap: anywhere;
     }
 </style>

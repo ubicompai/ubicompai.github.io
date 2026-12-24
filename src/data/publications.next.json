@@ -1,6 +1,8 @@
 [
   {
     "id": "MsigwaG-ieeeiotj26",
+    "short_title": "Real-Time Particulate Matter Sensor Calibration",
+    "short_venue": "IEEE IoT Journal",
     "category": "international_journal",
     "author_member_ids": [
       "godwin-msigwa",
@@ -22,6 +24,8 @@
   },
   {
     "id": "MsigwaC-neurips26",
+    "short_title": "Intervene3D",
+    "short_venue": "NeurIPS",
     "category": "international_conference",
     "author_member_ids": [
       "constantino-msigwa",
@@ -175,6 +179,8 @@
   },
   {
     "id": "BernardD-kbs25",
+    "short_title": "MRI-Based Brain Tumor Classification",
+    "short_venue": "Knowledge-Based Systems",
     "category": "international_journal",
     "author_member_ids": [
       "denis-bernard",
@@ -194,6 +200,8 @@
   },
   {
     "id": "AnM-ieeeiotj25",
+    "short_title": "Virtual Sensors for Particulate Matter Estimation",
+    "short_venue": "IEEE IoT Journal",
     "category": "international_journal",
     "author_member_ids": [
       "minji-an",
@@ -213,6 +221,8 @@
   },
   {
     "id": "HwangH-ksc25",
+    "short_title": "Data Selection for Deep Learning on Low-Cost AIoT Clusters",
+    "short_venue": "KSC",
     "category": "domestic_conference",
     "author_member_ids": [
       "hyodong-hwang",
@@ -276,6 +286,8 @@
   },
   {
     "id": "WooY-kcc25",
+    "short_title": "Speech Rate Evaluation Using Automatic Speech Recognition",
+    "short_venue": "KCC",
     "category": "domestic_conference",
     "author_member_ids": [
       "yeongyun-woo",
@@ -318,6 +330,8 @@
   },
   {
     "id": "MsigwaC-iot24",
+    "short_title": "ECG Classification for IoT Wearables",
+    "short_venue": "Internet of Things",
     "category": "international_journal",
     "author_member_ids": [
       "constantino-msigwa",
@@ -337,6 +351,8 @@
   },
   {
     "id": "JiG-ieeeiotj24",
+    "short_title": "AIoT-Based Smart Healthcare Data Collection and Standardization",
+    "short_venue": "IEEE IoT Journal",
     "category": "international_journal",
     "author_member_ids": [
       "geonwoo-ji",
@@ -360,6 +376,8 @@
   },
   {
     "id": "MsigwaG-eaai24",
+    "short_title": "Atrial Fibrillation Classification from Single-Lead ECG",
+    "short_venue": "Engineering Applications of AI",
     "category": "international_journal",
     "author_member_ids": [
       "godwin-msigwa",
@@ -480,6 +498,8 @@
   },
   {
     "id": "BernardD-ieeeiotj23",
+    "short_title": "PPG-Based Blood Pressure Estimation",
+    "short_venue": "IEEE IoT Journal",
     "category": "international_journal",
     "author_member_ids": [
       "denis-bernard",
@@ -602,6 +622,8 @@
   },
   {
     "id": "MsigwaC-sensors22",
+    "short_title": "Mask-Wearing Detection Using a Wristband",
+    "short_venue": "Sensors",
     "category": "international_journal",
     "author_member_ids": [
       "constantino-msigwa",

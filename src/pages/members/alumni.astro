@@ -1,0 +1,51 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import MembersNav from "../../components/MembersNav.astro";
+import MemberGroup from "../../components/MemberGroup.astro";
+import { getAlumni } from "../../utils/members";
+
+const alumni = getAlumni();
+
+const graduateAlumni = alumni.filter(member =>
+    ["phd", "integrated", "ms"].includes(member.role)
+);
+
+const undergraduateAlumni = alumni.filter(member =>
+    member.role === "undergraduate"
+);
+---
+
+<BaseLayout
+    title="Alumni"
+    description="Graduate and undergraduate alumni of UbiCompAI Lab."
+>
+    <div class="page-heading">
+        <h1>Members</h1>
+    </div>
+
+    <MembersNav />
+
+    {
+        graduateAlumni.length > 0 && (
+            <MemberGroup
+                title="Graduate Alumni"
+                members={graduateAlumni}
+            />
+        )
+    }
+
+    {
+        undergraduateAlumni.length > 0 && (
+            <MemberGroup
+                title="Undergraduate Alumni"
+                members={undergraduateAlumni}
+            />
+        )
+    }
+
+    {
+        graduateAlumni.length === 0 && undergraduateAlumni.length === 0 && (
+            <p class="text-muted">No alumni currently listed.</p>
+        )
+    }
+</BaseLayout>
