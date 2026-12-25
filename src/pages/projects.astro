@@ -1,11 +1,158 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { getProjects } from "../utils/projects";
+
+const projects = getProjects().sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity));
+const groups = [
+    {
+        id: "ongoing",
+        title: "Ongoing Projects",
+        projects: projects.filter(project => project.status === "active")
+    },
+    {
+        id: "completed",
+        title: "Completed Projects",
+        projects: projects.filter(project => project.status === "completed")
+    }
+];
 ---
 
-<BaseLayout title="Projects">
+<BaseLayout title="Projects" description="Ongoing and completed research projects at the UbiCompAI Lab.">
+    <div class="page-heading">
+        <h1>Projects</h1>
+    </div>
 
-    <h1>Research Projects</h1>
+    <project-tabs>
+        <nav class="projects-nav" aria-label="Project categories">
+            {groups.map(group => (
+                <a id={`projects-tab-${group.id}`} href={`#${group.id}`} class="projects-nav-link">
+                    {group.title}
+                </a>
+            ))}
+        </nav>
 
-    <p>Ongoing and completed research projects.</p>
-
+        {groups.map(group => (
+            <section class="section project-section" id={group.id} aria-labelledby={`projects-heading-${group.id}`}>
+                <h2 id={`projects-heading-${group.id}`}>{group.title}</h2>
+                <div class="project-list">
+                    {group.projects.map(project => <ProjectCard project={project} />)}
+                </div>
+                {group.projects.length === 0 && <p>No projects in this category.</p>}
+            </section>
+        ))}
+    </project-tabs>
 </BaseLayout>
+
+<script>
+    class ProjectTabs extends HTMLElement {
+        connectedCallback() {
+            if (this.hasAttribute("data-ready")) {
+                if (this.syncLocation) {
+                    window.addEventListener("popstate", this.syncLocation);
+                    window.addEventListener("hashchange", this.syncLocation);
+                    this.syncLocation();
+                }
+                return;
+            }
+            this.setAttribute("data-ready", "");
+            const nav = this.querySelector("nav");
+            const tabs = Array.from(this.querySelectorAll<HTMLAnchorElement>(".projects-nav-link"));
+            const panels = Array.from(this.querySelectorAll<HTMLElement>(".project-section"));
+            if (!nav || !tabs.length) return;
+
+            nav.setAttribute("role", "tablist");
+            tabs.forEach(tab => {
+                tab.setAttribute("role", "tab");
+                tab.setAttribute("aria-controls", tab.hash.slice(1));
+            });
+            panels.forEach(panel => {
+                panel.setAttribute("role", "tabpanel");
+                panel.setAttribute("aria-labelledby", `projects-tab-${panel.id}`);
+            });
+
+            const activate = (tab: HTMLAnchorElement, updateHistory = false) => {
+                tabs.forEach(item => {
+                    const active = item === tab;
+                    item.classList.toggle("active", active);
+                    item.setAttribute("aria-selected", String(active));
+                    item.tabIndex = active ? 0 : -1;
+                });
+                panels.forEach(panel => panel.hidden = `#${panel.id}` !== tab.hash);
+                if (updateHistory && location.hash !== tab.hash) history.pushState(null, "", tab.hash);
+            };
+            const sync = () => activate(tabs.find(tab => tab.hash === location.hash) ?? tabs[0]);
+
+            tabs.forEach((tab, index) => {
+                tab.addEventListener("click", event => {
+                    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                    event.preventDefault();
+                    activate(tab, true);
+                });
+                tab.addEventListener("keydown", event => {
+                    let next: number;
+                    if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
+                    else if (event.key === "ArrowLeft") next = (index + tabs.length - 1) % tabs.length;
+                    else if (event.key === "Home") next = 0;
+                    else if (event.key === "End") next = tabs.length - 1;
+                    else return;
+                    event.preventDefault();
+                    activate(tabs[next], true);
+                    tabs[next].focus();
+                });
+            });
+
+            this.syncLocation = sync;
+            window.addEventListener("popstate", sync);
+            window.addEventListener("hashchange", sync);
+            sync();
+        }
+
+        private syncLocation?: () => void;
+
+        disconnectedCallback() {
+            if (this.syncLocation) {
+                window.removeEventListener("popstate", this.syncLocation);
+                window.removeEventListener("hashchange", this.syncLocation);
+            }
+        }
+    }
+
+    if (!customElements.get("project-tabs")) customElements.define("project-tabs", ProjectTabs);
+</script>
+
+<style>
+    project-tabs { display: block; }
+    .projects-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2, .5rem);
+        margin-bottom: var(--space-8, 2rem);
+        padding-bottom: var(--space-4, 1rem);
+        border-bottom: 1px solid var(--color-border, #e1e5e9);
+    }
+    .projects-nav-link {
+        display: inline-flex;
+        align-items: center;
+        padding: var(--space-2, .5rem) var(--space-4, 1rem);
+        color: var(--color-primary, #183350);
+        background: var(--color-surface, #fff);
+        border: 1px solid var(--color-border, #e1e5e9);
+        border-radius: var(--radius-sm, 6px);
+        font-size: var(--font-size-sm, .875rem);
+        font-weight: 500;
+        text-decoration: none;
+    }
+    .projects-nav-link:hover, .projects-nav-link.active {
+        color: var(--color-white, #fff);
+        background: var(--color-primary, #183350);
+        border-color: var(--color-primary, #183350);
+        text-decoration: none;
+    }
+    .project-section[hidden] { display: none; }
+    .project-section { margin-bottom: var(--space-8, 2rem); }
+    .project-list { display: grid; gap: var(--space-4, 1rem); }
+    @media (max-width: 600px) {
+        .projects-nav-link { flex-grow: 1; justify-content: center; }
+    }
+</style>

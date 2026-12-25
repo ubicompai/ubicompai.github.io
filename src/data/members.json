@@ -57,11 +57,9 @@
             "ai-applications"
         ],
         "research": [
-            "Multimodal 3D Detection",
+            "3D Point Cloud Completion",
             "Medical Imaging",
-            "Biomedical Signal Analysis",
-            "Edge AI"
-        ],
+            "Biomedical Signal Analysis"        ],
         "selected_publication_ids": [
             "BernardD-kbs25",
             "BernardD-ieeeiotj23"
@@ -131,7 +129,6 @@
         "research": [
             "Environmental AI",
             "Scene Understanding",
-            "Time-Series Learning",
             "Biomedical Signal Analysis"
         ],
         "selected_publication_ids": [
@@ -852,7 +849,6 @@
         "research": [
             "Multimodal 3D Detection",
             "Robust Perception",
-            "Wearable Sensing",
             "Biomedical Signal Analysis"
         ],
         "selected_publication_ids": [
@@ -918,7 +914,11 @@
             "zoom": 1.15
         },        "organization_id": "schu-aiot",
         "research_ids": [],
-        "research": [],
+        "research": [
+            "Smart Healthcare",
+            "Wearable Sensing",
+            "Human Activity Recognition"
+        ],
         "selected_publication_ids": [
             "JiG-ieeeiotj24"
         ],
@@ -983,7 +983,11 @@
         },
         "organization_id": "schu-aiot",
         "research_ids": [],
-        "research": [],
+        "research": [
+            "Biomedical Signal Analysis",
+            "Sensor Data Analysis",
+            "Time-Series Learning"
+        ],
         "selected_publication_ids": [],
         "joined": "2022",
         "left": "2024",
@@ -1030,7 +1034,11 @@
         },
         "organization_id": "schu-aiot",
         "research_ids": [],
-        "research": [],
+        "research": [
+            "Environmental AI",
+            "Virtual Sensing",
+            "Spatiotemporal Learning"
+        ],
         "selected_publication_ids": [
             "AnM-ieeeiotj25"
         ],

@@ -7,7 +7,7 @@ import { getPublication, type Publication } from "../utils/publications";
 
 interface RelatedPublication {
     id: string;
-    label: string;
+    label?: string;
     venue_label?: string;
     description?: string;
 }
@@ -43,8 +43,8 @@ const pageDescription =
     "Our research focuses on intelligent systems that perceive, understand, and interact with the physical world.";
 
 
-// Use the existing publication database as the source of links and years.
-// The detail data stores only IDs and concise display labels.
+// Resolve short titles, links, and years from the existing publication database.
+// An optional research-specific label overrides the centralized short title.
 
 function publicationUrl(publication: Publication): string | null {
     const resource = ["paper", "doi", "virtual", "pdf", "project", "website"]
@@ -77,7 +77,9 @@ function resolvePublications(references: RelatedPublication[] = []) {
 
         return [{
             id: reference.id,
-            label: reference.label,
+            label: reference.label?.trim()
+                || publication.short_title?.trim()
+                || publication.title,
             fullTitle: publication.title,
             venueYear,
             description: reference.description,

@@ -1,0 +1,263 @@
+---
+import organizations from "../data/organizations.json";
+
+interface ProjectData {
+    id: string;
+    title: string;
+    title_ko?: string | null;
+    description: string;
+    description_ko?: string | null;
+    start_date: string;
+    end_date?: string | null;
+    duration_months?: number | null;
+    funding_agency_id?: string | null;
+    funding_agency_ids?: string[];
+    rd_management_agency_id?: string | null;
+    program?: string | null;
+    phases?: { label: string; start_date: string; end_date: string; duration_months?: number | null }[];
+    participants?: { member_id: string; role: string; role_ko?: string | null }[];
+    collaborators?: { organization_id: string; role: string }[];
+    image?: string | null;
+    images?: { src: string; alt: string }[];
+}
+interface Props { project: ProjectData; }
+
+const { project } = Astro.props;
+const getOrganization = (id: string) => organizations.find(org => org.id === id);
+
+function organizationName(id: string) {
+    const org = getOrganization(id);
+    if (!org) return id;
+    const parent = org.parent_id ? getOrganization(org.parent_id) : undefined;
+    const name = org.short_name && org.short_name !== org.name
+        ? `${org.name} (${org.short_name})`
+        : org.name;
+    return parent && org.type === "department" ? `${name}, ${parent.name}` : name;
+}
+function koreanName(id: string) {
+    const org = getOrganization(id);
+    if (!org) return null;
+    const parent = org.parent_id ? getOrganization(org.parent_id) : undefined;
+    if (parent && org.type === "department" && parent.name_ko && org.name_ko) {
+        return `${parent.name_ko} ${org.name_ko}`;
+    }
+    return org.name_ko;
+}
+function website(id: string) {
+    const url = getOrganization(id)?.website;
+    return url && /^https?:\/\//i.test(url) ? url : null;
+}
+
+const roleLabels: Record<string, string> = {
+    "principal-investigator": "Principal Investigator (PI)",
+    "co-principal-investigator": "Co-Principal Investigator (Co-PI)",
+    "faculty-member": "Participating Faculty",
+    "researcher": "Researcher"
+};
+const roleName = (role: string) => roleLabels[role] ?? role.replace(/-/g, " ");
+
+const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+function dateLabel(date?: string | null) {
+    if (!date) return "Present";
+    const match = /^(\d{4})-(\d{2})(?:-\d{2})?$/.exec(date);
+    if (!match) return date;
+    const month = months[Number(match[2]) - 1];
+    return month ? `${month} ${match[1]}` : date;
+}
+function period(start: string, end?: string | null, duration?: number | null) {
+    return `${dateLabel(start)} – ${dateLabel(end)}${duration ? ` (${duration} months)` : ""}`;
+}
+
+const fundingIds = project.funding_agency_ids?.length
+    ? [...new Set(project.funding_agency_ids)]
+    : project.funding_agency_id ? [project.funding_agency_id] : [];
+const managementId = project.rd_management_agency_id;
+// Show only the role from the existing project membership record, never the participant list.
+const labRole = project.participants?.find(p => p.member_id === "jy");
+const collaborators = project.collaborators ?? [];
+const images = project.images?.length ? project.images
+    : project.image ? [{ src: project.image, alt: project.title }] : [];
+---
+
+<article class:list={["project-card", { "project-no-sidebar": !images.length && !collaborators.length }]}>
+    <div class="project-body">
+        <h3 class="project-title">{project.title}</h3>
+        {project.title_ko && <p class="project-korean" lang="ko">{project.title_ko}</p>}
+
+        <dl class="project-meta">
+            {fundingIds.length > 0 && (
+                <div>
+                    <dt>Funding {fundingIds.length > 1 ? "Agencies" : "Agency"}</dt>
+                    <dd>
+                        {fundingIds.map((id, index) => (
+                            <>
+                                {index > 0 && "; "}
+                                {website(id)
+                                    ? <a href={website(id)} target="_blank" rel="noopener noreferrer">{organizationName(id)}</a>
+                                    : <span>{organizationName(id)}</span>}
+                                {koreanName(id) && <span class="project-korean" lang="ko"> ({koreanName(id)})</span>}
+                            </>
+                        ))}
+                    </dd>
+                </div>
+            )}
+            {managementId && (
+                <div>
+                    <dt>R&amp;D Management Agency</dt>
+                    <dd>
+                        {website(managementId)
+                            ? <a href={website(managementId)} target="_blank" rel="noopener noreferrer">{organizationName(managementId)}</a>
+                            : <span>{organizationName(managementId)}</span>}
+                        {koreanName(managementId) && <span class="project-korean" lang="ko"> ({koreanName(managementId)})</span>}
+                    </dd>
+                </div>
+            )}
+            {project.program && (
+                <div><dt>Program</dt><dd>{project.program}</dd></div>
+            )}
+            <div>
+                <dt>Period</dt>
+                <dd>
+                    {project.phases?.length ? (
+                        <ul class="project-phases">
+                            {project.phases.map(phase => (
+                                <li>{phase.label}: {period(phase.start_date, phase.end_date, phase.duration_months)}</li>
+                            ))}
+                        </ul>
+                    ) : period(project.start_date, project.end_date, project.duration_months)}
+                </dd>
+            </div>
+            {labRole && (
+                <div>
+                    <dt>Role</dt>
+                    <dd>
+                        {roleName(labRole.role)}
+                        {labRole.role_ko && <span class="project-korean" lang="ko"> ({labRole.role_ko})</span>}
+                    </dd>
+                </div>
+            )}
+        </dl>
+
+        <h4 class="project-section-heading overview-heading">Project Overview</h4>
+        <p class="project-description">{project.description}</p>
+        {project.description_ko && <p class="project-description project-description-ko" lang="ko">{project.description_ko}</p>}
+    </div>
+
+    {(images.length > 0 || collaborators.length > 0) && (
+        <div class="project-sidebar">
+            {images.length > 0 && (
+                <div class="project-gallery">
+                    {images.map(image => (
+                        <a class="project-thumbnail"
+                            href={image.src}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`View full-size illustration: ${image.alt}`}
+                        >
+                            <img src={image.src} alt={image.alt} loading="lazy" decoding="async" />
+                        </a>
+                    ))}
+                </div>
+            )}
+
+            {collaborators.length > 0 && (
+                <div class="project-collaborators">
+                    <h4 class="project-section-heading">Participating Institutions</h4>
+                    <ul>
+                        {collaborators.map(c => (
+                            <li>
+                                {website(c.organization_id)
+                                    ? <a href={website(c.organization_id)} target="_blank" rel="noopener noreferrer">{organizationName(c.organization_id)}</a>
+                                    : <span>{organizationName(c.organization_id)}</span>}
+                                {koreanName(c.organization_id) && <span class="project-korean" lang="ko"> ({koreanName(c.organization_id)})</span>}
+                                {c.role === "host-institution" && <span class="lead-institution"> — Lead <span lang="ko">(주관기관)</span></span>}
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            )}
+        </div>
+    )}
+</article>
+
+<style>
+    .project-card {
+        display: grid;
+        grid-template-columns: minmax(0, 32%) minmax(0, 1fr);
+        grid-template-areas: "sidebar body";
+        gap: var(--space-6, 1.5rem);
+        padding: var(--space-6, 1.5rem);
+        background: var(--color-surface, #fff);
+        border: 1px solid var(--color-border, #e1e5e9);
+        border-radius: var(--radius-md, 8px);
+        align-items: start;
+    }
+    .project-card.project-no-sidebar {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "body";
+    }
+    .project-sidebar {
+        grid-area: sidebar;
+        display: grid;
+        gap: var(--space-4, 1rem);
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+    .project-gallery { display: grid; gap: .7rem; min-width: 0; }
+    .project-thumbnail {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: .45rem;
+        min-width: 0;
+        background: #fff;
+        border: 1px solid var(--color-border, #e1e5e9);
+        border-radius: var(--radius-sm, 6px);
+        cursor: zoom-in;
+    }
+    .project-thumbnail img { width: 100%; max-height: 228px; object-fit: contain; display: block; }
+    .project-body { grid-area: body; min-width: 0; overflow-wrap: anywhere; }
+    .project-title { margin: 0 0 .85rem; line-height: 1.35; font-size: 1.15rem; color: var(--color-primary, #183350); }
+    .project-meta {
+        display: grid;
+        gap: .4rem;
+        margin: 0 0 1.15rem;
+        font-size: var(--font-size-sm, .875rem);
+        line-height: 1.55;
+    }
+    .project-meta > div { display: grid; grid-template-columns: minmax(0, 9.6rem) minmax(0, 1fr); gap: .65rem; }
+    .project-meta dt { font-weight: 600; color: var(--color-text-muted, #56616d); }
+    .project-meta dd { margin: 0; }
+    .project-korean { color: var(--color-text-muted, #56616d); }
+    p.project-korean { margin: 0 0 .75rem; }
+    .project-description { margin: 0; line-height: 1.65; font-size: var(--font-size-sm, .95rem); }
+    .project-description-ko { margin-top: .6rem; }
+    .project-phases { list-style: none; padding: 0; margin: 0; }
+    .project-section-heading {
+        margin: 0 0 .5rem;
+        font-size: 1rem;
+        line-height: 1.35;
+        font-weight: 600;
+        color: var(--color-primary, #183350);
+    }
+    .overview-heading { padding-top: .9rem; border-top: 1px solid var(--color-border, #e1e5e9); }
+    .project-collaborators { font-size: var(--font-size-sm, .875rem); line-height: 1.5; }
+    .project-collaborators ul { list-style: disc outside; padding-left: 1.1rem; margin: 0; }
+    .project-collaborators li { display: list-item; padding-left: .05rem; margin: 0 0 .3rem; }
+    .project-collaborators li:last-child { margin-bottom: 0; }
+    .lead-institution { font-weight: 600; }
+    @media (max-width: 760px) {
+        .project-card {
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-areas: "body" "sidebar";
+            gap: 1.25rem;
+            padding: 1rem;
+        }
+        .project-gallery { grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); }
+        .project-thumbnail { box-sizing: border-box; }
+    }
+    @media (max-width: 500px) {
+        .project-meta > div { grid-template-columns: 1fr; gap: 0; }
+        .project-meta { gap: .65rem; }
+    }
+</style>

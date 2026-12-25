@@ -1,13 +1,238 @@
 [
     {
-        "id": "proj-2026-001",
-        "title": "Example Multimodal Perception Project",
+        "id": "on-device-ai-disaster-safety",
+        "title": "On-Device AI Disaster and Safety System Converging 940MHz LPWA and Private 5G Networks",
         "title_ko": null,
-        "description": "Research on robust multimodal perception for autonomous systems.",
-        "start_date": "2026-03-01",
-        "end_date": "2028-02-29",
+        "description": "Develop and validate reliable on-device AI for disaster and safety applications. The project combines 940 MHz LPWA and private 5G networks to support autonomous edge inference, accurate hazard detection, and disaster-response models.",
+        "start_date": "2026-05",
+        "end_date": "2027-05",
+        "duration_months": 12,
+        "status": "active",
+        "funding_agency_id": "msit",
+        "funding_agency_ids": [
+            "msit"
+        ],
+        "rd_management_agency_id": "koita",
+        "program": "K-HERO육성·지원사업",
+        "phases": [],
+        "collaborators": [
+            {
+                "organization_id": "schu",
+                "role": "host-institution"
+            },
+            {
+                "organization_id": "wis-networks",
+                "role": "industry-partner"
+            }
+        ],
+        "participants": [
+            {
+                "member_id": "jy",
+                "role": "principal-investigator",
+                "role_ko": "주관연구개발기관 연구책임자"
+            }
+        ],
+        "research_ids": [
+            "ai-applications"
+        ],
+        "image": "/images/projects/on-device-ai-disaster-safety.png",
+        "images": [
+            {
+                "src": "/images/projects/on-device-ai-disaster-safety.png",
+                "alt": "Integrated 940 MHz LPWA and private 5G disaster safety architecture"
+            }
+        ],
+        "featured": true,
+        "order": 1
+    },
+    {
+        "id": "smartpole-lidar-vehicle-classification",
+        "title": "Smartpole-LiDAR Point Clouds' Partial Representation, Generation, and Registration for Classifying Vehicle Models",
+        "title_ko": null,
+        "description": "Develop vehicle model classification methods using partial point clouds captured by smart-pole LiDAR. AI models densify sparse observations, align partial structures to a complete vehicle shape, and classify specific vehicle models.",
+        "start_date": "2025-09",
+        "end_date": "2028-08",
+        "duration_months": 36,
+        "status": "active",
+        "funding_agency_id": "msit",
+        "funding_agency_ids": [
+            "msit"
+        ],
+        "rd_management_agency_id": "nrf",
+        "program": "중견연구 (창의연구형)",
+        "phases": [],
+        "collaborators": [
+            {
+                "organization_id": "schu",
+                "role": "research-partner"
+            }
+        ],
+        "participants": [
+            {
+                "member_id": "jy",
+                "role": "principal-investigator",
+                "role_ko": "연구책임자"
+            }
+        ],
+        "research_ids": [
+            "computer-vision"
+        ],
+        "image": "/images/projects/smartpole-lidar.png",
+        "images": [
+            {
+                "src": "/images/projects/smartpole-lidar.png",
+                "alt": "Smart-pole LiDAR and partial vehicle point-cloud classification concept"
+            }
+        ],
+        "featured": true,
+        "order": 2
+    },
+    {
+        "id": "cooperative-on-device-ai",
+        "title": "Cooperative On-Device AI Actions (Perception, Decision-Making, and Response) between Objects",
+        "title_ko": null,
+        "description": "Develop collaborative perception and mission-oriented behavior and response methods for heterogeneous on-device AI systems. The research uses shared information among devices and validates the resulting technologies in real operating environments.",
+        "start_date": "2025-04",
+        "end_date": "2028-12",
+        "duration_months": 45,
+        "status": "active",
+        "funding_agency_id": "msit",
+        "funding_agency_ids": [
+            "msit"
+        ],
+        "rd_management_agency_id": "iitp",
+        "program": "정보통신·방송 연구개발사업",
+        "phases": [],
+        "collaborators": [
+            {
+                "organization_id": "keti",
+                "role": "host-institution"
+            },
+            {
+                "organization_id": "kaist",
+                "role": "research-partner"
+            },
+            {
+                "organization_id": "jejunu",
+                "role": "research-partner"
+            },
+            {
+                "organization_id": "schu",
+                "role": "research-partner"
+            },
+            {
+                "organization_id": "mobilint",
+                "role": "industry-partner"
+            },
+            {
+                "organization_id": "nota-ai",
+                "role": "industry-partner"
+            }
+        ],
+        "participants": [
+            {
+                "member_id": "jy",
+                "role": "co-principal-investigator",
+                "role_ko": "공동연구개발기관 연구책임자"
+            }
+        ],
+        "research_ids": [
+            "robotics",
+            "ai-applications"
+        ],
+        "image": "/images/projects/cooperative-on-device-ai.png",
+        "images": [
+            {
+                "src": "/images/projects/cooperative-on-device-ai.png",
+                "alt": "Architecture of cooperating on-device AI objects"
+            }
+        ],
+        "featured": true,
+        "order": 3
+    },
+    {
+        "id": "aiot-energy-convergence-bk21",
+        "title": "Educational Research Group for AIoT-Energy Convergence Technology",
+        "title_ko": null,
+        "description": "Train specialists in AIoT and energy convergence through interdisciplinary research and education, supporting innovation and the development of next-generation energy technologies.",
+        "start_date": "2025-03",
+        "end_date": "2027-08",
+        "duration_months": 30,
         "status": "active",
         "funding_agency_id": "nrf",
+        "funding_agency_ids": [
+            "nrf"
+        ],
+        "rd_management_agency_id": null,
+        "program": "BrainKorea21 Four (4단계 두뇌한국21)",
+        "phases": [],
+        "collaborators": [
+            {
+                "organization_id": "schu-energy-eng",
+                "role": "research-partner"
+            },
+            {
+                "organization_id": "schu-energy-environmental-eng",
+                "role": "research-partner"
+            },
+            {
+                "organization_id": "schu-ai-bigdata",
+                "role": "research-partner"
+            },
+            {
+                "organization_id": "schu-iot",
+                "role": "research-partner"
+            }
+        ],
+        "participants": [
+            {
+                "member_id": "jy",
+                "role": "faculty-member",
+                "role_ko": "참여교수"
+            }
+        ],
+        "research_ids": [
+            "ai-applications"
+        ],
+        "image": "/images/projects/aiot-energy-bk21.png",
+        "images": [
+            {
+                "src": "/images/projects/aiot-energy-bk21.png",
+                "alt": "BrainKorea 21 Four program logo"
+            }
+        ],
+        "featured": true,
+        "order": 4
+    },
+    {
+        "id": "connected-intelligent-sensor-platform",
+        "title": "Connected Intelligent Sensor Platform for Network-based Sensing System",
+        "title_ko": null,
+        "description": "Develop the SML (see-model-learn) intelligent sensing platform, covering sensing, networking, data processing, optimization, data brokerage, and machine learning. The platform integrates physical and virtual sensors with intelligent networks and learning engines.",
+        "start_date": "2022-04",
+        "end_date": "2028-12",
+        "duration_months": null,
+        "status": "active",
+        "funding_agency_id": "motie",
+        "funding_agency_ids": [
+            "motie"
+        ],
+        "rd_management_agency_id": "keit",
+        "program": "시장선도를 위한 한국주도형 K-Sensor 기술개발",
+        "phases": [
+            {
+                "label": "Phase 1",
+                "start_date": "2022-04",
+                "end_date": "2024-12",
+                "duration_months": 33
+            },
+            {
+                "label": "Phase 2",
+                "start_date": "2025-01",
+                "end_date": "2028-12",
+                "duration_months": 48
+            }
+        ],
         "collaborators": [
             {
                 "organization_id": "sejongu",
@@ -24,7 +249,7 @@
             {
                 "organization_id": "schu",
                 "role": "research-partner"
-            }, 
+            },
             {
                 "organization_id": "n2m",
                 "role": "industry-partner"
@@ -32,27 +257,404 @@
             {
                 "organization_id": "byda",
                 "role": "industry-partner"
-            }    
+            }
         ],
         "participants": [
             {
                 "member_id": "jy",
-                "role": "principal-investigator"
+                "role": "co-principal-investigator",
+                "role_ko": "공동연구개발기관 연구책임자"
+            }
+        ],
+        "research_ids": [
+            "ai-applications"
+        ],
+        "image": "/images/projects/connected-intelligent-sensor.png",
+        "images": [
+            {
+                "src": "/images/projects/connected-intelligent-sensor.png",
+                "alt": "See-model-learn connected intelligent sensor platform architecture"
+            }
+        ],
+        "featured": true,
+        "order": 5
+    },
+    {
+        "id": "lora-gateway-fire-sensor-validation",
+        "title": "Quality and Performance Validation of 940MHz LoRa Gateway and Fire Sensors",
+        "title_ko": null,
+        "description": "Validate an integrated 940 MHz LoRa gateway and fire-sensing system through ICT quality convergence certification and TTA-accredited testing, supporting technical reliability and early commercialization.",
+        "start_date": "2025-05",
+        "end_date": "2025-10",
+        "duration_months": 5,
+        "status": "completed",
+        "funding_agency_id": "msit",
+        "funding_agency_ids": [
+            "msit"
+        ],
+        "rd_management_agency_id": "koita",
+        "program": "SOS1379 후속기업 지원사업",
+        "phases": [],
+        "collaborators": [
+            {
+                "organization_id": "schu",
+                "role": "host-institution"
             },
             {
-                "member_id": "student01",
-                "role": "researcher"
+                "organization_id": "wis-networks",
+                "role": "industry-partner"
+            }
+        ],
+        "participants": [
+            {
+                "member_id": "jy",
+                "role": "principal-investigator",
+                "role_ko": "주관연구개발기관 연구책임자"
+            }
+        ],
+        "research_ids": [
+            "ai-applications"
+        ],
+        "image": "/images/projects/lora-validation-1.png",
+        "images": [
+            {
+                "src": "/images/projects/lora-validation-1.png",
+                "alt": "KOITA logo"
             },
             {
-                "member_id": "student02",
-                "role": "researcher"
+                "src": "/images/projects/lora-validation-2.jpg",
+                "alt": "SOS1379 technical support program logo"
+            }
+        ],
+        "featured": false,
+        "order": 6
+    },
+    {
+        "id": "cooperative-scene-perception",
+        "title": "Cooperative Intelligence Framework of Scene Perception for Autonomous IoT Devices",
+        "title_ko": null,
+        "description": "Develop context-aware inference by sharing local information among autonomous IoT devices. The work integrates real-time multimodal data streams, including LiDAR and cameras, with on-device preprocessing for cooperative scene perception.",
+        "start_date": "2022-04",
+        "end_date": "2024-12",
+        "duration_months": 33,
+        "status": "completed",
+        "funding_agency_id": "msit",
+        "funding_agency_ids": [
+            "msit"
+        ],
+        "rd_management_agency_id": null,
+        "program": "정보통신·방송 연구개발사업",
+        "phases": [],
+        "collaborators": [
+            {
+                "organization_id": "keti",
+                "role": "host-institution"
+            },
+            {
+                "organization_id": "jejunu",
+                "role": "research-partner"
+            },
+            {
+                "organization_id": "schu",
+                "role": "research-partner"
+            },
+            {
+                "organization_id": "yujin-robot",
+                "role": "industry-partner"
+            },
+            {
+                "organization_id": "elcomtech",
+                "role": "industry-partner"
+            },
+            {
+                "organization_id": "nepes",
+                "role": "industry-partner"
+            }
+        ],
+        "participants": [
+            {
+                "member_id": "jy",
+                "role": "co-principal-investigator",
+                "role_ko": "공동연구개발기관 연구책임자"
             }
         ],
         "research_ids": [
             "computer-vision",
             "robotics"
         ],
-        "image": null,
-        "featured": true
+        "image": "/images/projects/cooperative-scene-perception.png",
+        "images": [
+            {
+                "src": "/images/projects/cooperative-scene-perception.png",
+                "alt": "Multimodal streaming data fusion and cooperative scene perception framework"
+            }
+        ],
+        "featured": false,
+        "order": 7
+    },
+    {
+        "id": "aiot-mobility-interaction",
+        "title": "AIoT-based Mobility Interaction System",
+        "title_ko": null,
+        "description": "Develop AIoT-enabled interaction technologies for mobility systems.",
+        "start_date": "2021-06",
+        "end_date": "2025-02",
+        "duration_months": 45,
+        "status": "completed",
+        "funding_agency_id": "schu",
+        "funding_agency_ids": [
+            "schu"
+        ],
+        "rd_management_agency_id": null,
+        "program": "대전세종충남 지역혁신플랫폼 연구과제",
+        "phases": [],
+        "collaborators": [],
+        "participants": [
+            {
+                "member_id": "jy",
+                "role": "researcher",
+                "role_ko": "참여연구원"
+            }
+        ],
+        "research_ids": [
+            "robotics",
+            "ai-applications"
+        ],
+        "image": "/images/projects/mobility-interaction-1.png",
+        "images": [
+            {
+                "src": "/images/projects/mobility-interaction-1.png",
+                "alt": "Daejeon-Sejong-Chungnam Regional Innovation Platform logo"
+            },
+            {
+                "src": "/images/projects/mobility-interaction-2.png",
+                "alt": "Mobility ICT Division logo"
+            }
+        ],
+        "featured": false,
+        "order": 8
+    },
+    {
+        "id": "onem2m-user-context-learning",
+        "title": "Learning System based on oneM2M Platforms for Recognizing Users' Context",
+        "title_ko": null,
+        "description": "Develop a context-aware learning system that integrates multiple sensors, oneM2M software platforms, machine learning, and deep learning to recognize user context.",
+        "start_date": "2020-06",
+        "end_date": "2023-05",
+        "duration_months": 36,
+        "status": "completed",
+        "funding_agency_id": "nrf",
+        "funding_agency_ids": [
+            "nrf"
+        ],
+        "rd_management_agency_id": null,
+        "program": null,
+        "phases": [],
+        "collaborators": [
+            {
+                "organization_id": "schu",
+                "role": "research-partner"
+            }
+        ],
+        "participants": [
+            {
+                "member_id": "jy",
+                "role": "principal-investigator",
+                "role_ko": "연구책임자"
+            }
+        ],
+        "research_ids": [
+            "ai-applications"
+        ],
+        "image": "/images/projects/onem2m-context.png",
+        "images": [
+            {
+                "src": "/images/projects/onem2m-context.png",
+                "alt": "Sensor network and oneM2M context learning system"
+            }
+        ],
+        "featured": false,
+        "order": 9
+    },
+    {
+        "id": "healthcare-wearable-comparison",
+        "title": "Comparative Analysis of Healthcare Wearable Devices",
+        "title_ko": null,
+        "description": "Collect data from 300 participants using mobile and wearable healthcare devices over two months. Compare lifelog data collected across devices and recommend appropriate uses for healthcare applications.",
+        "start_date": "2022-03",
+        "end_date": "2023-03",
+        "duration_months": 12,
+        "status": "completed",
+        "funding_agency_id": "korea-nih",
+        "funding_agency_ids": [
+            "korea-nih"
+        ],
+        "rd_management_agency_id": null,
+        "program": null,
+        "phases": [],
+        "collaborators": [
+            {
+                "organization_id": "schu-iot",
+                "role": "research-partner"
+            },
+            {
+                "organization_id": "schu-bigdata-eng",
+                "role": "research-partner"
+            }
+        ],
+        "participants": [
+            {
+                "member_id": "jy",
+                "role": "principal-investigator",
+                "role_ko": "연구책임자"
+            }
+        ],
+        "research_ids": [
+            "ai-applications"
+        ],
+        "image": "/images/projects/healthcare-wearables.png",
+        "images": [
+            {
+                "src": "/images/projects/healthcare-wearables.png",
+                "alt": "Wearable and mobile healthcare data collection system"
+            }
+        ],
+        "featured": false,
+        "order": 10
+    },
+    {
+        "id": "physiological-data-learning-healthcare",
+        "title": "Healthcare Application using Physiological Data and Learning Systems",
+        "title_ko": null,
+        "description": "Build a physiological signal collection apparatus for PPG and ECG, and develop healthcare applications through time-series signal analysis, machine learning, and deep learning.",
+        "start_date": "2022-03",
+        "end_date": "2022-11",
+        "duration_months": 9,
+        "status": "completed",
+        "funding_agency_id": "schu",
+        "funding_agency_ids": [
+            "schu"
+        ],
+        "rd_management_agency_id": null,
+        "program": "순천향대학교 SW중심대학 산학공동프로젝트",
+        "phases": [],
+        "collaborators": [],
+        "participants": [
+            {
+                "member_id": "jy",
+                "role": "principal-investigator",
+                "role_ko": "연구책임자"
+            }
+        ],
+        "research_ids": [
+            "ai-applications"
+        ],
+        "image": "/images/projects/physiological-learning.png",
+        "images": [
+            {
+                "src": "/images/projects/physiological-learning.png",
+                "alt": "Physiological signal collection and learning system"
+            }
+        ],
+        "featured": false,
+        "order": 11
+    },
+    {
+        "id": "vital-recorder-data-strategy",
+        "title": "Development of strategic plan to collect and utilize vital recorder data",
+        "title_ko": null,
+        "description": "Design a systematic approach to physiological signal collection, standardization, storage, and access. Develop and validate practical scenarios for using these signals in medical settings.",
+        "start_date": "2021-03",
+        "end_date": "2021-12",
+        "duration_months": 10,
+        "status": "completed",
+        "funding_agency_id": "korea-nih",
+        "funding_agency_ids": [
+            "korea-nih"
+        ],
+        "rd_management_agency_id": null,
+        "program": null,
+        "phases": [],
+        "collaborators": [],
+        "participants": [],
+        "research_ids": [
+            "ai-applications"
+        ],
+        "image": "/images/projects/vital-recorder.png",
+        "images": [
+            {
+                "src": "/images/projects/vital-recorder.png",
+                "alt": "Physiological data collection, standardization and medical data hub architecture"
+            }
+        ],
+        "featured": false,
+        "order": 12
+    },
+    {
+        "id": "disposable-iot-resource-management",
+        "title": "Machine learning-based resource management for disposable IoT devices",
+        "title_ko": null,
+        "description": "Develop machine-learning approaches for resource allocation in small disposable IoT devices. Analyze CPU, memory, and network bandwidth usage patterns and adapt resource priorities.",
+        "start_date": "2021-05",
+        "end_date": "2021-11",
+        "duration_months": 7,
+        "status": "completed",
+        "funding_agency_id": "keti",
+        "funding_agency_ids": [
+            "keti"
+        ],
+        "rd_management_agency_id": null,
+        "program": null,
+        "phases": [],
+        "collaborators": [],
+        "participants": [],
+        "research_ids": [
+            "ai-applications"
+        ],
+        "image": "/images/projects/disposable-iot-resources.png",
+        "images": [
+            {
+                "src": "/images/projects/disposable-iot-resources.png",
+                "alt": "Resource-aware learning and self-adaptation architecture for disposable IoT devices"
+            }
+        ],
+        "featured": false,
+        "order": 13
+    },
+    {
+        "id": "lora-onem2m-campus-service",
+        "title": "LoRa-based IoT Campus Service Using oneM2M Standard Platforms",
+        "title_ko": null,
+        "description": "Develop a particulate matter monitoring and forecasting system for campus environments using low-cost PM sensors, commercially available LoRa hardware, and oneM2M software platforms.",
+        "start_date": "2017-06",
+        "end_date": "2020-05",
+        "duration_months": 36,
+        "status": "completed",
+        "funding_agency_id": "nrf",
+        "funding_agency_ids": [
+            "nrf"
+        ],
+        "rd_management_agency_id": null,
+        "program": null,
+        "phases": [],
+        "collaborators": [
+            {
+                "organization_id": "schu",
+                "role": "research-partner"
+            }
+        ],
+        "participants": [],
+        "research_ids": [
+            "ai-applications"
+        ],
+        "image": "/images/projects/lora-campus.png",
+        "images": [
+            {
+                "src": "/images/projects/lora-campus.png",
+                "alt": "LoRa and oneM2M campus particulate matter monitoring architecture"
+            }
+        ],
+        "featured": false,
+        "order": 14
     }
 ]

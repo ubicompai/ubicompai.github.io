@@ -20,12 +20,10 @@
             "title": "Multimodal 3D Object Detection and Test-Time Refinement",
             "description": "Integration of camera and LiDAR information for reliable 3D object detection, with an emphasis on context-guided prediction refinement under incomplete or uncertain sensor observations.",
             "publications": [
-              {
-                "id": "MsigwaC-neurips26",
-                "label": "Intervene3D",
-                "venue_label": "NeurIPS",
-                "description": "Intervention-based refinement for reliable multimodal 3D object detection."
-              }
+                {
+                    "id": "MsigwaC-neurips26",
+                    "venue_label": "NeurIPS"
+                }
             ]
           },
           {
@@ -89,7 +87,7 @@
       {
         "title": "Embodied AI and Robot Intelligence",
         "description": "We investigate intelligent robotic systems that integrate perception, language understanding, and action generation, with an emphasis on reliability and operational safety.",
-        "image": "/images/research/embodied-ai.webp",
+        "image": "/images/research/embodied-ai.jpg",
         "image_alt": "A robotic arm interacting with objects on a table",
         "image_width": 361,
         "image_height": 272,
@@ -111,7 +109,7 @@
       {
         "title": "Mobile Robotics and Autonomous Control",
         "description": "We study the design, simulation, and control of ground and aerial robotic systems for intelligent navigation and autonomous operation.",
-        "image": "/images/research/mobile-robotics.webp",
+        "image": "/images/research/mobile-robotics.jpg",
         "image_alt": "Ground mobile robots in an indoor testing environment",
         "image_width": 353,
         "image_height": 266,
@@ -133,7 +131,7 @@
       {
         "title": "Embedded AI for Robotics",
         "description": "We investigate hardware-software integration and efficient AI model deployment on embedded computing platforms to enable real-time robotic intelligence.",
-        "image": "/images/research/embedded-ai.webp",
+        "image": "/images/research/embedded-ai.jpg",
         "image_alt": "Embedded AI computing hardware and sensor accessories",
         "image_width": 353,
         "image_height": 267,
@@ -163,7 +161,7 @@
       {
         "title": "Environmental AI",
         "description": "We investigate AIoT-powered environmental sensing and intelligent data analysis to enable accurate, reliable, and scalable environmental monitoring and prediction.",
-        "image": "/images/research/environmental-ai.webp",
+        "image": "/images/research/environmental-ai.jpg",
         "image_alt": "Solar-powered outdoor environmental monitoring station",
         "image_width": 360,
         "image_height": 271,
@@ -173,8 +171,7 @@
             "description": "Development of AI-based calibration and real-time sensing methods to improve the accuracy and reliability of low-cost environmental sensors, particularly particulate matter sensors.",
             "publications": [
               {
-                "id": "MsigwaG-ieeeiotj26",
-                "label": "AIoT-Powered Real-Time Sensing and Calibration of Low-Cost Particulate Matter Sensors"
+                "id": "MsigwaG-ieeeiotj26"
               }
             ]
           },
@@ -183,8 +180,7 @@
             "description": "Development of virtual sensing methods that leverage spatiotemporal feature learning and attention mechanisms to estimate environmental conditions from heterogeneous sensor data.",
             "publications": [
               {
-                "id": "AnM-ieeeiotj25",
-                "label": "AIoT-Powered Virtual Sensors for Particulate Matter Estimation"
+                "id": "AnM-ieeeiotj25"
               }
             ]
           },
@@ -193,8 +189,7 @@
             "description": "Investigation of data-driven environmental monitoring and forecasting methods using IoT sensor networks, machine learning, and temporal data analysis.",
             "publications": [
               {
-                "id": "YunJ-ieeeiotj21",
-                "label": "IoT-Enabled Particulate Matter Monitoring and Forecasting"
+                "id": "YunJ-ieeeiotj21"
               }
             ]
           }
@@ -203,7 +198,7 @@
       {
         "title": "Medical AI",
         "description": "We investigate AI-powered medical image analysis, physiological signal processing, and intelligent healthcare devices to support reliable health monitoring and clinical decision-making.",
-        "image": "/images/research/medical-ai.webp",
+        "image": "/images/research/medical-ai.jpg",
         "image_alt": "Medical imaging and physiological monitoring workstation",
         "image_width": 360,
         "image_height": 270,
@@ -214,7 +209,6 @@
             "publications": [
               {
                 "id": "BernardD-kbs25",
-                "label": "Enhanced MRI Feature Extraction for Brain Tumor Classification",
                 "venue_label": "Knowledge-Based Systems"
               }
             ]
@@ -223,13 +217,11 @@
             "title": "Physiological Signal Analysis",
             "description": "Development of intelligent methods for analyzing physiological signals, including electrocardiogram (ECG) signals, using deep learning, attention mechanisms, and generative models for cardiovascular health monitoring.",
             "publications": [
-              {
-                "id": "MsigwaC-iot24",
-                "label": "IoT-Driven Wearable Devices for ECG Classification"
+              {              
+                "id": "BernardD-ieeeiotj23"
               },
               {
-                "id": "MsigwaG-eaai24",
-                "label": "Atrial Fibrillation Classification from Single-Lead ECG Signals"
+                "id": "MsigwaG-eaai24"
               }
             ]
           },
@@ -238,9 +230,11 @@
             "description": "Development of AI-enabled wearable and medical edge devices for physiological parameter estimation and continuous health monitoring, with an emphasis on practical deployment in resource-constrained environments.",
             "publications": [
               {
-                "id": "BernardD-ieeeiotj23",
-                "label": "Towards IoT-Based Medical Edge Devices: PPG-Based Blood Pressure Estimation"
-              }
+                "id": "MsigwaC-iot24"
+              },
+              {
+                "id": "JiG-ieeeiotj24"
+              }              
             ]
           }
         ]
@@ -248,7 +242,7 @@
       {
         "title": "Human-Centered AI and Ubiquitous Computing",
         "description": "We investigate intelligent sensing and context-aware computing methods to understand human activities, behaviors, and interactions within everyday environments.",
-        "image": "/images/research/human-centered-ai.webp",
+        "image": "/images/research/human-centered-ai.jpg",
         "image_alt": "Room-scale wireless ambient sensing network for human activities",
         "image_width": 356,
         "image_height": 268,
@@ -258,8 +252,7 @@
             "description": "Development of machine learning and deep learning methods for recognizing human activities and movement patterns using unobtrusive environmental sensors.",
             "publications": [
               {
-                "id": "YunJ-ieeeiotj20",
-                "label": "Detecting Movement Directions Using PIR Sensors"
+                "id": "YunJ-ieeeiotj20"
               }
             ]
           },
@@ -268,8 +261,7 @@
             "description": "Investigation of generative AI and sensor data augmentation techniques to improve human sensing performance under limited training data availability.",
             "publications": [
               {
-                "id": "YunJ-eaai23",
-                "label": "GAN-Based Sensor Data Augmentation for People Counting and Direction Detection"
+                "id": "YunJ-eaai23"
               }
             ]
           },
@@ -278,8 +270,7 @@
             "description": "Development of intelligent wearable sensing methods for recognizing human behaviors and contextual information to enable practical, human-centered AI applications.",
             "publications": [
               {
-                "id": "MsigwaC-sensors22",
-                "label": "Are You Wearing a Mask? Detecting If a Person Wears a Mask Using a Wristband"
+                "id": "MsigwaC-sensors22"
               }
             ]
           }
