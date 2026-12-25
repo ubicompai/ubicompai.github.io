@@ -1,35 +1,96 @@
-
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-import ResearchCard from "../components/ResearchCard.astro";
-
-import {
-    getResearchAreas
-} from "../utils/research";
+import researchDetails from "../data/research-details.json";
+import { getPublication, type Publication } from "../utils/publications";
 
 
-// Retrieve research areas
+interface RelatedPublication {
+    id: string;
+    label: string;
+    venue_label?: string;
+    description?: string;
+}
 
-const researchAreas = getResearchAreas();
+interface ResearchTopic {
+    title: string;
+    description: string;
+    publications?: RelatedPublication[];
+}
 
+interface ResearchAreaDetail {
+    id: string;
+    title: string;
+    description: string;
+    numbered?: boolean;
+    groups: {
+        title: string;
+        description: string;
+        image: string;
+        image_alt: string;
+        image_width: number;
+        image_height: number;
+        topics: ResearchTopic[];
+    }[];
+}
 
-// Page metadata
+const researchAreas: ResearchAreaDetail[] = researchDetails;
+
 
 const pageTitle = "Research";
 
 const pageDescription =
     "Our research focuses on intelligent systems that perceive, understand, and interact with the physical world.";
+
+
+// Use the existing publication database as the source of links and years.
+// The detail data stores only IDs and concise display labels.
+
+function publicationUrl(publication: Publication): string | null {
+    const resource = ["paper", "doi", "virtual", "pdf", "project", "website"]
+        .map(type => publication.resource_links.find(link => link.type === type)?.url)
+        .find(Boolean);
+
+    return resource
+        ?? publication.url
+        ?? publication.links.paper
+        ?? null;
+}
+
+
+function resolvePublications(references: RelatedPublication[] = []) {
+    return references.flatMap(reference => {
+        const publication = getPublication(reference.id);
+
+        if (!publication) {
+            console.warn(
+                `Research page: publication ID not found: ${reference.id}`
+            );
+            return [];
+        }
+
+        const venue = reference.venue_label ?? publication.venue;
+        const venueYear = publication.type === "conference"
+            && reference.venue_label
+            ? `${venue} ${publication.year}`
+            : `${venue}, ${publication.year}`;
+
+        return [{
+            id: reference.id,
+            label: reference.label,
+            fullTitle: publication.title,
+            venueYear,
+            description: reference.description,
+            href: publicationUrl(publication)
+        }];
+    });
+}
 ---
 
 <BaseLayout
     title={pageTitle}
     description={pageDescription}
 >
-
-    <!-- ==========================================
-         1. Page Heading
-         ========================================== -->
 
     <div class="page-heading">
 
@@ -40,60 +101,566 @@ const pageDescription =
     </div>
 
 
-    <!-- ==========================================
-         2. Research Areas
-         ========================================== -->
+    <!-- The three tabs share one statically generated page. Without JavaScript,
+         all sections remain visible and the links work as ordinary anchors. -->
 
-    <section
-        class="section"
-        aria-label="Research areas"
-    >
+    <research-tabs>
 
-        {
-            researchAreas.length > 0
+    <nav class="research-nav" aria-label="Research areas">
 
-                ? (
+        {researchAreas.map(area => (
 
-                    <div class="research-list">
+            <a
+                class="research-nav-link"
+                id={`research-tab-${area.id}`}
+                href={`#${area.id}`}
+            >
+                {area.title}
+            </a>
 
-                        {
-                            researchAreas.map(area => (
+        ))}
 
-                                <ResearchCard
-                                    research={area}
-                                    variant="detailed"
+    </nav>
+
+
+    <div class="research-list">
+
+        {researchAreas.map(area => (
+
+            <section
+                class="section research-area"
+                id={area.id}
+                aria-labelledby={`${area.id}-heading`}
+            >
+
+                <header class="research-area-heading">
+
+                    <h2 id={`${area.id}-heading`}>{area.title}</h2>
+
+                    <p>{area.description}</p>
+
+                </header>
+
+
+                <div class="research-groups">
+
+                    {area.groups.map((group, index) => (
+
+                        <section class="research-group">
+
+                            <header class="research-group-heading">
+
+                                <img
+                                    class="research-group-image"
+                                    src={group.image}
+                                    alt={group.image_alt}
+                                    width={group.image_width}
+                                    height={group.image_height}
+                                    loading="lazy"
+                                    decoding="async"
                                 />
 
-                            ))
-                        }
+                                <div class="research-group-intro">
 
-                    </div>
+                                    <h3>{area.numbered ? `${index + 1}. ` : ""}{group.title}</h3>
 
-                )
+                                    <p>{group.description}</p>
 
-                : (
+                                </div>
 
-                    <p class="text-muted">
-                        No research areas available yet.
-                    </p>
+                            </header>
 
-                )
-        }
+                            <div class="research-topics">
 
-    </section>
+                                {group.topics.map(topic => {
+
+                                    const publications =
+                                        resolvePublications(topic.publications);
+
+                                    return (
+
+                                        <div class="research-topic">
+
+                                            <h4>{topic.title}</h4>
+
+                                            <p>{topic.description}</p>
+
+
+                                            {publications.length > 0 && (
+
+                                                <ul class="related-publications">
+
+                                                    {publications.map(publication => (
+
+                                                        <li class:list={[
+                                                            "publication-item",
+                                                            { "featured-publication": !!publication.description }
+                                                        ]}>
+
+                                                            {publication.description && (
+
+                                                                <p class="featured-publication-label">
+                                                                    Related publication
+                                                                </p>
+
+                                                            )}
+
+                                                            <div class="publication-row">
+
+                                                                <span class="publication-icon" aria-hidden="true"></span>
+
+                                                                <div class="publication-text">
+
+                                                                    {publication.href ? (
+
+                                                                        <a
+                                                                            href={publication.href}
+                                                                            title={publication.fullTitle}
+                                                                            target="_blank"
+                                                                            rel="noopener noreferrer"
+                                                                        >
+                                                                            {publication.label}
+                                                                        </a>
+
+                                                                    ) : (
+
+                                                                        <span title={publication.fullTitle}>
+                                                                            {publication.label}
+                                                                        </span>
+
+                                                                    )}
+
+                                                                    {publication.description ? (
+
+                                                                        <>
+                                                                            <span class="publication-venue featured-venue">
+                                                                                {publication.venueYear}
+                                                                            </span>
+
+                                                                            <p class="featured-publication-description">
+                                                                                {publication.description}
+                                                                            </p>
+                                                                        </>
+
+                                                                    ) : (
+
+                                                                        <span class="publication-venue">
+                                                                            {" — "}{publication.venueYear}
+                                                                        </span>
+
+                                                                    )}
+
+                                                                </div>
+
+                                                            </div>
+
+                                                        </li>
+
+                                                    ))}
+
+                                                </ul>
+
+                                            )}
+
+                                        </div>
+
+                                    );
+
+                                })}
+
+                            </div>
+
+                        </section>
+
+                    ))}
+
+                </div>
+
+            </section>
+
+        ))}
+
+    </div>
+
+    </research-tabs>
 
 </BaseLayout>
 
 
+<script>
+    // Progressive enhancement: keep shareable URLs and ordinary links,
+    // then add accessible, keyboard-operable tabs in the browser.
+    class ResearchTabs extends HTMLElement {
+        private events?: AbortController;
+
+        connectedCallback() {
+            if (this.events) return;
+
+            const nav = this.querySelector<HTMLElement>(".research-nav");
+            const tabs = Array.from(
+                this.querySelectorAll<HTMLAnchorElement>(".research-nav-link")
+            );
+            const panels = Array.from(
+                this.querySelectorAll<HTMLElement>(".research-area")
+            );
+            const ids = tabs.map(tab => tab.hash.slice(1));
+
+            if (!nav || !tabs.length
+                || tabs.length !== panels.length
+                || ids.some(id => !panels.some(panel => panel.id === id))) {
+                return;
+            }
+
+            const controller = new AbortController();
+            this.events = controller;
+            const options = { signal: controller.signal };
+
+            nav.setAttribute("role", "tablist");
+
+            tabs.forEach((tab, index) => {
+                tab.setAttribute("role", "tab");
+                tab.setAttribute("aria-controls", ids[index]);
+
+                const panel = panels.find(item => item.id === ids[index])!;
+                panel.setAttribute("role", "tabpanel");
+                panel.setAttribute("aria-labelledby", tab.id);
+                panel.tabIndex = 0;
+            });
+
+            const select = (id: string, updateHash = false, focus = false) => {
+                const selected = ids.includes(id) ? id : ids[0];
+
+                tabs.forEach((tab, index) => {
+                    const active = ids[index] === selected;
+                    tab.setAttribute("aria-selected", String(active));
+                    tab.tabIndex = active ? 0 : -1;
+                    if (focus && active) tab.focus();
+                });
+
+                panels.forEach(panel => {
+                    panel.hidden = panel.id !== selected;
+                });
+
+                const hash = `#${selected}`;
+                if (updateHash && window.location.hash !== hash) {
+                    window.history.pushState(window.history.state, "", hash);
+                }
+            };
+
+            const selectFromLocation = () =>
+                select(window.location.hash.slice(1));
+
+            tabs.forEach((tab, index) => {
+                tab.addEventListener("click", event => {
+                    // Preserve opening a specific tab's link in a new browser tab.
+                    if (event.button !== 0 || event.metaKey || event.ctrlKey
+                        || event.shiftKey || event.altKey) return;
+
+                    event.preventDefault();
+                    select(ids[index], true, true);
+                }, options);
+
+                tab.addEventListener("keydown", event => {
+                    let next = index;
+
+                    switch (event.key) {
+                        case "ArrowRight":
+                            next = (index + 1) % tabs.length;
+                            break;
+                        case "ArrowLeft":
+                            next = (index + tabs.length - 1) % tabs.length;
+                            break;
+                        case "Home":
+                            next = 0;
+                            break;
+                        case "End":
+                            next = tabs.length - 1;
+                            break;
+                        case " ":
+                            break;
+                        default:
+                            return;
+                    }
+
+                    event.preventDefault();
+                    select(ids[next], true, true);
+                }, options);
+            });
+
+            window.addEventListener("hashchange", selectFromLocation, options);
+            window.addEventListener("popstate", selectFromLocation, options);
+            selectFromLocation();
+        }
+
+        disconnectedCallback() {
+            this.events?.abort();
+            this.events = undefined;
+        }
+    }
+
+    if (!customElements.get("research-tabs")) {
+        customElements.define("research-tabs", ResearchTabs);
+    }
+</script>
+
+
 <style>
+
+    research-tabs {
+        display: block;
+    }
+
+    /* Match the look of the Members navigation without requiring new routes. */
+
+    .research-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2, 0.5rem);
+
+        margin-bottom: var(--space-8, 2rem);
+        padding-bottom: var(--space-4, 1rem);
+        border-bottom: 1px solid var(--color-border, #e5e7eb);
+    }
+
+    .research-nav-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        padding: var(--space-2, 0.5rem) var(--space-4, 1rem);
+        color: var(--color-primary, #155e75);
+        background-color: var(--color-surface, transparent);
+        border: 1px solid var(--color-border, #e5e7eb);
+        border-radius: var(--radius-sm, 0.375rem);
+
+        font-size: var(--font-size-sm, 0.875rem);
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    .research-nav-link:hover,
+    .research-nav-link:focus-visible,
+    .research-nav-link[aria-selected="true"] {
+        color: var(--color-white, #fff);
+        background-color: var(--color-primary, #155e75);
+        border-color: var(--color-primary, #155e75);
+        text-decoration: none;
+    }
 
     .research-list {
         display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-8, 2rem);
+    }
 
-        grid-template-columns:
-            minmax(0, 1fr);
+    .research-area {
+        min-width: 0;
+        scroll-margin-top: 6rem;
+        margin: 0;
+    }
 
-        gap: var(--space-6);
+    .research-area[hidden] {
+        display: none;
+    }
+
+    .research-area-heading {
+        margin-bottom: var(--space-5, 1.25rem);
+    }
+
+    .research-area-heading h2 {
+        margin: 0 0 var(--space-2, 0.5rem);
+    }
+
+    .research-area-heading p {
+        margin: 0;
+        line-height: 1.65;
+    }
+
+    .research-groups {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .research-group {
+        min-width: 0;
+        padding: var(--space-6, 1.5rem) 0;
+        border-top: 1px solid var(--color-border, #d1d5db);
+    }
+
+    .research-group:first-child {
+        padding-top: var(--space-5, 1.25rem);
+    }
+
+    .research-group-heading {
+        display: grid;
+        grid-template-columns: minmax(0, 24%) minmax(0, 1fr);
+        gap: var(--space-4, 1rem);
+        align-items: start;
+        margin-bottom: var(--space-6, 1.5rem);
+    }
+
+    .research-group-image {
+        display: block;
+        width: 100%;
+        max-width: 260px;
+        height: auto;
+        border-radius: 1.25rem;
+        object-fit: cover;
+    }
+
+    .research-group-intro {
+        min-width: 0;
+    }
+
+    .research-group h3 {
+        margin: 0 0 var(--space-2, 0.5rem);
+        font-size: var(--font-size-xl, 1.25rem);
+        line-height: 1.4;
+        font-weight: 600;
+    }
+
+    .research-group-intro p {
+        margin: 0;
+        line-height: 1.65;
+    }
+
+    .research-topics {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-6, 1.5rem);
+    }
+
+    .research-topic {
+        min-width: 0;
+    }
+
+    .research-topic h4 {
+        margin: 0 0 var(--space-2, 0.5rem);
+        font-size: var(--font-size-base, 1rem);
+        line-height: 1.5;
+        font-weight: 600;
+    }
+
+    .research-topic > p {
+        margin: 0;
+        line-height: 1.65;
+    }
+
+    .related-publications {
+        display: grid;
+        gap: var(--space-2, 0.5rem);
+        margin: var(--space-3, 0.75rem) 0 0;
+        padding: 0;
+        list-style: none;
+        font-size: var(--font-size-sm, 0.875rem);
+        line-height: 1.6;
+    }
+
+    .publication-item {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .publication-row {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--space-2, 0.5rem);
+    }
+
+    .publication-text {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    /* Small document symbol, as in the supplied publication examples. */
+    .publication-icon {
+        position: relative;
+        display: inline-block;
+        flex: 0 0 auto;
+        width: 0.72em;
+        height: 0.9em;
+        margin-top: 0.28em;
+        border: 1.5px solid currentColor;
+        border-radius: 0.2em;
+        opacity: 0.8;
+        box-sizing: border-box;
+    }
+
+    .publication-icon::before,
+    .publication-icon::after {
+        content: "";
+        position: absolute;
+        left: 0.12em;
+        height: 1px;
+        background-color: currentColor;
+    }
+
+    .publication-icon::before {
+        top: 0.22em;
+        width: 0.31em;
+    }
+
+    .publication-icon::after {
+        top: 0.43em;
+        width: 0.22em;
+    }
+
+    .related-publications a {
+        color: var(--color-primary, #155e75);
+        text-decoration: underline;
+        text-underline-offset: 0.15em;
+    }
+
+    .related-publications a:hover {
+        text-decoration-thickness: 2px;
+    }
+
+    .publication-venue {
+        color: var(--color-text-muted, inherit);
+    }
+
+    /* Preserve the dedicated Intervene3D highlight from the reference. */
+    .featured-publication {
+        padding: var(--space-4, 1rem);
+        border: 1px solid var(--color-border, #d1d5db);
+        border-radius: var(--radius-md, 0.5rem);
+        background-color: var(--color-surface, transparent);
+    }
+
+    .featured-publication-label {
+        margin: 0 0 var(--space-2, 0.5rem);
+        color: var(--color-text-muted, inherit);
+    }
+
+    .featured-publication .publication-text > a,
+    .featured-publication .publication-text > span:first-child {
+        display: inline-block;
+        font-size: var(--font-size-base, 1rem);
+        font-weight: 600;
+    }
+
+    .featured-venue {
+        display: block;
+        margin-top: var(--space-1, 0.25rem);
+    }
+
+    .featured-publication-description {
+        margin: var(--space-1, 0.25rem) 0 0;
+    }
+
+    @media (max-width: 600px) {
+        .research-nav-link {
+            flex: 1 1 auto;
+        }
+
+        .research-group-heading {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .research-group-image {
+            width: min(100%, 260px);
+        }
     }
 
 </style>

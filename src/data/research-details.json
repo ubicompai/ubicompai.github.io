@@ -1,0 +1,290 @@
+[
+  {
+    "id": "computer-vision",
+    "title": "Computer Vision",
+    "description": "Our research focuses on reliable and intelligent visual perception through multimodal object detection, 3D reconstruction, and visual representation learning. We investigate methods that improve perception under incomplete, uncertain, and complex visual observations.",
+    "groups": [
+      {
+        "title": "2D and 3D Object Detection",
+        "description": "We investigate robust object detection methods using visual and multimodal sensor data, with an emphasis on reliable perception in complex environments.",
+        "image": "/images/research/object-detection.webp",
+        "image_alt": "2D camera detections and 3D LiDAR bounding boxes in road scenes",
+        "image_width": 329,
+        "image_height": 185,
+        "topics": [
+          {
+            "title": "2D Object Detection",
+            "description": "Development of accurate and robust object detection methods for identifying and localizing objects in challenging visual environments."
+          },
+          {
+            "title": "Multimodal 3D Object Detection and Test-Time Refinement",
+            "description": "Integration of camera and LiDAR information for reliable 3D object detection, with an emphasis on context-guided prediction refinement under incomplete or uncertain sensor observations.",
+            "publications": [
+              {
+                "id": "MsigwaC-neurips26",
+                "label": "Intervene3D",
+                "venue_label": "NeurIPS",
+                "description": "Intervention-based refinement for reliable multimodal 3D object detection."
+              }
+            ]
+          },
+          {
+            "title": "BEV-Based 3D Object Detection with Interaction Regularization",
+            "description": "Exploration of bird’s-eye view representations and interaction regularization to improve spatial reasoning and 3D object detection performance."
+          }
+        ]
+      },
+      {
+        "title": "3D Reconstruction and Geometry",
+        "description": "We study the recovery of incomplete spatial and geometric information to construct accurate and consistent 3D representations of objects and environments.",
+        "image": "/images/research/3d-reconstruction.webp",
+        "image_alt": "Illustration of partial point clouds and reconstructed 3D object geometry",
+        "image_width": 329,
+        "image_height": 185,
+        "topics": [
+          {
+            "title": "Point Cloud Completion",
+            "description": "Recovery of missing geometric structures from incomplete point cloud observations to obtain more complete and consistent 3D object representations."
+          },
+          {
+            "title": "Depth Completion",
+            "description": "Estimation of dense depth information from sparse or incomplete measurements to improve geometric perception and 3D scene reconstruction."
+          }
+        ]
+      },
+      {
+        "title": "Visual Representation Learning and Scene Understanding",
+        "description": "We investigate semantically enriched and reliable visual representations by integrating visual, linguistic, and contextual information.",
+        "image": "/images/research/visual-representation.webp",
+        "image_alt": "Illustration of vision-language grounding with Grounding-DINO",
+        "image_width": 361,
+        "image_height": 202,
+        "topics": [
+          {
+            "title": "Vision-Language Representation Learning",
+            "description": "Learning joint visual and linguistic representations to improve semantic reasoning and visual understanding."
+          },
+          {
+            "title": "VLM-Guided Semantic Enrichment",
+            "description": "Utilization of vision-language models to enrich visual representations and improve the recognition of partially observed or occluded objects."
+          },
+          {
+            "title": "Visual Grounding and Reliability-Structured Token Fusion",
+            "description": "Establishment of meaningful correspondences between visual and linguistic information, with reliability-aware integration of heterogeneous token representations."
+          },
+          {
+            "title": "Semantic Scene Understanding",
+            "description": "Development of visual representations that capture semantic information, spatial relationships, and contextual interactions within complex scenes."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "robotics",
+    "title": "Robotics",
+    "description": "Our research focuses on intelligent and autonomous robotic systems by integrating embodied AI, robotic perception and control, and embedded AI technologies. We investigate methods to improve robot intelligence, operational reliability, and real-time performance in physical environments.",
+    "numbered": true,
+    "groups": [
+      {
+        "title": "Embodied AI and Robot Intelligence",
+        "description": "We investigate intelligent robotic systems that integrate perception, language understanding, and action generation, with an emphasis on reliability and operational safety.",
+        "image": "/images/research/embodied-ai.webp",
+        "image_alt": "A robotic arm interacting with objects on a table",
+        "image_width": 361,
+        "image_height": 272,
+        "topics": [
+          {
+            "title": "Vision-Language-Action (VLA) Models",
+            "description": "Investigation of VLA models that integrate visual observations and natural language instructions to generate appropriate actions for robotic systems."
+          },
+          {
+            "title": "VLA Evaluation and Failure Diagnosis",
+            "description": "Development of evaluation methodologies to characterize the capabilities, limitations, and failure modes of VLA models in robotic tasks."
+          },
+          {
+            "title": "Robot Anomaly Detection and Safety Monitoring",
+            "description": "Development of anomaly detection and safety monitoring methods to identify abnormal behaviors and improve the operational reliability of mobile robots."
+          }
+        ]
+      },
+      {
+        "title": "Mobile Robotics and Autonomous Control",
+        "description": "We study the design, simulation, and control of ground and aerial robotic systems for intelligent navigation and autonomous operation.",
+        "image": "/images/research/mobile-robotics.webp",
+        "image_alt": "Ground mobile robots in an indoor testing environment",
+        "image_width": 353,
+        "image_height": 266,
+        "topics": [
+          {
+            "title": "Autonomous Ground Vehicles",
+            "description": "Development, simulation, and control of ground-based mobile robots, focusing on navigation, perception, and autonomous behaviors."
+          },
+          {
+            "title": "Autonomous Aerial Vehicles (UAVs)",
+            "description": "Development and simulation of unmanned aerial vehicles, with an emphasis on intelligent perception, flight control, and autonomous operation."
+          },
+          {
+            "title": "UAV Gimbal Tracking and Control",
+            "description": "Development of visual target tracking and gimbal control methods for continuous observation of targets from aerial platforms."
+          }
+        ]
+      },
+      {
+        "title": "Embedded AI for Robotics",
+        "description": "We investigate hardware-software integration and efficient AI model deployment on embedded computing platforms to enable real-time robotic intelligence.",
+        "image": "/images/research/embedded-ai.webp",
+        "image_alt": "Embedded AI computing hardware and sensor accessories",
+        "image_width": 353,
+        "image_height": 267,
+        "topics": [
+          {
+            "title": "Embedded AI Platform Development",
+            "description": "Development and integration of embedded AI computing platforms for robotic systems using NVIDIA Jetson AGX Orin, Raspberry Pi, and Hailo AI accelerators."
+          },
+          {
+            "title": "On-Device AI Model Deployment",
+            "description": "Deployment and performance evaluation of AI models on resource-constrained computing platforms for real-time robotic perception and control."
+          },
+          {
+            "title": "AI Model Optimization and Quantization",
+            "description": "Investigation of model quantization and optimization techniques to reduce computational requirements while maintaining inference accuracy and efficiency."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai-applications",
+    "title": "AI Applications",
+    "description": "Our research focuses on the integration of artificial intelligence, Internet of Things, and ubiquitous computing technologies to address real-world challenges. We develop intelligent sensing, data-driven modeling, and AI-powered applications across environmental monitoring, healthcare, and human-centered computing.",
+    "numbered": true,
+    "groups": [
+      {
+        "title": "Environmental AI",
+        "description": "We investigate AIoT-powered environmental sensing and intelligent data analysis to enable accurate, reliable, and scalable environmental monitoring and prediction.",
+        "image": "/images/research/environmental-ai.webp",
+        "image_alt": "Solar-powered outdoor environmental monitoring station",
+        "image_width": 360,
+        "image_height": 271,
+        "topics": [
+          {
+            "title": "Intelligent Environmental Sensing and Calibration",
+            "description": "Development of AI-based calibration and real-time sensing methods to improve the accuracy and reliability of low-cost environmental sensors, particularly particulate matter sensors.",
+            "publications": [
+              {
+                "id": "MsigwaG-ieeeiotj26",
+                "label": "AIoT-Powered Real-Time Sensing and Calibration of Low-Cost Particulate Matter Sensors"
+              }
+            ]
+          },
+          {
+            "title": "AI-Powered Virtual Sensors",
+            "description": "Development of virtual sensing methods that leverage spatiotemporal feature learning and attention mechanisms to estimate environmental conditions from heterogeneous sensor data.",
+            "publications": [
+              {
+                "id": "AnM-ieeeiotj25",
+                "label": "AIoT-Powered Virtual Sensors for Particulate Matter Estimation"
+              }
+            ]
+          },
+          {
+            "title": "Environmental Monitoring and Forecasting",
+            "description": "Investigation of data-driven environmental monitoring and forecasting methods using IoT sensor networks, machine learning, and temporal data analysis.",
+            "publications": [
+              {
+                "id": "YunJ-ieeeiotj21",
+                "label": "IoT-Enabled Particulate Matter Monitoring and Forecasting"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Medical AI",
+        "description": "We investigate AI-powered medical image analysis, physiological signal processing, and intelligent healthcare devices to support reliable health monitoring and clinical decision-making.",
+        "image": "/images/research/medical-ai.webp",
+        "image_alt": "Medical imaging and physiological monitoring workstation",
+        "image_width": 360,
+        "image_height": 270,
+        "topics": [
+          {
+            "title": "Medical Image Analysis",
+            "description": "Development of deep learning methods for medical image representation, feature extraction, and classification, with an emphasis on accurate disease recognition.",
+            "publications": [
+              {
+                "id": "BernardD-kbs25",
+                "label": "Enhanced MRI Feature Extraction for Brain Tumor Classification",
+                "venue_label": "Knowledge-Based Systems"
+              }
+            ]
+          },
+          {
+            "title": "Physiological Signal Analysis",
+            "description": "Development of intelligent methods for analyzing physiological signals, including electrocardiogram (ECG) signals, using deep learning, attention mechanisms, and generative models for cardiovascular health monitoring.",
+            "publications": [
+              {
+                "id": "MsigwaC-iot24",
+                "label": "IoT-Driven Wearable Devices for ECG Classification"
+              },
+              {
+                "id": "MsigwaG-eaai24",
+                "label": "Atrial Fibrillation Classification from Single-Lead ECG Signals"
+              }
+            ]
+          },
+          {
+            "title": "Wearable Healthcare and Medical Edge AI",
+            "description": "Development of AI-enabled wearable and medical edge devices for physiological parameter estimation and continuous health monitoring, with an emphasis on practical deployment in resource-constrained environments.",
+            "publications": [
+              {
+                "id": "BernardD-ieeeiotj23",
+                "label": "Towards IoT-Based Medical Edge Devices: PPG-Based Blood Pressure Estimation"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Human-Centered AI and Ubiquitous Computing",
+        "description": "We investigate intelligent sensing and context-aware computing methods to understand human activities, behaviors, and interactions within everyday environments.",
+        "image": "/images/research/human-centered-ai.webp",
+        "image_alt": "Room-scale wireless ambient sensing network for human activities",
+        "image_width": 356,
+        "image_height": 268,
+        "topics": [
+          {
+            "title": "Sensor-Based Human Activity Recognition",
+            "description": "Development of machine learning and deep learning methods for recognizing human activities and movement patterns using unobtrusive environmental sensors.",
+            "publications": [
+              {
+                "id": "YunJ-ieeeiotj20",
+                "label": "Detecting Movement Directions Using PIR Sensors"
+              }
+            ]
+          },
+          {
+            "title": "Data Augmentation for Human Sensing",
+            "description": "Investigation of generative AI and sensor data augmentation techniques to improve human sensing performance under limited training data availability.",
+            "publications": [
+              {
+                "id": "YunJ-eaai23",
+                "label": "GAN-Based Sensor Data Augmentation for People Counting and Direction Detection"
+              }
+            ]
+          },
+          {
+            "title": "Wearable Sensing and Context Awareness",
+            "description": "Development of intelligent wearable sensing methods for recognizing human behaviors and contextual information to enable practical, human-centered AI applications.",
+            "publications": [
+              {
+                "id": "MsigwaC-sensors22",
+                "label": "Are You Wearing a Mask? Detecting If a Person Wears a Mask Using a Wristband"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
