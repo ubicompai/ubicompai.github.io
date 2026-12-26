@@ -1,0 +1,157 @@
+---
+import { getCapstoneTeamForAward, type AwardEvent } from "../utils/awards";
+import members from "../data/members.json";
+
+interface Props { event: AwardEvent; }
+const { event } = Astro.props;
+
+const memberNames = new Set(
+    members.map(member => member.name.trim().toLowerCase())
+);
+
+// Preserve source captions such as "Jimin Kim and his joint team", but
+// emphasize only the actual name if it is in the member registry.
+function recipientParts(recipient: string) {
+    const match = recipient.match(/^(.+?)(\s+and (?:his|her|their) joint team)$/i);
+    const name = match?.[1] ?? recipient;
+    const suffix = match?.[2] ?? "";
+    return { name, suffix, isMember: memberNames.has(name.trim().toLowerCase()) };
+}
+
+function safeLink(value: string): boolean {
+    try { return ["https:", "http:"].includes(new URL(value).protocol); }
+    catch { return false; }
+}
+const links = (event.links ?? []).filter(link => safeLink(link.url));
+---
+
+<article class:list={["award-card", { "award-card-no-image": !event.image }]} id={event.id} aria-labelledby={`award-heading-${event.id}`}>
+    {event.image && (
+        <a class="award-image" href={event.image.src} target="_blank" rel="noopener noreferrer" aria-label={`View full-size image: ${event.title}, ${event.year}`}>
+            <img src={event.image.src} alt={event.image.alt ?? event.title} width={event.image.width} height={event.image.height} loading="lazy" decoding="async" />
+        </a>
+    )}
+
+    <div class="award-body">
+        <header>
+            <h3 id={`award-heading-${event.id}`}>{event.title}</h3>
+            {event.title_ko && <p class="award-title-ko" lang="ko">{event.title_ko}</p>}
+            {event.category && <p class="award-category">{event.category}{event.category_ko && <span lang="ko"> ({event.category_ko})</span>}</p>}
+        </header>
+
+        {(event.hosts_ko || event.organizers_ko) && (
+            <dl class="award-meta">
+                {event.hosts_ko && <div><dt>Hosted by</dt><dd lang="ko">{event.hosts_ko}</dd></div>}
+                {event.organizers_ko && <div><dt>Organized by</dt><dd lang="ko">{event.organizers_ko}</dd></div>}
+            </dl>
+        )}
+
+        <div class="award-list">
+            {event.awards.map(award => {
+                const team = getCapstoneTeamForAward(award.id);
+                return (
+                    <section id={award.id} class="award-result" aria-labelledby={`${award.id}-heading`}>
+                        <h4 id={`${award.id}-heading`}>{award.name}</h4>
+                        {award.name_ko && <p class="award-name-ko" lang="ko">{award.name_ko}</p>}
+                        {team?.name && (
+                            <p class="award-team">
+                                {team.id ? <a href={`/members/undergraduate/#${encodeURIComponent(team.id)}`}>{team.name}</a> : team.name}
+                            </p>
+                        )}
+                        <p class="award-recipients">
+                            {award.recipients.map((recipient, index) => {
+                                const { name, suffix, isMember } = recipientParts(recipient);
+                                return (
+                                    <>
+                                        {index > 0 && ", "}
+                                        {isMember ? <strong>{name}</strong> : name}{suffix}
+                                    </>
+                                );
+                            })}
+                        </p>
+                    </section>
+                );
+            })}
+        </div>
+
+        {links.length > 0 && (
+            <div class="award-references">
+                <h4>Related links</h4>
+                <ul>
+                    {links.map(link => (
+                        <li><a href={link.url} target="_blank" rel="noopener noreferrer">{link.label}</a></li>
+                    ))}
+                </ul>
+            </div>
+        )}
+    </div>
+</article>
+
+<style>
+    .award-card {
+        display: grid;
+        grid-template-columns: minmax(0, 32%) minmax(0, 1fr);
+        gap: var(--space-6, 1.5rem);
+        padding: var(--space-6, 1.5rem);
+        border: 1px solid var(--color-border, #e1e5e9);
+        border-radius: var(--radius-md, 8px);
+        background: var(--color-surface, #fff);
+        align-items: start;
+        scroll-margin-top: 6rem;
+    }
+    .award-card-no-image { grid-template-columns: minmax(0, 1fr); }
+    .award-image {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        padding: .45rem;
+        min-width: 0;
+        border: 1px solid var(--color-border, #e1e5e9);
+        border-radius: var(--radius-sm, 6px);
+        background: #fff;
+        cursor: zoom-in;
+    }
+    .award-image img { display: block; max-width: 100%; height: auto; max-height: 420px; object-fit: contain; }
+    .award-body { min-width: 0; overflow-wrap: anywhere; }
+    .award-body h3 { margin: 0 0 .35rem; font-size: 1.2rem; line-height: 1.35; color: var(--color-primary, #183350); }
+    .award-title-ko, .award-category, .award-name-ko {
+        margin: 0 0 .4rem;
+        font-size: var(--font-size-sm, .875rem);
+        color: var(--color-text-muted, #56616d);
+        line-height: 1.5;
+    }
+    .award-meta { display: grid; gap: .3rem; margin: .8rem 0; font-size: var(--font-size-sm, .875rem); line-height: 1.55; }
+    .award-meta > div { display: grid; grid-template-columns: 6.4rem minmax(0, 1fr); gap: .6rem; }
+    .award-meta dt { font-weight: 600; color: var(--color-text-muted, #56616d); }
+    .award-meta dd { margin: 0; }
+    .award-list { display: grid; gap: .65rem; margin-top: .9rem; }
+    .award-result {
+        border-left: 3px solid var(--color-primary, #183350);
+        border-radius: 0 var(--radius-sm, 6px) var(--radius-sm, 6px) 0;
+        background: var(--color-background, #f6f7f8);
+        padding: .65rem .85rem;
+        scroll-margin-top: 6rem;
+    }
+    .award-result:target {
+        background-color: #edf3f9;
+        border-left-color: #6e92b4;
+        border-radius: var(--radius-sm, 6px);
+        outline: none;
+    }
+    .award-result h4 { margin: 0 0 .2rem; font-size: 1rem; color: var(--color-primary, #183350); }
+    .award-name-ko { margin-bottom: .25rem; }
+    .award-team { margin: .2rem 0; font-size: .95rem; font-weight: 600; }
+    .award-recipients { margin: .2rem 0 0; line-height: 1.6; font-size: var(--font-size-sm, .875rem); font-weight: 400; }
+    .award-recipients strong { font-weight: 700; }
+    .award-references { margin-top: 1rem; font-size: var(--font-size-sm, .875rem); }
+    .award-references h4 { margin: 0 0 .3rem; font-size: .875rem; color: var(--color-text-muted, #56616d); }
+    .award-references ul { display: flex; flex-wrap: wrap; column-gap: .85rem; row-gap: .3rem; padding: 0; margin: 0; list-style: none; }
+    .award-image:focus-visible, .award-body a:focus-visible { outline: 2px solid var(--color-primary, #183350); outline-offset: 3px; }
+    @media (max-width: 700px) {
+        .award-card { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding: 1rem; }
+        .award-image img { max-height: 360px; }
+    }
+    @media (max-width: 420px) {
+        .award-meta > div { grid-template-columns: 1fr; gap: 0; }
+    }
+</style>

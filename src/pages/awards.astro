@@ -1,37 +1,38 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import awards from "../data/awards.json";
+import AwardCard from "../components/AwardCard.astro";
+import { getAwardsByYear } from "../utils/awards";
 
-import {
-    getOrganizationName
-} from "../utils/organizations";
+const years = getAwardsByYear();
 ---
 
-<BaseLayout title="Awards">
-    <h1>Awards &amp; Honors</h1>
-
-    {
-        awards.map(award => (
-            <article>
-                <h2>{award.title}</h2>
-                <p>{award.date}</p>
-
-                <p>
-                    {
-                        getOrganizationName(
-                            award.awarding_organization_id
-                        )
-                    }
-                </p>
-
-                <p>
-                    {
-                        award.recipients
-                            .map(recipient => recipient.name)
-                            .join(", ")
-                    }
-                </p>
-            </article>
-        ))
-    }
+<BaseLayout title="Awards" description="Competition awards and other recognitions earned by UbiCompAI Lab members.">
+    <div class="page-heading">
+        <h1>Awards</h1>
+    </div>
+    {years.length > 0 ? (
+        <div class="award-years">
+            {years.map(({ year, events }) => (
+                <section class="section award-year" id={`awards-${year}`} aria-labelledby={`award-year-heading-${year}`}>
+                    <h2 id={`award-year-heading-${year}`}>{year}</h2>
+                    <div class="award-events">
+                        {events.map(event => <AwardCard event={event} />)}
+                    </div>
+                </section>
+            ))}
+        </div>
+    ) : <p>No awards have been added yet.</p>}
 </BaseLayout>
+
+<style>
+    .award-years { display: grid; gap: var(--space-8, 2rem); }
+    .award-year { margin: 0; scroll-margin-top: 6rem; }
+    .award-year h2 {
+        margin: 0 0 var(--space-4, 1rem);
+        padding-bottom: .65rem;
+        border-bottom: 1px solid var(--color-border, #e1e5e9);
+        color: var(--color-primary, #183350);
+        font-size: 1.5rem;
+    }
+    .award-events { display: grid; gap: var(--space-4, 1rem); }
+</style>

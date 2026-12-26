@@ -11,7 +11,10 @@ import {
     type Member
 } from "../../utils/members";
 
-import capstoneTeams from "../../data/capstone-teams.json";
+import capstoneTeamsData from "../../data/capstone-teams.json";
+import { getAward, getAwardHref, type CapstoneTeam } from "../../utils/awards";
+
+const capstoneTeams: CapstoneTeam[] = capstoneTeamsData;
 
 const undergraduateStudents = getUndergraduateStudents();
 
@@ -236,9 +239,29 @@ const capstoneGroups = [...new Set(capstoneTeams.map(team => team.year))]
                             <h3>{year}</h3>
                             <ul class="capstone-list">
                                 {
-                                    teams.map(team => (
-                                        <li>{team.members.join(", ")}</li>
-                                    ))
+                                    teams.map(team => {
+                                        const awards = (team.award_ids ?? []).flatMap(id => {
+                                            const result = getAward(id);
+                                            return result ? [result] : [];
+                                        });
+                                        return (
+                                            <li id={team.id} class="capstone-team">
+                                                {team.name && <><strong>{team.name}</strong>{" — "}</>}
+                                                {team.members.join(", ")}
+                                                {awards.length > 0 && (
+                                                    <ul class="capstone-awards" aria-label="Team awards">
+                                                        {awards.map(({ award, event }) => (
+                                                            <li>
+                                                                <a href={getAwardHref(award.id)} title={`${event.title}, ${event.year}`}>
+                                                                    {award.name}
+                                                                </a>
+                                                            </li>
+                                                        ))}
+                                                    </ul>
+                                                )}
+                                            </li>
+                                        );
+                                    })
                                 }
                             </ul>
                         </div>
@@ -370,6 +393,31 @@ const capstoneGroups = [...new Set(capstoneTeams.map(team => team.year))]
     .capstone-list li {
         padding: .2rem 0;
         overflow-wrap: anywhere;
+    }
+
+    .capstone-team { scroll-margin-top: 6rem; }
+
+    .capstone-team:target {
+        background-color: #edf3f9;
+        box-shadow: inset 3px 0 0 #6e92b4;
+        border-radius: var(--radius-sm, 6px);
+        padding: .5rem .75rem;
+        outline: none;
+    }
+
+    .capstone-awards {
+        list-style: none;
+        padding: 0;
+        margin: .2rem 0 .3rem;
+        font-size: var(--font-size-sm, .875rem);
+    }
+
+    .capstone-awards li { padding: 0; }
+    .capstone-awards a {
+        color: #b42318;
+        font-weight: 400;
+        text-decoration: underline;
+        text-underline-offset: .15em;
     }
 
     @media (max-width: 360px) {

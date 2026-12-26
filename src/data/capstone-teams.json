@@ -31,12 +31,16 @@
         ]
     },
     {
+        "id": "capstone-2023-piuda",
         "year": 2023,
         "members": [
             "Seungah Oh",
             "Chaewon Song",
             "Hyeree Lee",
             "Seonju Park"
+        ],
+        "award_ids": [
+            "piuda-project-2022-top-excellence-award"
         ]
     },
     {
@@ -55,6 +59,11 @@
             "Heesoo Song",
             "Sangah Han",
             "Haneul Yeo"
+        ],
+        "name": "Colorlog",
+        "id": "colorlog-2024",
+        "award_ids": [
+            "linc-capstone-2024-grand-prize"
         ]
     },
     {
@@ -92,6 +101,11 @@
             "Yejin Sim",
             "Jeonga Lee",
             "Hyeonji Jeong"
+        ],
+        "id": "tangram-explorers-2025",
+        "name": "Tangram Explorers (칠교탐험대)",
+        "award_ids": [
+            "creative-capstone-design-2026-top-excellence-award"
         ]
     },
     {
@@ -116,24 +130,6 @@
             "Seoyoung Oh",
             "Narae Baek",
             "Edenia Amanda Siahaan"
-        ]
-    },
-    {
-        "year": 2027,
-        "members": [
-            "Hanyong Kim",
-            "Hyungeun Kim",
-            "Junwon Ko",
-            "Seoyoung Heo"
-        ]
-    },
-    {
-        "year": 2027,
-        "members": [
-            "Gyutae Bae",
-            "Jongwon Kim",
-            "Yeeun Kim",
-            "Kihun Yun"
         ]
     }
 ]

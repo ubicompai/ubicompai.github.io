@@ -1,0 +1,119 @@
+---
+import { formatPhotoDate, type PhotoEvent } from "../utils/photos";
+
+interface Props {
+    event: PhotoEvent;
+}
+
+const { event } = Astro.props;
+const headingId = `photo-event-${event.id}`;
+---
+
+<article class="photo-card" aria-labelledby={headingId}>
+    <header class="photo-event-heading">
+        <h3 id={headingId}>{event.title}</h3>
+        <p class="photo-event-meta">
+            <time datetime={event.date}>{formatPhotoDate(event.date)}</time>
+            {event.location && <><span class="photo-meta-separator" aria-hidden="true">·</span><span>{event.location}</span></>}
+        </p>
+    </header>
+
+    <div class:list={["photo-grid", { "photo-grid-single": event.photos.length === 1 }]}>
+        {event.photos.map((photo, index) => (
+            <figure class="photo-item">
+                <a
+                    class="photo-link"
+                    href={photo.image}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`View full-size photograph: ${event.title}${event.photos.length > 1 ? ` (${index + 1})` : ""}`}
+                >
+                    <img
+                        src={photo.image}
+                        alt={photo.alt ?? event.title}
+                        width={photo.width}
+                        height={photo.height}
+                        loading="lazy"
+                        decoding="async"
+                    />
+                </a>
+                {photo.caption && <figcaption>{photo.caption}</figcaption>}
+            </figure>
+        ))}
+    </div>
+</article>
+
+<style>
+    .photo-card {
+        padding: var(--space-6, 1.5rem);
+        border: 1px solid var(--color-border, #e1e5e9);
+        border-radius: var(--radius-md, 8px);
+        background: var(--color-surface, #fff);
+    }
+    .photo-event-heading {
+        margin-bottom: var(--space-4, 1rem);
+    }
+    .photo-event-heading h3 {
+        margin: 0 0 .4rem;
+        color: var(--color-primary, #183350);
+        font-size: 1.25rem;
+        line-height: 1.35;
+    }
+    .photo-event-meta {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        column-gap: .5rem;
+        row-gap: .2rem;
+        margin: 0;
+        color: var(--color-text-muted, #56616d);
+        font-size: var(--font-size-sm, .875rem);
+    }
+    .photo-meta-separator {
+        color: var(--color-text-muted, #56616d);
+    }
+    .photo-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+        gap: var(--space-4, 1rem);
+    }
+    .photo-grid-single {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 768px;
+        margin-inline: auto;
+    }
+    .photo-item {
+        min-width: 0;
+        margin: 0;
+    }
+    .photo-link {
+        display: block;
+        overflow: hidden;
+        border: 1px solid var(--color-border, #e1e5e9);
+        border-radius: var(--radius-sm, 6px);
+        cursor: zoom-in;
+    }
+    .photo-link:focus-visible {
+        outline: 2px solid var(--color-primary, #183350);
+        outline-offset: 3px;
+    }
+    .photo-link img {
+        display: block;
+        width: 100%;
+        height: auto;
+        /* Preserve the whole original photograph, including people at the edges. */
+        object-fit: contain;
+    }
+    figcaption {
+        margin: .65rem 0 0;
+        color: var(--color-text-muted, #56616d);
+        font-size: var(--font-size-sm, .875rem);
+        line-height: 1.55;
+        overflow-wrap: anywhere;
+    }
+    @media (max-width: 640px) {
+        .photo-card { padding: var(--space-4, 1rem); }
+        .photo-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+</style>

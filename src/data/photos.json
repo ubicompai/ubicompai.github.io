@@ -1,55 +1,165 @@
 [
     {
-        "id": "album-2026-001",
-        "title": "Example Laboratory Research Workshop",
-        "date": "2026-11-15",
-        "category": "workshop",
-        "description": "Laboratory members participating in a research workshop.",
-        "location": "Soonchunhyang University",
-        "cover_photo_id": "photo-2026-001",
-        "member_ids": [
-            "jy",
-            "student01",
-            "student02"
-        ],
-        "organization_ids": [
-            "schu"
-        ],
+        "id": "kcc-2026",
+        "title": "KCC 2026",
+        "date": "2026-06-26",
+        "location": "Jeju, South Korea",
         "photos": [
             {
-                "id": "photo-2026-001",
-                "src": "/images/photos/2026/album-2026-001/01.jpg",
-                "caption": "Laboratory group photograph",
-                "alt": "Laboratory members gathered for a group photograph.",
-                "member_ids": [
-                    "jy",
-                    "student01",
-                    "student02"
-                ],
-                "order": 1
-            },
-            {
-                "id": "photo-2026-002",
-                "src": "/images/photos/2026/album-2026-001/02.jpg",
-                "caption": "Research presentation",
-                "alt": "A laboratory member presenting research results.",
-                "member_ids": [
-                    "student01"
-                ],
-                "order": 2
-            },
-            {
-                "id": "photo-2026-003",
-                "src": "/images/photos/2026/album-2026-001/03.jpg",
-                "caption": "Research discussion",
-                "alt": "Laboratory members discussing their research.",
-                "member_ids": [
-                    "student01",
-                    "student02"
-                ],
-                "order": 3
+                "image": "/images/photos/kcc-2026-01.jpg",
+                "caption": "N. Baek, S. Oh, Y. Kim, Y. Woo, H. Hwang, J. Yun, J. Choi, J. Kim, J. Seo",
+                "alt": "Lab group photograph at KCC 2026 in Jeju",
+                "width": 1280,
+                "height": 960
             }
-        ],
-        "featured": true
+        ]
+    },
+    {
+        "id": "schu-commencement-2025-08",
+        "title": "SCHU Commencement",
+        "date": "2025-08-21",
+        "location": "Asan, South Korea",
+        "photos": [
+            {
+                "image": "/images/photos/schu-commencement-2025-08-01.jpg",
+                "caption": "Ubicomp Lab@SCHU members",
+                "alt": "Group photograph at SCHU commencement in August 2025",
+                "width": 1280,
+                "height": 960
+            },
+            {
+                "image": "/images/photos/schu-commencement-2025-08-02.jpg",
+                "caption": "M. An and J. Yun",
+                "alt": "Two-person photograph at SCHU commencement in August 2025",
+                "width": 1177,
+                "height": 883
+            }
+        ]
+    },
+    {
+        "id": "kcc-2025",
+        "title": "KCC 2025",
+        "date": "2025-07-04",
+        "location": "Jeju, South Korea",
+        "photos": [
+            {
+                "image": "/images/photos/kcc-2025-01.jpg",
+                "caption": "H. Hwang, W. Lim, M. An, Y. Woo, J. Yun, J. Choi, J. Seok, J. Kim",
+                "alt": "Lab group photograph at KCC 2025 in Jeju",
+                "width": 1280,
+                "height": 960
+            }
+        ]
+    },
+    {
+        "id": "colorlog-2024",
+        "title": "Colorlog Team",
+        "date": "2024-11-13",
+        "location": "SCHU Library, Asan, South Korea",
+        "photos": [
+            {
+                "image": "/images/photos/colorlog-2024-01.jpg",
+                "caption": "Colorlog team: Haneul Yeo, Sangah Han, J. Yun, Heesoo Song, Seohyeon Yim",
+                "alt": "Colorlog team group photograph at the SCHU Library",
+                "width": 1280,
+                "height": 960
+            }
+        ]
+    },
+    {
+        "id": "schu-commencement-2024-08",
+        "title": "SCHU Commencement",
+        "date": "2024-08-22",
+        "location": "Asan, South Korea",
+        "photos": [
+            {
+                "image": "/images/photos/schu-commencement-2024-08-01.jpg",
+                "caption": "J. Yun, E. Ntambala, G. Ji, G. Msigwa",
+                "alt": "Photograph at SCHU commencement in August 2024",
+                "width": 1280,
+                "height": 960
+            },
+            {
+                "image": "/images/photos/schu-commencement-2024-08-02.jpg",
+                "caption": "Ubicomp Lab@SCHU members",
+                "alt": "Lab group photograph at SCHU commencement in August 2024",
+                "width": 1280,
+                "height": 960
+            }
+        ]
+    },
+    {
+        "id": "kcc-2024",
+        "title": "KCC 2024",
+        "date": "2024-06-25",
+        "location": "Jeju, South Korea",
+        "photos": [
+            {
+                "image": "/images/photos/kcc-2024-01.jpg",
+                "caption": "S. Yim, I. Yu, S. Jeon, G. Ji, J. Yun, M. An, H. Choi",
+                "alt": "First lab group photograph at KCC 2024 in Jeju",
+                "width": 1280,
+                "height": 961
+            },
+            {
+                "image": "/images/photos/kcc-2024-02.jpg",
+                "caption": "S. Yim, H. Choi, I. Yu, M. An, G. Ji, J. Yun, S. Jeon",
+                "alt": "Second lab group photograph at KCC 2024 in Jeju",
+                "width": 1280,
+                "height": 961
+            }
+        ]
+    },
+    {
+        "id": "schu-commencement-2024-02",
+        "title": "SCHU Commencement",
+        "date": "2024-02-22",
+        "location": "Asan, South Korea",
+        "photos": [
+            {
+                "image": "/images/photos/schu-commencement-2024-02-01.jpg",
+                "caption": "Ubicomp Lab@SCHU members",
+                "alt": "Lab group photograph at SCHU commencement in February 2024",
+                "width": 1280,
+                "height": 960
+            },
+            {
+                "image": "/images/photos/schu-commencement-2024-02-02.jpg",
+                "caption": "S. Oh, C. Song, S. Lee, C. Lee, D. Bernard, J. Yun",
+                "alt": "Photograph at SCHU commencement in February 2024",
+                "width": 1280,
+                "height": 965
+            }
+        ]
+    },
+    {
+        "id": "sinjungho-lake-2023",
+        "title": "Lab Outing — Sinjungho Lake Park",
+        "date": "2023-09-23",
+        "location": "Asan, South Korea",
+        "photos": [
+            {
+                "image": "/images/photos/sinjungho-lake-2023-01.jpg",
+                "caption": "J. Yun, G. Ji, M. An, C. Msigwa, G. Msigwa, D. Bernard, E. Ntambala",
+                "alt": "Lab group photograph at Sinjungho Lake Park in Asan",
+                "width": 1280,
+                "height": 960
+            }
+        ]
+    },
+    {
+        "id": "anbandaegi-2023",
+        "title": "Lab Outing — Anbandaegi",
+        "date": "2023-08-23",
+        "location": "Gangneung, South Korea",
+        "photos": [
+            {
+                "image": "/images/photos/anbandaegi-2023-01.jpg",
+                "caption": "J. Yun, G. Ji, M. An, E. Ntambala, G. Msigwa",
+                "alt": "Lab group photograph at Anbandaegi in Gangneung",
+                "width": 1280,
+                "height": 960
+            }
+        ]
     }
 ]

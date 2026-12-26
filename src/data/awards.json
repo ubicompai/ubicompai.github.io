@@ -1,78 +1,594 @@
 [
     {
-        "id": "award-2026-kcc-kimy",
-        "title": "Outstanding Undergraduate Paper",
-        "title_ko": "우수상",
-        "date": "2026",
-        "category": "outstanding-paper",
-        "awarding_organization_id": null,
-        "event": "2026 Korea Computer Congress",
-        "description": null,
-        "recipients": [],
-        "publication_ids": [
-            "KimY-kcc26"
+        "id": "creative-capstone-design-2026",
+        "year": 2026,
+        "title": "National Creative Capstone Design Competition",
+        "title_ko": "2026 전국 창의적종합설계경진대회",
+        "category": null,
+        "category_ko": null,
+        "hosts_ko": "산업통상부",
+        "organizers_ko": "한국산업기술진흥원, 공학교육혁신협의회",
+        "awards": [
+            {
+                "id": "creative-capstone-design-2026-top-excellence-award",
+                "name": "Top Excellence Award (Minister of Trade, Industry and Resources Award)",
+                "name_ko": "최우수상 (산업통상부장관상)",
+                "recipients": [
+                    "Yejin Kwon",
+                    "Yejin Sim",
+                    "Jeonga Lee",
+                    "Hyeonji Jeong"
+                ]
+            }
         ],
-        "project_ids": [],
-        "album_ids": [],
-        "image": null,
-        "url": null,
-        "featured": true
+        "image": {
+            "src": "/images/awards/creative-capstone-design-2026.jpg",
+            "alt": "Award ceremony at the 2026 National Creative Capstone Design Competition",
+            "width": 750,
+            "height": 474
+        },
+        "links": [
+            {
+                "label": "Onjoo",
+                "url": "https://m.onjoo.kr/56732"
+            },
+            {
+                "label": "Dongyang Ilbo",
+                "url": "https://www.dynews.co.kr/news/articleView.html?idxno=875279"
+            },
+            {
+                "label": "GLC Times",
+                "url": "https://www.glctimes.com/news/articleView.html?idxno=44358"
+            }
+        ]
     },
     {
-        "id": "award-2025-ksc-hwangh",
-        "title": "Outstanding Undergraduate Paper",
-        "title_ko": "우수상",
-        "date": "2025",
-        "category": "outstanding-paper",
-        "awarding_organization_id": null,
-        "event": "2025 Korea Software Congress",
-        "description": null,
-        "recipients": [],
-        "publication_ids": [
-            "HwangH-ksc25"
+        "id": "capstone-ai-hackathon-2026",
+        "year": 2026,
+        "title": "Capstone Design and AI Hackathon Competition",
+        "title_ko": "2026 캡스톤 디자인 및 AI 해커톤 경진대회",
+        "category": null,
+        "category_ko": null,
+        "hosts_ko": "순천향대 AI중심대학사업단, 호서대·한신대 AI·SW중심대학사업단, 성균관대·전남대 인공지능혁신융합대학사업단",
+        "organizers_ko": "한국컴퓨터교육학회",
+        "awards": [
+            {
+                "id": "capstone-ai-hackathon-2026-grand-prize",
+                "name": "Grand Prize",
+                "name_ko": "대상",
+                "recipients": [
+                    "Hyungeun Kim and her joint team"
+                ]
+            },
+            {
+                "id": "capstone-ai-hackathon-2026-excellence-award",
+                "name": "Excellence Award",
+                "name_ko": "우수상",
+                "recipients": [
+                    "Seoyoung Heo and her joint team"
+                ]
+            },
+            {
+                "id": "capstone-ai-hackathon-2026-special-award",
+                "name": "Special Award",
+                "name_ko": "특별상",
+                "recipients": [
+                    "Jimin Kim and his joint team"
+                ]
+            }
         ],
-        "project_ids": [],
-        "album_ids": [],
-        "image": null,
-        "url": null,
-        "featured": true
+        "image": {
+            "src": "/images/awards/capstone-ai-hackathon-2026.jpg",
+            "alt": "Award event image — Capstone Design and AI Hackathon Competition, 2026",
+            "width": 1280,
+            "height": 960
+        },
+        "links": [
+            {
+                "label": "University News Network",
+                "url": "https://news.unn.net/news/articleView.html?idxno=599331"
+            },
+            {
+                "label": "Soonchunhyang University",
+                "url": "https://home.sch.ac.kr/sch/01/040100.jsp?mode=view&article_no=20261027132921572092&board_wrapper=%2Fsch%2F01%2F040100.jsp&pager.offset=0&board_no=20090811164114475356"
+            },
+            {
+                "label": "CCN News",
+                "url": "https://www.ccnnews.co.kr/news/articleView.html?idxno=416818"
+            }
+        ]
     },
     {
-        "id": "award-2024-kcc-yui",
-        "title": "Best Undergraduate Paper",
-        "title_ko": "최우수상",
-        "date": "2024",
-        "category": "best-paper",
-        "awarding_organization_id": null,
-        "event": "2024 Korea Computer Congress",
-        "description": null,
-        "recipients": [],
-        "publication_ids": [
-            "YuI-kcc24"
+        "id": "kcc-2026",
+        "year": 2026,
+        "title": "Korea Computer Congress (KCC)",
+        "title_ko": "2026 한국컴퓨터종합학술대회 (KCC)",
+        "category": "Undergraduate / Junior Paper Competition",
+        "category_ko": "학부생/주니어논문경진대회",
+        "hosts_ko": "한국정보과학회",
+        "organizers_ko": "한국정보과학회",
+        "awards": [
+            {
+                "id": "kcc-2026-excellence-award",
+                "name": "Outstanding Paper Award (Undergraduate Division)",
+                "name_ko": "우수상 (학부생부문)",
+                "recipients": [
+                    "Yeonji Kim",
+                    "Hyodong Hwang",
+                    "Constantino Msigwa"
+                ]
+            }
         ],
-        "project_ids": [],
-        "album_ids": [],
-        "image": null,
-        "url": null,
-        "featured": true
+        "image": {
+            "src": "/images/awards/kcc-2026.png",
+            "alt": "Award event image — Korea Computer Congress (KCC), 2026",
+            "width": 1280,
+            "height": 1587
+        },
+        "links": [
+            {
+                "label": "KIISE",
+                "url": "https://www.kiise.or.kr/academy/board/academyNewsView.fa?MENU_ID=080100&sch_add_bd=%ED%95%99%ED%9A%8C%EC%86%8C%EC%8B%9D&NUM=2877"
+            }
+        ]
     },
     {
-        "id": "award-2016-ictc-yunj",
-        "title": "Best Paper Award",
-        "title_ko": null,
-        "date": "2016",
-        "category": "best-paper",
-        "awarding_organization_id": null,
-        "event": "2016 International Conference on Information and Communication Technology Convergence (ICTC)",
-        "description": null,
-        "recipients": [],
-        "publication_ids": [
-            "YunJ-ictc16"
+        "id": "ksc-2025",
+        "year": 2025,
+        "title": "Korea Software Congress (KSC)",
+        "title_ko": "2025 한국소프트웨어종합학술대회 (KSC)",
+        "category": "Undergraduate / Junior Paper Competition",
+        "category_ko": "학부생/주니어논문경진대회",
+        "hosts_ko": "한국정보과학회",
+        "organizers_ko": "한국정보과학회",
+        "awards": [
+            {
+                "id": "ksc-2025-excellence-award",
+                "name": "Outstanding Paper Award (Undergraduate Division)",
+                "name_ko": "우수상 (학부생부문)",
+                "recipients": [
+                    "Hyodong Hwang",
+                    "Yeongyun Woo",
+                    "Godwin Msigwa"
+                ]
+            }
         ],
-        "project_ids": [],
-        "album_ids": [],
-        "image": null,
-        "url": null,
-        "featured": true
+        "image": {
+            "src": "/images/awards/ksc-2025.jpg",
+            "alt": "Award event image — Korea Software Congress (KSC), 2025",
+            "width": 1135,
+            "height": 1605
+        },
+        "links": [
+            {
+                "label": "KIISE",
+                "url": "https://www.kiise.or.kr/academy/board/academyNewsView.fa?MENU_ID=080100&sch_add_bd=%ED%95%99%ED%9A%8C%EC%86%8C%EC%8B%9D&NUM=2810"
+            }
+        ]
+    },
+    {
+        "id": "linc-capstone-2024",
+        "year": 2024,
+        "title": "LINC 3.0 Capstone Design Competition",
+        "title_ko": "2024 LINC3.0 캡스톤디자인 경진대회",
+        "category": null,
+        "category_ko": null,
+        "hosts_ko": "교육부",
+        "organizers_ko": "한국연구재단",
+        "awards": [
+            {
+                "id": "linc-capstone-2024-grand-prize",
+                "name": "Grand Prize (Minister of Education Award)",
+                "name_ko": "대상 (교육부장관상)",
+                "recipients": [
+                    "Seohyeon Yim",
+                    "Heesoo Song",
+                    "Sangah Han",
+                    "Haneul Yeo"
+                ]
+            }
+        ],
+        "image": {
+            "src": "/images/awards/linc-capstone-2024.jpg",
+            "alt": "Award event image — LINC 3.0 Capstone Design Competition, 2024",
+            "width": 735,
+            "height": 551
+        },
+        "links": [
+            {
+                "label": "University News Network",
+                "url": "https://news.unn.net/news/articleView.html?idxno=570808"
+            },
+            {
+                "label": "Veritas-A",
+                "url": "https://www.veritas-a.com/news/articleView.html?idxno=528323"
+            },
+            {
+                "label": "CCN News",
+                "url": "https://www.ccnnews.co.kr/news/articleView.html?idxno=352626"
+            }
+        ]
+    },
+    {
+        "id": "capstone-ai-hackathon-2024",
+        "year": 2024,
+        "title": "Capstone Design and AI Hackathon Competition",
+        "title_ko": "2024 캡스톤 디자인 및 AI 해커톤 경진대회",
+        "category": null,
+        "category_ko": null,
+        "hosts_ko": "순천향대, 경기대, 한신대 SW중심대학사업단, 성균관대 인공지능혁신융합대학사업단, 호서대 AI·SW중심대학사업단",
+        "organizers_ko": "한국컴퓨터교육학회",
+        "awards": [
+            {
+                "id": "capstone-ai-hackathon-2024-grand-prize",
+                "name": "Grand Prize",
+                "name_ko": "대상",
+                "recipients": [
+                    "Yeongyun Woo and his joint team"
+                ]
+            }
+        ],
+        "image": {
+            "src": "/images/awards/capstone-ai-hackathon-2024.jpg",
+            "alt": "Award event image — Capstone Design and AI Hackathon Competition, 2024",
+            "width": 960,
+            "height": 671
+        },
+        "links": [
+            {
+                "label": "SW University Council",
+                "url": "https://www.swuniv.kr/47/?idx=123891057&bmode=view"
+            },
+            {
+                "label": "Edaily",
+                "url": "https://www.edaily.co.kr/News/Read?newsId=03745766639057512"
+            },
+            {
+                "label": "University News Network",
+                "url": "https://news.unn.net/news/articleView.html?idxno=570188"
+            }
+        ]
+    },
+    {
+        "id": "kcc-2024",
+        "year": 2024,
+        "title": "Korea Computer Congress (KCC)",
+        "title_ko": "2024 한국컴퓨터종합학술대회 (KCC)",
+        "category": "Undergraduate / Junior Paper Competition",
+        "category_ko": "학부생/주니어논문경진대회",
+        "hosts_ko": "한국정보과학회",
+        "organizers_ko": "한국정보과학회",
+        "awards": [
+            {
+                "id": "kcc-2024-top-excellence-award",
+                "name": "Best Paper Award (Undergraduate Division)",
+                "name_ko": "최우수상 (학부생부문)",
+                "recipients": [
+                    "Ilhan Yu",
+                    "Geonwoo Ji",
+                    "Minji An"
+                ]
+            }
+        ],
+        "image": {
+            "src": "/images/awards/kcc-2024.png",
+            "alt": "Award event image — Korea Computer Congress (KCC), 2024",
+            "width": 1012,
+            "height": 1391
+        },
+        "links": [
+            {
+                "label": "KIISE",
+                "url": "https://www.kiise.or.kr/academy/board/academyNewsView.fa?MENU_ID=080100&sch_add_bd=%ED%95%99%ED%9A%8C%EC%86%8C%EC%8B%9D&NUM=2594"
+            }
+        ]
+    },
+    {
+        "id": "sw-talent-festival-2022",
+        "year": 2022,
+        "title": "SW Talent Festival",
+        "title_ko": "2022 SW 인재 페스티벌",
+        "category": null,
+        "category_ko": null,
+        "hosts_ko": "과학기술정보통신부",
+        "organizers_ko": "정보통신기획평가원, (사)소프트웨어중심대학협의회",
+        "awards": [
+            {
+                "id": "sw-talent-festival-2022-special-award",
+                "name": "Special Award (KIISE President Award)",
+                "name_ko": "특별상 (한국정보과학회장상)",
+                "recipients": [
+                    "Chaewon Song",
+                    "Seungah Oh",
+                    "Changwon Lee"
+                ]
+            }
+        ],
+        "image": {
+            "src": "/images/awards/sw-talent-festival-2022.jpg",
+            "alt": "Award event image — SW Talent Festival, 2022",
+            "width": 1280,
+            "height": 727
+        },
+        "links": [
+            {
+                "label": "Soonchunhyang University",
+                "url": "https://home.sch.ac.kr/sw/07/010000.jsp?mode=view&article_no=20221208110839382042"
+            }
+        ]
+    },
+    {
+        "id": "piuda-project-2022",
+        "year": 2022,
+        "title": "1st SW Development Competition — Piuda Project",
+        "title_ko": "제1회 SW개발 공모전 피우다프로젝트",
+        "category": null,
+        "category_ko": null,
+        "hosts_ko": "과학기술정보통신부",
+        "organizers_ko": "성동장애인종합복지관, 정보통신산업진흥원, 한국정보방송통신대연합",
+        "awards": [
+            {
+                "id": "piuda-project-2022-top-excellence-award",
+                "name": "Top Excellence Award (NIPA President Award)",
+                "name_ko": "최우수상 (정보통신산업진흥원장상)",
+                "recipients": [
+                    "Chaewon Song",
+                    "Seonju Park",
+                    "Seungah Oh",
+                    "Hyeree Lee"
+                ]
+            }
+        ],
+        "image": {
+            "src": "/images/awards/piuda-project-2022.jpg",
+            "alt": "Award event image — 1st SW Development Competition — Piuda Project, 2022",
+            "width": 1280,
+            "height": 842
+        },
+        "links": [
+            {
+                "label": "ICT CoC",
+                "url": "http://ictcoc.kr/04_com_n/com02_view.asp?idx=576"
+            }
+        ]
+    },
+    {
+        "id": "keti-mobius-2021",
+        "year": 2021,
+        "title": "5th KETI Mobius Developer Competition",
+        "title_ko": "제5회 KETI 모비우스 개발자 대회",
+        "category": null,
+        "category_ko": null,
+        "hosts_ko": null,
+        "organizers_ko": "한국전자기술연구원-KETI, 유럽통신표준기구-ETSI",
+        "awards": [
+            {
+                "id": "keti-mobius-2021-third-place",
+                "name": "Third Place (Korea Internet of Things Society President Award)",
+                "name_ko": "3rd (한국사물인터넷학회장상)",
+                "recipients": [
+                    "Minseok Park",
+                    "Seolyeon Park",
+                    "Seonju Park",
+                    "Hayoung Jo",
+                    "Youngeun Choi"
+                ]
+            }
+        ],
+        "image": {
+            "src": "/images/awards/keti-mobius-2021.jpg",
+            "alt": "Award event image — 5th KETI Mobius Developer Competition, 2021",
+            "width": 1280,
+            "height": 749
+        },
+        "links": [
+            {
+                "label": "KETI",
+                "url": "https://www.keti.re.kr/dept/press.php?at=view&idx=144548"
+            },
+            {
+                "label": "MT News",
+                "url": "http://www.mtnews.net/m/view.php?idx=12251"
+            },
+            {
+                "label": "Seoul Economic Daily",
+                "url": "https://www.sedaily.com/NewsVIew/22U2D8VVBE"
+            }
+        ]
+    },
+    {
+        "id": "sw-convergence-hackathon-2021",
+        "year": 2021,
+        "title": "8th SW Convergence Hackathon",
+        "title_ko": "제8회 SW 융합 해커톤 대회",
+        "category": null,
+        "category_ko": null,
+        "hosts_ko": "과학기술정보통신부",
+        "organizers_ko": "정보통신산업진흥원",
+        "awards": [
+            {
+                "id": "sw-convergence-hackathon-2021-excellence-award",
+                "name": "Excellence Award (Governor of Chungcheongnam-do Award)",
+                "name_ko": "우수상 (충남도지사상)",
+                "recipients": [
+                    "Seungah Oh",
+                    "Yeonju Kim",
+                    "Chaewon Song",
+                    "Yucheong Kim"
+                ]
+            }
+        ],
+        "image": {
+            "src": "/images/awards/sw-convergence-hackathon-2021.png",
+            "alt": "Award event image — 8th SW Convergence Hackathon, 2021",
+            "width": 1048,
+            "height": 668
+        },
+        "links": [
+            {
+                "label": "Smart City Korea",
+                "url": "https://smartcity.go.kr/2021/11/01/%EA%B2%BD%EB%82%A8%EB%8F%84-%EC%A0%9C8%ED%9A%8C-%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD-sw%EC%9C%B5%ED%95%A9-%ED%95%B4%EC%BB%A4%ED%86%A4-%EB%8C%80%ED%9A%8C-%EA%B2%BD%EB%82%A8%EB%8F%84-%EC%97%AD%EB%8C%80/"
+            },
+            {
+                "label": "Boan News",
+                "url": "https://www.boannews.com/media/view.asp?idx=102078"
+            },
+            {
+                "label": "Electronic Times",
+                "url": "https://m.etnews.com/20211101000196"
+            }
+        ]
+    },
+    {
+        "id": "capstone-idea-hackathon-2021",
+        "year": 2021,
+        "title": "Capstone Design and Idea Hackathon Competition",
+        "title_ko": "캡스톤 디자인 및 아이디어 해커톤 경진대회",
+        "category": null,
+        "category_ko": null,
+        "hosts_ko": "한국인터넷정보학회",
+        "organizers_ko": "경기대, 순천향대, 성균관대",
+        "awards": [
+            {
+                "id": "capstone-idea-hackathon-2021-gold-award",
+                "name": "Gold Award",
+                "name_ko": "금상",
+                "recipients": [
+                    "Geonwoo Ji and his joint team"
+                ]
+            },
+            {
+                "id": "capstone-idea-hackathon-2021-honorable-mention-1",
+                "name": "Honorable Mention",
+                "name_ko": "장려상",
+                "recipients": [
+                    "Seongchan Lee and his joint team"
+                ]
+            },
+            {
+                "id": "capstone-idea-hackathon-2021-honorable-mention-2",
+                "name": "Honorable Mention",
+                "name_ko": "장려상",
+                "recipients": [
+                    "Seungah Oh and her joint team"
+                ]
+            }
+        ],
+        "image": {
+            "src": "/images/awards/capstone-idea-hackathon-2021.jpg",
+            "alt": "Award event image — Capstone Design and Idea Hackathon Competition, 2021",
+            "width": 769,
+            "height": 577
+        },
+        "links": [
+            {
+                "label": "JoongAng Ilbo",
+                "url": "https://www.joongang.co.kr/article/25017804#home"
+            },
+            {
+                "label": "Kyunggi News",
+                "url": "https://www.kgnews.co.kr/news/article.html?no=672896"
+            },
+            {
+                "label": "Joongboo Ilbo",
+                "url": "http://www.joongboo.com/news/articleView.html?idxno=363508517"
+            }
+        ]
+    },
+    {
+        "id": "keti-mobius-2020",
+        "year": 2020,
+        "title": "4th KETI Mobius Developer Competition",
+        "title_ko": "제4회 KETI 모비우스 개발자 대회",
+        "category": null,
+        "category_ko": null,
+        "hosts_ko": null,
+        "organizers_ko": "한국전자기술연구원",
+        "awards": [
+            {
+                "id": "keti-mobius-2020-top-excellence-award",
+                "name": "Top Excellence Award (KETI President Award)",
+                "name_ko": "최우수상 (한국전자기술연구원장상)",
+                "recipients": [
+                    "Isu Jeong",
+                    "Eunsol An",
+                    "Seungwoo Baek",
+                    "Jiyoung Im",
+                    "Yujin Kim"
+                ]
+            },
+            {
+                "id": "keti-mobius-2020-excellence-award",
+                "name": "Excellence Award (Korea Internet of Things Society President Award)",
+                "name_ko": "우수상 (한국사물인터넷학회장상)",
+                "recipients": [
+                    "Yujin Kim",
+                    "Youngeun Choi",
+                    "Hayoung Jo",
+                    "Seungju Kim",
+                    "Minseok Park"
+                ]
+            }
+        ],
+        "image": {
+            "src": "/images/awards/keti-mobius-2020.jpg",
+            "alt": "Award event image — 4th KETI Mobius Developer Competition, 2020",
+            "width": 1280,
+            "height": 1280
+        },
+        "links": [
+            {
+                "label": "ZDNet Korea",
+                "url": "https://zdnet.co.kr/view/?no=20200911153148"
+            },
+            {
+                "label": "MT News",
+                "url": "http://www.mtnews.net/news/view.php?idx=9166"
+            },
+            {
+                "label": "Boan News",
+                "url": "https://www.boannews.com/media/view.asp?idx=91131"
+            }
+        ]
+    },
+    {
+        "id": "keti-mobius-2019",
+        "year": 2019,
+        "title": "3rd KETI Mobius Developer Competition",
+        "title_ko": "제3회 KETI 모비우스 개발자 대회",
+        "category": null,
+        "category_ko": null,
+        "hosts_ko": null,
+        "organizers_ko": "한국전자기술연구원",
+        "awards": [
+            {
+                "id": "keti-mobius-2019-top-excellence-award",
+                "name": "Top Excellence Award (KETI President Award)",
+                "name_ko": "최우수상 (한국전자기술연구원장상)",
+                "recipients": [
+                    "Isu Jeong",
+                    "Eunsol An",
+                    "Yujin Kim",
+                    "Seungwoo Baek",
+                    "Jiwoo Choi"
+                ]
+            }
+        ],
+        "image": {
+            "src": "/images/awards/keti-mobius-2019.jpg",
+            "alt": "Award event image — 3rd KETI Mobius Developer Competition, 2019",
+            "width": 488,
+            "height": 366
+        },
+        "links": [
+            {
+                "label": "Tech Daily",
+                "url": "http://www.techdaily.co.kr/news/articleView.html?idxno=5025"
+            },
+            {
+                "label": "Electronic Times",
+                "url": "https://m.etnews.com/20191013000004"
+            }
+        ]
     }
 ]

@@ -1,0 +1,50 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PhotoCard from "../components/PhotoCard.astro";
+import { getPhotosByYear } from "../utils/photos";
+
+const years = getPhotosByYear();
+---
+
+<BaseLayout title="Photos" description="Photos from conferences, commencement ceremonies, lab outings, and other activities at the UbiCompAI Lab.">
+    <div class="page-heading">
+        <h1>Photos</h1>
+    </div>
+
+    {years.length > 0 ? (
+        <div class="photo-years">
+            {years.map(({ year, events }) => (
+                <section class="section photo-year" id={`photos-${year}`} aria-labelledby={`photo-year-title-${year}`}>
+                    <h2 id={`photo-year-title-${year}`}>{year}</h2>
+                    <div class="photo-events">
+                        {events.map(event => <PhotoCard event={event} />)}
+                    </div>
+                </section>
+            ))}
+        </div>
+    ) : (
+        <p>No photos have been added yet.</p>
+    )}
+</BaseLayout>
+
+<style>
+    .photo-years {
+        display: grid;
+        gap: var(--space-8, 2rem);
+    }
+    .photo-year {
+        margin: 0;
+        scroll-margin-top: 1rem;
+    }
+    .photo-year h2 {
+        margin: 0 0 var(--space-4, 1rem);
+        padding-bottom: .65rem;
+        border-bottom: 1px solid var(--color-border, #e1e5e9);
+        color: var(--color-primary, #183350);
+        font-size: 1.5rem;
+    }
+    .photo-events {
+        display: grid;
+        gap: var(--space-4, 1rem);
+    }
+</style>

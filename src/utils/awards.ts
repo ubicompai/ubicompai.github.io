@@ -1,69 +1,65 @@
-import awardData from "../data/awards.json";
+import awards from "../data/awards.json";
+import capstoneTeams from "../data/capstone-teams.json";
 
 export interface Award {
     id: string;
+    name: string;
+    name_ko?: string | null;
+    recipients: string[];
+}
+
+export interface AwardEvent {
+    id: string;
+    year: number;
     title: string;
-    title_ko: string | null;
-    // YYYY or YYYY-MM-DD, depending on available information.
-    date: string;
-    category: string;
-    awarding_organization_id: string | null;
-    event: string | null;
-    description: string | null;
-    recipients: {
-        name: string;
-        member_id: string | null;
-    }[];
-    publication_ids: string[];
-    project_ids: string[];
-    album_ids: string[];
-    image: string | null;
-    url: string | null;
-    featured: boolean;
+    title_ko?: string | null;
+    category?: string | null;
+    category_ko?: string | null;
+    hosts_ko?: string | null;
+    organizers_ko?: string | null;
+    awards: Award[];
+    image?: { src: string; alt?: string; width?: number; height?: number } | null;
+    links?: { label: string; url: string }[];
 }
 
-const awards: Award[] = awardData;
+export interface CapstoneTeam {
+    year: number;
+    members: string[];
+    id?: string;
+    name?: string;
+    award_ids?: string[];
+}
 
-// 1. Basic Award Retrieval
+const events: AwardEvent[] = awards;
+const teams: CapstoneTeam[] = capstoneTeams;
 
-export function getAward(
-    id: string | null | undefined
-): Award | null {
-    if (!id) {
-        return null;
+// Keep original order for events within a year; the source specifies only years.
+export function getAwards(): AwardEvent[] {
+    return [...events].sort((a, b) => b.year - a.year);
+}
+
+export function getAwardsByYear(): { year: number; events: AwardEvent[] }[] {
+    const groups = new Map<number, AwardEvent[]>();
+    for (const event of getAwards()) {
+        const group = groups.get(event.year) ?? [];
+        group.push(event);
+        groups.set(event.year, group);
     }
-
-    return awards.find(award => award.id === id) ?? null;
+    return Array.from(groups, ([year, events]) => ({ year, events }));
 }
 
-// 2. Sorted Awards
-
-export function getAwards(): Award[] {
-    return [...awards].sort(
-        (a, b) => b.date.localeCompare(a.date)
-    );
+export function getAward(id: string): { event: AwardEvent; award: Award } | null {
+    for (const event of events) {
+        const award = event.awards.find(item => item.id === id);
+        if (award) return { event, award };
+    }
+    return null;
 }
 
-// 3. Awards by Member
-
-export function getAwardsByMember(memberId: string): Award[] {
-    return getAwards().filter(award =>
-        award.recipients.some(
-            recipient => recipient.member_id === memberId
-        )
-    );
+export function getAwardHref(id: string): string {
+    return `/awards/#${encodeURIComponent(id)}`;
 }
 
-// 4. Featured Awards
-
-export function getFeaturedAwards(): Award[] {
-    return getAwards().filter(award => award.featured);
-}
-
-// 5. Awards by Publication
-
-export function getAwardsByPublication(publicationId: string): Award[] {
-    return getAwards().filter(award =>
-        award.publication_ids.includes(publicationId)
-    );
+export function getCapstoneTeamForAward(id: string): CapstoneTeam | undefined {
+    return teams.find(team => team.award_ids?.includes(id));
 }
