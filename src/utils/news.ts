@@ -2,6 +2,9 @@
 import news from "../data/news.json";
 import site from "../data/site.json";
 
+import { getPublication } from "./publications";
+import { getActiveMembers, getAlumni, getMemberName } from "./members";
+
 
 export type News = (typeof news)[number];
 
@@ -104,4 +107,71 @@ export function formatNewsDate(date: string): string {
         ...(day ? { day: "numeric" } : {}),
         timeZone: "UTC"
     }).format(parsed);
+}
+
+
+// In publication announcements, emphasize only the first author of each paper.
+// In other announcements, emphasize all named laboratory members and alumni.
+// Resolve identities using the publication and member utilities.
+
+export interface NewsMessagePart {
+    text: string;
+    bold: boolean;
+}
+
+
+export function getNewsMessageParts(item: News): NewsMessagePart[] {
+
+    const names = new Set<string>();
+
+    const addName = (name: string | null | undefined) => {
+        const value = name?.trim();
+        if (value) names.add(value);
+    };
+
+    if (item.category === "publication") {
+
+        // Only first authors are eligible for highlighting in paper news,
+        // even if other coauthors are listed in member_ids.
+        for (const id of item.publication_ids) {
+            const author = getPublication(id)?.authors[0];
+            if (!author) continue;
+
+            addName(getMemberName(author.member_id));
+            addName(author.name);
+        }
+
+    } else {
+
+        // Match known laboratory members, including former members.
+        // This also works when a historical announcement lacks member_ids.
+        for (const member of [...getActiveMembers(), ...getAlumni()]) {
+            addName(member.name);
+            addName(member.name_ko);
+        }
+
+        // Include any explicitly associated members with another status.
+        for (const id of item.member_ids) {
+            addName(getMemberName(id));
+        }
+    }
+
+    if (!names.size) {
+        return [{ text: item.message, bold: false }];
+    }
+
+    const escapedNames = [...names]
+        .sort((a, b) => b.length - a.length)
+        .map(name => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+
+    // Match full names, including names followed by possessive punctuation.
+    const pattern = new RegExp(
+        `(?<![\\p{L}\\p{N}])(${escapedNames.join("|")})(?![\\p{L}\\p{N}])`,
+        "gu"
+    );
+
+    return item.message
+        .split(pattern)
+        .filter(part => part.length > 0)
+        .map(part => ({ text: part, bold: names.has(part) }));
 }

@@ -1,6 +1,6 @@
 import bibtex from '../data/publications.bib?raw';
 import ieeeStyle from '../data/csl/ieee.csl?raw';
-import metadata from '../data/publications.next.json';
+import metadata from '../data/publications.json';
 import members from '../data/members.json';
 
 import {

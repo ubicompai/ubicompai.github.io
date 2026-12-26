@@ -14,7 +14,7 @@ const bib = readFileSync(
 );
 
 const metadataFile = [
-    'publications.next.json',
+    'publications.json',
     'publication.next.json'
 ]
     .map(name => new URL(name, dataDir))

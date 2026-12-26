@@ -1,57 +1,57 @@
-
 ---
-import { formatNewsDate, type News } from "../utils/news";
+import {
+    formatNewsDate,
+    getNewsMessageParts,
+    type News
+} from "../utils/news";
 
 
 interface Props {
 
     news: News;
-
-    showSummary?: boolean;
 }
 
 
-const {
-    news,
-    showSummary = true
-} = Astro.props;
+const { news } = Astro.props;
+
+const messageParts = getNewsMessageParts(news);
 ---
 
 <article class="news-item list-item">
 
-    <time
-        class="news-date"
-        datetime={news.date}
-    >
+    <time class="news-date" datetime={news.date}>
         {formatNewsDate(news.date)}
     </time>
 
-
-    <div class="news-content">
-
-        <h3 class="news-title">
-
-            {
-                news.url
-                    ? (
-                        <a href={news.url}>
-                            {news.title}
-                        </a>
-                    )
-                    : news.title
-            }
-
-        </h3>
-
-        {
-            showSummary && news.summary && (
-                <p class="news-summary">
-                    {news.summary}
-                </p>
-            )
-        }
-
-    </div>
+    <p class="news-message">{messageParts.map(part =>
+        part.bold ? <strong>{part.text}</strong> : part.text
+    )}{
+        news.url && (
+            <a
+                class="news-link"
+                href={news.url}
+                aria-label={`View related resource: ${news.message}`}
+                title="View related resource"
+            >
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                >
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                </svg>
+            </a>
+        )
+    }</p>
 
 </article>
 
@@ -66,6 +66,12 @@ const {
 
         gap: var(--space-4);
         align-items: baseline;
+
+        padding-block: var(--space-2, 0.5rem);
+    }
+
+    .news-item:first-child {
+        padding-top: 0;
     }
 
     .news-date {
@@ -77,29 +83,51 @@ const {
         white-space: nowrap;
     }
 
-    .news-title {
+    .news-message {
         margin: 0;
+        min-width: 0;
 
         font-size: var(--font-size-base);
-        font-weight: 500;
-
+        font-weight: 400;
         line-height: 1.6;
+
+        overflow-wrap: anywhere;
     }
 
-    .news-summary {
-        margin-top: var(--space-1);
-        margin-bottom: 0;
+    .news-message strong {
+        font-weight: 700;
+    }
 
-        color: var(--color-muted);
+    .news-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
 
-        font-size: var(--font-size-sm);
+        min-width: 24px;
+        min-height: 24px;
+        margin-inline-start: 0.15em;
+
+        color: var(--color-accent, #2563eb);
+        text-decoration: none;
+        vertical-align: middle;
+        border-radius: var(--radius-sm, 4px);
+    }
+
+    .news-link:hover {
+        color: var(--color-primary, #183153);
+        background-color: var(--color-surface, #f8fafc);
+        text-decoration: none;
+    }
+
+    .news-link:focus-visible {
+        outline: 2px solid var(--color-accent, #2563eb);
+        outline-offset: 2px;
     }
 
     @media (max-width: 600px) {
 
         .news-item {
             grid-template-columns: 1fr;
-
             gap: var(--space-1);
         }
     }
