@@ -426,12 +426,12 @@ const navigation = [
 
                             <article class="card research-summary">
 
-                                <h3>{area.name}</h3>
+                                <h3>{area.title}</h3>
 
 
                                 <p>
 
-                                    {area.topics.join(", ")}
+                                    {area.groups.map(group => group.title).join(", ")}
 
                                 </p>
 

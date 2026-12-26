@@ -1,5 +1,5 @@
 ---
-import researchAreas from "../data/research-details.json";
+import { getResearchAreas } from "../utils/research";
 
 interface Props {
     withinResearch?: boolean;
@@ -8,15 +8,7 @@ interface Props {
 const { withinResearch = false } = Astro.props;
 const Heading = withinResearch ? "h2" : "h3";
 
-// Shared concise descriptions for Home and the Research Overview.
-const overviewDescriptions: Record<string, string> = {
-    "computer-vision":
-        "Multimodal perception, 3D geometry, and visual representation learning.",
-    "robotics":
-        "Embodied AI, autonomous robotic systems, and embedded AI.",
-    "ai-applications":
-        "Environmental AI, medical AI, and human-centered computing."
-};
+const researchAreas = getResearchAreas();
 ---
 
 <div class="grid grid-3 research-overview-grid">
@@ -39,7 +31,7 @@ const overviewDescriptions: Record<string, string> = {
 
                 <Heading>{area.title}</Heading>
 
-                <p>{overviewDescriptions[area.id] ?? area.description}</p>
+                <p>{area.summary ?? area.description}</p>
 
                 <a
                     class="research-overview-link"

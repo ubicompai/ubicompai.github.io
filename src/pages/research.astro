@@ -2,40 +2,11 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ResearchOverview from "../components/ResearchOverview.astro";
 
-import researchDetails from "../data/research-details.json";
+import { getResearchAreas, type RelatedPublication } from "../utils/research";
 import { getPublication, type Publication } from "../utils/publications";
 
 
-interface RelatedPublication {
-    id: string;
-    label?: string;
-    venue_label?: string;
-    description?: string;
-}
-
-interface ResearchTopic {
-    title: string;
-    description: string;
-    publications?: RelatedPublication[];
-}
-
-interface ResearchAreaDetail {
-    id: string;
-    title: string;
-    description: string;
-    numbered?: boolean;
-    groups: {
-        title: string;
-        description: string;
-        image: string;
-        image_alt: string;
-        image_width: number;
-        image_height: number;
-        topics: ResearchTopic[];
-    }[];
-}
-
-const researchAreas: ResearchAreaDetail[] = researchDetails;
+const researchAreas = getResearchAreas();
 
 
 const pageTitle = "Research";
