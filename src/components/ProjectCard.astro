@@ -75,6 +75,10 @@ const managementId = project.rd_management_agency_id;
 // Show only the role from the existing project membership record, never the participant list.
 const labRole = project.participants?.find(p => p.member_id === "jy");
 const collaborators = project.collaborators ?? [];
+
+// Emphasize the lab's home institution and own departments only.
+// Other SCHU departments participating in a consortium stay at normal weight.
+const labOrganizationIds = new Set(["schu", "schu-iot", "schu-aiot"]);
 const images = project.images?.length ? project.images
     : project.image ? [{ src: project.image, alt: project.title }] : [];
 ---
@@ -166,10 +170,15 @@ const images = project.images?.length ? project.images
                     <ul>
                         {collaborators.map(c => (
                             <li>
-                                {website(c.organization_id)
-                                    ? <a href={website(c.organization_id)} target="_blank" rel="noopener noreferrer">{organizationName(c.organization_id)}</a>
-                                    : <span>{organizationName(c.organization_id)}</span>}
-                                {koreanName(c.organization_id) && <span class="project-korean" lang="ko"> ({koreanName(c.organization_id)})</span>}
+                                <span class:list={[
+                                    "participating-institution",
+                                    { "lab-institution": labOrganizationIds.has(c.organization_id) }
+                                ]}>
+                                    {website(c.organization_id)
+                                        ? <a href={website(c.organization_id)} target="_blank" rel="noopener noreferrer">{organizationName(c.organization_id)}</a>
+                                        : <span>{organizationName(c.organization_id)}</span>}
+                                    {koreanName(c.organization_id) && <span class="project-korean" lang="ko"> ({koreanName(c.organization_id)})</span>}
+                                </span>
                                 {c.role === "host-institution" && <span class="lead-institution"> — Lead <span lang="ko">(주관기관)</span></span>}
                             </li>
                         ))}
@@ -245,7 +254,9 @@ const images = project.images?.length ? project.images
     .project-collaborators ul { list-style: disc outside; padding-left: 1.1rem; margin: 0; }
     .project-collaborators li { display: list-item; padding-left: .05rem; margin: 0 0 .3rem; }
     .project-collaborators li:last-child { margin-bottom: 0; }
-    .lead-institution { font-weight: 600; }
+    .participating-institution { font-weight: 400; }
+    .participating-institution.lab-institution { font-weight: 700; }
+    .lead-institution { font-weight: 400; }
     @media (max-width: 760px) {
         .project-card {
             grid-template-columns: minmax(0, 1fr);

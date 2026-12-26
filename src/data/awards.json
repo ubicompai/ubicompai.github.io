@@ -116,6 +116,9 @@
                     "Yeonji Kim",
                     "Hyodong Hwang",
                     "Constantino Msigwa"
+                ],
+                "publication_ids": [
+                    "KimY-kcc26"
                 ]
             }
         ],
@@ -150,6 +153,9 @@
                     "Hyodong Hwang",
                     "Yeongyun Woo",
                     "Godwin Msigwa"
+                ],
+                "publication_ids": [
+                    "HwangH-ksc25"
                 ]
             }
         ],
@@ -267,6 +273,9 @@
                     "Ilhan Yu",
                     "Geonwoo Ji",
                     "Minji An"
+                ],
+                "publication_ids": [
+                    "YuI-kcc24"
                 ]
             }
         ],
@@ -318,17 +327,17 @@
         ]
     },
     {
-        "id": "piuda-project-2022",
+        "id": "piuda-plos-2022",
         "year": 2022,
-        "title": "1st SW Development Competition — Piuda Project",
-        "title_ko": "제1회 SW개발 공모전 피우다프로젝트",
+        "title": "8th Piuda Project - 1st SW Development Competition",
+        "title_ko": "제8회 피우다프로젝트 - 제1회 SW개발 공모전",
         "category": null,
         "category_ko": null,
         "hosts_ko": "과학기술정보통신부",
         "organizers_ko": "성동장애인종합복지관, 정보통신산업진흥원, 한국정보방송통신대연합",
         "awards": [
             {
-                "id": "piuda-project-2022-top-excellence-award",
+                "id": "piuda-project-2023-top-excellence-award",
                 "name": "Top Excellence Award (NIPA President Award)",
                 "name_ko": "최우수상 (정보통신산업진흥원장상)",
                 "recipients": [
@@ -348,7 +357,7 @@
         "links": [
             {
                 "label": "ICT CoC",
-                "url": "http://ictcoc.kr/04_com_n/com02_view.asp?idx=576"
+                "url": "https://ictcocpiuda.imweb.me/18"
             }
         ]
     },
@@ -590,5 +599,29 @@
                 "url": "https://m.etnews.com/20191013000004"
             }
         ]
+    },
+    {
+        "id": "ictc-2016",
+        "year": 2016,
+        "title": "International Conference on Information and Communication Technology Convergence (ICTC)",
+        "title_ko": null,
+        "category": null,
+        "category_ko": null,
+        "hosts_ko": null,
+        "organizers_ko": null,
+        "publication_only": true,
+        "awards": [
+            {
+                "id": "award-2016-ictc-yunj",
+                "name": "Best Paper Award",
+                "name_ko": null,
+                "recipients": [],
+                "publication_ids": [
+                    "YunJ-ictc16"
+                ]
+            }
+        ],
+        "image": null,
+        "links": []
     }
 ]

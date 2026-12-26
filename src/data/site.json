@@ -10,11 +10,43 @@
         },
         {
             "label": "Research",
-            "href": "/research/"
+            "href": "/research/",
+            "children": [
+                {
+                    "label": "Computer Vision",
+                    "href": "/research/?area=computer-vision"
+                },
+                {
+                    "label": "Robotics",
+                    "href": "/research/?area=robotics"
+                },
+                {
+                    "label": "AI Applications",
+                    "href": "/research/?area=ai-applications"
+                }
+            ]
         },
         {
             "label": "Members",
-            "href": "/members/"
+            "href": "/members/",
+            "children": [
+                {
+                    "label": "Professor",
+                    "href": "/members/jy/"
+                },
+                {
+                    "label": "Graduate Students",
+                    "href": "/members/graduate/"
+                },
+                {
+                    "label": "Undergraduate Students",
+                    "href": "/members/undergraduate/"
+                },
+                {
+                    "label": "Alumni",
+                    "href": "/members/alumni/"
+                }
+            ]
         },
         {
             "label": "Publications",

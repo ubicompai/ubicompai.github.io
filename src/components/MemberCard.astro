@@ -705,14 +705,9 @@ const hasFooter = !isCompact && (
         overflow-wrap: anywhere;
     }
 
+    /* Link color and hover underline inherit the site-wide anchor styles. */
     .member-publication-content a {
-        color: var(--color-primary);
         font-weight: 500;
-        text-decoration: none;
-    }
-
-    .member-publication-content a:hover {
-        text-decoration: underline;
     }
 
     .member-publication-content a:focus-visible {
@@ -751,15 +746,6 @@ const hasFooter = !isCompact && (
         flex-direction: column;
         min-width: 0;
         overflow-wrap: anywhere;
-    }
-
-    .member-career-content a {
-        color: var(--color-primary);
-        text-decoration: none;
-    }
-
-    .member-career-content a:hover {
-        text-decoration: underline;
     }
 
     .member-career-content a:focus-visible {

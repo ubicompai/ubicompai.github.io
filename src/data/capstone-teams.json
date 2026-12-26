@@ -31,7 +31,6 @@
         ]
     },
     {
-        "id": "capstone-2023-piuda",
         "year": 2023,
         "members": [
             "Seungah Oh",
@@ -39,8 +38,10 @@
             "Hyeree Lee",
             "Seonju Park"
         ],
+        "id": "piuda-plos-2023",
+        "name": "PLOS",
         "award_ids": [
-            "piuda-project-2022-top-excellence-award"
+            "piuda-project-2023-top-excellence-award"
         ]
     },
     {

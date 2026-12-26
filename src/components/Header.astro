@@ -1,37 +1,37 @@
-
 ---
 import site from "../data/site.json";
 
+interface NavigationLink {
+    label: string;
+    href: string;
+}
 
+interface NavigationItem extends NavigationLink {
+    children?: NavigationLink[];
+}
+
+const navigation: NavigationItem[] = site.navigation;
 const currentPath = Astro.url.pathname;
 
-
 function normalizePath(path: string): string {
-
     return path.replace(/\/+$/, "") || "/";
 }
 
-
 function isCurrentPage(href: string): boolean {
-
-    return normalizePath(currentPath)
-        === normalizePath(href);
+    // Query and fragment links identify tabs, not separate Astro routes.
+    return !href.includes("#") && !href.includes("?")
+        && normalizePath(currentPath) === normalizePath(href);
 }
 
-
 function isActive(href: string): boolean {
-
     const current = normalizePath(currentPath);
     const target = normalizePath(href);
 
     if (target === "/") {
-
-        return current === "/"
-            || current.startsWith("/news/");
+        return current === "/" || current.startsWith("/news/");
     }
 
-    return current === target
-        || current.startsWith(`${target}/`);
+    return current === target || current.startsWith(`${target}/`);
 }
 ---
 
@@ -39,55 +39,50 @@ function isActive(href: string): boolean {
 
     <div class="container header-inner">
 
-        <a
-            href="/"
-            class="site-brand"
-        >
-            {site.name}
-        </a>
-
+        <a href="/" class="site-brand">{site.name}</a>
 
         <!-- Desktop Navigation -->
+        <nav class="desktop-nav" aria-label="Main navigation">
+            {navigation.map(item => (
+                item.children?.length ? (
+                    <div class="nav-group" data-nav-group>
+                        <a
+                            href={item.href}
+                            class:list={["nav-link", { active: isActive(item.href) }]}
+                            aria-current={isCurrentPage(item.href) ? "page" : undefined}
+                        >{item.label}</a>
 
-        <nav
-            class="desktop-nav"
-            aria-label="Main navigation"
-        >
+                        <details class="nav-dropdown" data-nav-dropdown>
+                            <summary class="dropdown-toggle" aria-label={`${item.label} submenu`}>
+                                <span class="dropdown-chevron" aria-hidden="true"></span>
+                            </summary>
 
-            {
-                site.navigation.map(item => (
-
+                            <ul class="nav-submenu">
+                                {item.children.map(child => (
+                                    <li>
+                                        <a
+                                            class="submenu-link"
+                                            href={child.href}
+                                            aria-current={isCurrentPage(child.href) ? "page" : undefined}
+                                        >{child.label}</a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </details>
+                    </div>
+                ) : (
                     <a
                         href={item.href}
-
-                        class:list={[
-                            "nav-link",
-                            {
-                                active: isActive(item.href)
-                            }
-                        ]}
-
-                        aria-current={
-                            isCurrentPage(item.href)
-                                ? "page"
-                                : undefined
-                        }
-                    >
-                        {item.label}
-                    </a>
-
-                ))
-            }
-
+                        class:list={["nav-link", { active: isActive(item.href) }]}
+                        aria-current={isCurrentPage(item.href) ? "page" : undefined}
+                    >{item.label}</a>
+                )
+            ))}
         </nav>
 
-
         <!-- Mobile Navigation -->
-
         <details class="mobile-menu">
-
             <summary class="menu-toggle">
-
                 <span>Menu</span>
 
                 <svg
@@ -105,41 +100,45 @@ function isActive(href: string): boolean {
                     <path d="M4 12h16" />
                     <path d="M4 18h16" />
                 </svg>
-
             </summary>
 
-            <nav
-                class="mobile-nav"
-                aria-label="Mobile navigation"
-            >
+            <nav class="mobile-nav" aria-label="Mobile navigation">
+                {navigation.map(item => (
+                    item.children?.length ? (
+                        <div class="nav-group" data-nav-group>
+                            <a
+                                href={item.href}
+                                class:list={["nav-link", { active: isActive(item.href) }]}
+                                aria-current={isCurrentPage(item.href) ? "page" : undefined}
+                            >{item.label}</a>
 
-                {
-                    site.navigation.map(item => (
+                            <details class="nav-dropdown" data-nav-dropdown>
+                                <summary class="dropdown-toggle" aria-label={`${item.label} submenu`}>
+                                    <span class="dropdown-chevron" aria-hidden="true"></span>
+                                </summary>
 
+                                <ul class="nav-submenu">
+                                    {item.children.map(child => (
+                                        <li>
+                                            <a
+                                                class="submenu-link"
+                                                href={child.href}
+                                                aria-current={isCurrentPage(child.href) ? "page" : undefined}
+                                            >{child.label}</a>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </details>
+                        </div>
+                    ) : (
                         <a
                             href={item.href}
-
-                            class:list={[
-                                "nav-link",
-                                {
-                                    active: isActive(item.href)
-                                }
-                            ]}
-
-                            aria-current={
-                                isCurrentPage(item.href)
-                                    ? "page"
-                                    : undefined
-                            }
-                        >
-                            {item.label}
-                        </a>
-
-                    ))
-                }
-
+                            class:list={["nav-link", { active: isActive(item.href) }]}
+                            aria-current={isCurrentPage(item.href) ? "page" : undefined}
+                        >{item.label}</a>
+                    )
+                ))}
             </nav>
-
         </details>
 
     </div>
@@ -147,30 +146,199 @@ function isActive(href: string): boolean {
 </header>
 
 
+<script>
+    // Native details/summary supplies click, touch and keyboard disclosure
+    // without JavaScript. Enhance the desktop version with mouse hover.
+    function initHeaderNavigation() {
+        const headers = document.querySelectorAll<HTMLElement>(".site-header");
+
+        for (const header of headers) {
+            if (header.dataset.navigationReady === "true") continue;
+            header.dataset.navigationReady = "true";
+
+            const controller = new AbortController();
+            const listenerOptions = { signal: controller.signal };
+            document.addEventListener("astro:before-swap", () => {
+                controller.abort();
+                delete header.dataset.navigationReady;
+            }, { once: true, signal: controller.signal });
+
+            const dropdowns = Array.from(
+                header.querySelectorAll<HTMLDetailsElement>("[data-nav-dropdown]")
+            );
+            const mobileMenu = header.querySelector<HTMLDetailsElement>(".mobile-menu");
+
+            const normalizePath = (path: string) => path.replace(/\/+$/, "") || "/";
+
+            function syncSubmenuSelection() {
+                const currentUrl = new URL(window.location.href);
+                const links = Array.from(
+                    header.querySelectorAll<HTMLAnchorElement>(".submenu-link")
+                );
+                const legacyArea = currentUrl.hash.slice(1);
+                const knownLegacyArea = legacyArea === "overview" || links.some(link => {
+                    const target = new URL(link.href, currentUrl.href);
+                    return normalizePath(target.pathname) === normalizePath(currentUrl.pathname)
+                        && target.searchParams.get("area") === legacyArea;
+                });
+                const selectedArea = knownLegacyArea
+                    ? legacyArea
+                    : currentUrl.searchParams.get("area");
+
+                for (const link of links) {
+                    const url = new URL(link.href, currentUrl.href);
+                    const samePath = normalizePath(url.pathname)
+                        === normalizePath(currentUrl.pathname);
+                    const targetArea = url.searchParams.get("area");
+                    const current = samePath && (targetArea
+                        ? targetArea === selectedArea
+                        : !url.hash || url.hash === currentUrl.hash);
+
+                    if (current) {
+                        link.setAttribute("aria-current", targetArea || url.hash ? "location" : "page");
+                    } else {
+                        link.removeAttribute("aria-current");
+                    }
+                }
+            }
+
+            function closeDropdown(dropdown: HTMLDetailsElement, restoreFocus = false) {
+                if (!dropdown.open) return;
+                dropdown.open = false;
+                if (restoreFocus) dropdown.querySelector<HTMLElement>("summary")?.focus();
+            }
+
+            for (const dropdown of dropdowns) {
+                const group = dropdown.closest<HTMLElement>("[data-nav-group]");
+                if (!group) continue;
+
+                if (group.closest(".desktop-nav")) {
+                    group.addEventListener("pointerenter", event => {
+                        if (event.pointerType !== "mouse") return;
+                        for (const other of dropdowns) {
+                            if (other !== dropdown
+                                && !other.contains(document.activeElement)) {
+                                closeDropdown(other);
+                            }
+                        }
+                        syncSubmenuSelection();
+                        dropdown.open = true;
+                    }, listenerOptions);
+
+                    group.addEventListener("pointerleave", event => {
+                        if (event.pointerType !== "mouse") return;
+                        if (!dropdown.contains(document.activeElement)) {
+                            closeDropdown(dropdown);
+                        }
+                    }, listenerOptions);
+
+                    // Keep the submenu available while using the keyboard.
+                    group.addEventListener("focusout", event => {
+                        const next = event.relatedTarget;
+                        if (next instanceof Node && group.contains(next)) return;
+                        if (!group.matches(":hover")) closeDropdown(dropdown);
+                    }, listenerOptions);
+                }
+
+                dropdown.addEventListener("toggle", () => {
+                    if (dropdown.open) syncSubmenuSelection();
+                }, listenerOptions);
+            }
+
+            // Close on outside interaction; Escape restores focus to the
+            // corresponding disclosure control if focus was inside its menu.
+            document.addEventListener("pointerdown", event => {
+                if (!(event.target instanceof Node)) return;
+                for (const dropdown of dropdowns) {
+                    const group = dropdown.closest("[data-nav-group]");
+                    if (group && !group.contains(event.target)) {
+                        closeDropdown(dropdown);
+                    }
+                }
+            }, listenerOptions);
+
+            document.addEventListener("keydown", event => {
+                if (event.key !== "Escape") return;
+
+                const opened = dropdowns.filter(dropdown => dropdown.open);
+                if (opened.length) {
+                    for (const dropdown of opened) {
+                        closeDropdown(dropdown, dropdown.contains(document.activeElement));
+                    }
+                    event.preventDefault();
+                    return;
+                }
+
+                if (mobileMenu?.open && event.target instanceof Node
+                    && mobileMenu.contains(event.target)) {
+                    mobileMenu.open = false;
+                    mobileMenu.querySelector<HTMLElement>("summary")?.focus();
+                    event.preventDefault();
+                }
+            }, listenerOptions);
+
+            for (const link of header.querySelectorAll<HTMLAnchorElement>(".nav-link, .submenu-link")) {
+                link.addEventListener("click", event => {
+                    if (event.button !== 0 || event.metaKey || event.ctrlKey
+                        || event.shiftKey || event.altKey) return;
+
+                    // Preserve native page/query navigation and dismiss menus
+                    // after making a selection.
+                    for (const dropdown of dropdowns) {
+                        closeDropdown(dropdown, dropdown.contains(document.activeElement));
+                    }
+                    if (mobileMenu?.open) {
+                        mobileMenu.open = false;
+                    }
+                }, listenerOptions);
+            }
+
+            mobileMenu?.addEventListener("toggle", () => {
+                if (!mobileMenu.open) {
+                    for (const dropdown of mobileMenu.querySelectorAll<HTMLDetailsElement>("[data-nav-dropdown]")) {
+                        closeDropdown(dropdown);
+                    }
+                }
+            }, listenerOptions);
+
+            const mobileBreakpoint = window.matchMedia("(max-width: 960px)");
+            mobileBreakpoint.addEventListener("change", () => {
+                for (const dropdown of dropdowns) closeDropdown(dropdown);
+                if (mobileMenu) mobileMenu.open = false;
+            }, listenerOptions);
+
+            window.addEventListener("hashchange", syncSubmenuSelection, listenerOptions);
+            window.addEventListener("popstate", syncSubmenuSelection, listenerOptions);
+            window.addEventListener("research:area-change", syncSubmenuSelection, listenerOptions);
+            syncSubmenuSelection();
+        }
+    }
+
+    initHeaderNavigation();
+    document.addEventListener("astro:page-load", initHeaderNavigation);
+</script>
+
+
 <style>
-
     .site-header {
+        position: relative;
+        z-index: 20;
         background-color: var(--color-background);
-
-        border-bottom:
-            1px solid var(--color-border);
+        border-bottom: 1px solid var(--color-border);
     }
 
     .header-inner {
         display: flex;
         align-items: center;
         justify-content: space-between;
-
         min-height: 76px;
         gap: var(--space-6);
     }
 
     .site-brand {
         color: var(--color-primary);
-
         font-size: 1.375rem;
         font-weight: 700;
-
         white-space: nowrap;
         text-decoration: none;
     }
@@ -182,21 +350,16 @@ function isActive(href: string): boolean {
     .desktop-nav {
         display: flex;
         align-items: center;
-        gap: var(--space-6);
+        gap: clamp(0.75rem, 1.6vw, var(--space-6));
     }
 
     .nav-link {
         display: block;
-
         padding-block: var(--space-2);
-
         color: var(--color-text);
-
         font-size: var(--font-size-sm);
         font-weight: 500;
-
         text-decoration: none;
-
         border-bottom: 2px solid transparent;
     }
 
@@ -207,9 +370,97 @@ function isActive(href: string): boolean {
 
     .nav-link.active {
         color: var(--color-accent);
+        border-bottom-color: var(--color-accent);
+    }
 
-        border-bottom-color:
-            var(--color-accent);
+    /* Separate parent link and disclosure control. */
+    .nav-group {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 0.12rem;
+    }
+
+    .nav-dropdown {
+        flex: 0 0 auto;
+    }
+
+    .dropdown-toggle {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: var(--color-muted, #64748b);
+        min-width: 1.35rem;
+        min-height: 2.25rem;
+        cursor: pointer;
+        list-style: none;
+        border-radius: var(--radius-sm, 4px);
+    }
+
+    .dropdown-toggle::-webkit-details-marker {
+        display: none;
+    }
+
+    .dropdown-toggle::marker {
+        content: "";
+    }
+
+    .dropdown-chevron {
+        display: block;
+        width: 0.42rem;
+        height: 0.42rem;
+        border-right: 1.5px solid currentColor;
+        border-bottom: 1.5px solid currentColor;
+        transform: translateY(-0.13rem) rotate(45deg);
+    }
+
+    .nav-dropdown[open] .dropdown-toggle {
+        color: var(--color-accent);
+    }
+
+    .nav-dropdown[open] .dropdown-chevron {
+        transform: translateY(0.1rem) rotate(225deg);
+    }
+
+    .nav-submenu {
+        margin: 0;
+        padding: 0.3rem;
+        list-style: none;
+        background: var(--color-background, #fff);
+        border: 1px solid var(--color-border, #e2e8f0);
+        border-radius: var(--radius-md, 8px);
+    }
+
+    .desktop-nav .nav-submenu {
+        position: absolute;
+        z-index: 25;
+        top: 100%;
+        left: 0;
+        min-width: max-content;
+        box-shadow: 0 7px 18px rgba(24, 49, 83, 0.10);
+    }
+
+    .submenu-link {
+        display: block;
+        padding: 0.5rem 0.75rem;
+        color: var(--color-text);
+        font-size: var(--font-size-sm);
+        font-weight: 500;
+        line-height: 1.45;
+        border-radius: var(--radius-sm, 4px);
+        text-decoration: none;
+    }
+
+    .submenu-link:hover,
+    .submenu-link:focus-visible,
+    .submenu-link[aria-current] {
+        background: var(--color-surface, #f8fafc);
+        color: var(--color-primary);
+        text-decoration: none;
+    }
+
+    .submenu-link[aria-current] {
+        color: var(--color-accent);
     }
 
     .mobile-menu {
@@ -220,12 +471,9 @@ function isActive(href: string): boolean {
         display: flex;
         align-items: center;
         gap: var(--space-2);
-
         color: var(--color-primary);
-
         font-size: var(--font-size-sm);
         font-weight: 500;
-
         cursor: pointer;
         list-style: none;
     }
@@ -238,13 +486,11 @@ function isActive(href: string): boolean {
         display: flex;
         flex-direction: column;
         gap: var(--space-2);
-
         padding-block: var(--space-4);
     }
 
-
-    @media (max-width: 900px) {
-
+    /* Switch a little earlier to leave room for the new chevrons. */
+    @media (max-width: 960px) {
         .header-inner {
             flex-wrap: wrap;
             min-height: 0;
@@ -272,9 +518,36 @@ function isActive(href: string): boolean {
         }
 
         .mobile-nav {
-            border-top:
-                1px solid var(--color-border);
+            border-top: 1px solid var(--color-border);
+        }
+
+        .mobile-nav .nav-group {
+            display: block;
+        }
+
+        .mobile-nav .nav-group > .nav-link {
+            padding-right: 3rem;
+            min-height: 44px;
+        }
+
+        .mobile-nav .dropdown-toggle {
+            position: absolute;
+            top: 0;
+            right: 0;
+            min-width: 44px;
+            min-height: 44px;
+        }
+
+        .mobile-nav .nav-submenu {
+            border: 0;
+            border-left: 2px solid var(--color-border);
+            border-radius: 0;
+            margin-left: 0.5rem;
+            padding: 0.25rem 0 0.25rem 0.6rem;
+        }
+
+        .mobile-nav .submenu-link {
+            padding-block: 0.7rem;
         }
     }
-
 </style>

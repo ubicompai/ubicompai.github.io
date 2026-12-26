@@ -7,7 +7,7 @@
       {
         "title": "2D and 3D Object Detection",
         "description": "We investigate robust object detection methods using visual and multimodal sensor data, with an emphasis on reliable perception in complex environments.",
-        "image": "/images/research/object-detection.webp",
+        "image": "/images/research/object-detection.jpg",
         "image_alt": "2D camera detections and 3D LiDAR bounding boxes in road scenes",
         "image_width": 329,
         "image_height": 185,
@@ -35,7 +35,7 @@
       {
         "title": "3D Reconstruction and Geometry",
         "description": "We study the recovery of incomplete spatial and geometric information to construct accurate and consistent 3D representations of objects and environments.",
-        "image": "/images/research/3d-reconstruction.webp",
+        "image": "/images/research/3d-reconstruction.jpg",
         "image_alt": "Illustration of partial point clouds and reconstructed 3D object geometry",
         "image_width": 329,
         "image_height": 185,
@@ -53,7 +53,7 @@
       {
         "title": "Visual Representation Learning and Scene Understanding",
         "description": "We investigate semantically enriched and reliable visual representations by integrating visual, linguistic, and contextual information.",
-        "image": "/images/research/visual-representation.webp",
+        "image": "/images/research/visual-representation.jpg",
         "image_alt": "Illustration of vision-language grounding with Grounding-DINO",
         "image_width": 361,
         "image_height": 202,

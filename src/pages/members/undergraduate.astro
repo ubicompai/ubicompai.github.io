@@ -102,7 +102,10 @@ const capstoneGroups = [...new Set(capstoneTeams.map(team => team.year))]
 
     <!-- Page Heading -->
     <div class="page-heading">
+
         <h1>Members</h1>
+        <p>Meet the members of UbiComp Lab.</p>
+        
     </div>
 
     <!-- Secondary Navigation -->
@@ -346,12 +349,6 @@ const capstoneGroups = [...new Set(capstoneTeams.map(team => team.year))]
         overflow-wrap: anywhere;
     }
 
-    .intern-affiliation a {
-        color: var(--color-primary);
-        text-decoration: underline;
-        text-underline-offset: .15em;
-    }
-
     .intern-email {
         display: inline-flex;
         align-items: center;
@@ -413,11 +410,10 @@ const capstoneGroups = [...new Set(capstoneTeams.map(team => team.year))]
     }
 
     .capstone-awards li { padding: 0; }
+    /* Keep award links red; use the site-wide hover underline. */
     .capstone-awards a {
         color: #b42318;
         font-weight: 400;
-        text-decoration: underline;
-        text-underline-offset: .15em;
     }
 
     @media (max-width: 360px) {

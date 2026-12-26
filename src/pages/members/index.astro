@@ -38,6 +38,17 @@ const memberCategories = [
         href: "/members/undergraduate/",
 
         linkLabel: "View members"
+    },
+
+    {
+        title: "Alumni",
+
+        description:
+            "Former graduate and undergraduate research members.",
+
+        href: "/members/alumni/",
+
+        linkLabel: "View alumni"
     }
 
 ];
@@ -53,9 +64,8 @@ const memberCategories = [
     <div class="page-heading">
 
         <h1>Members</h1>
-
-        <p>Meet the members of UbiCompAI Lab.</p>
-
+        <p>Meet the members of UbiComp Lab.</p>
+        
     </div>
 
 
@@ -71,7 +81,7 @@ const memberCategories = [
         aria-label="Member categories"
     >
 
-        <div class="grid grid-3">
+        <div class="grid grid-4">
 
             {
                 memberCategories.map(category => (

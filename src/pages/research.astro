@@ -36,6 +36,15 @@ interface ResearchAreaDetail {
 
 const researchAreas: ResearchAreaDetail[] = researchDetails;
 
+const overviewDescriptions: Record<string, string> = {
+    "computer-vision":
+        "Multimodal perception, 3D geometry, and visual representation learning.",
+    "robotics":
+        "Embodied AI, autonomous robotic systems, and embedded AI.",
+    "ai-applications":
+        "Environmental AI, medical AI, and human-centered computing."
+};
+
 
 const pageTitle = "Research";
 
@@ -103,18 +112,59 @@ function resolvePublications(references: RelatedPublication[] = []) {
     </div>
 
 
-    <!-- The three tabs share one statically generated page. Without JavaScript,
+    <!-- The overview and three research tabs share one statically generated page. Without JavaScript,
          all sections remain visible and the links work as ordinary anchors. -->
 
     <research-tabs>
 
+    <!-- Run synchronously before any tabs or panels are parsed. This prevents
+         the Overview from flashing while the bundled tab controller loads.
+         The available IDs come from the same data used to render the tabs. -->
+    <script define:vars={{ areaIds: ["overview", ...researchAreas.map(area => area.id)] }}>
+        const url = new URL(window.location.href);
+        const legacyArea = url.hash.slice(1);
+        const requested = areaIds.includes(legacyArea)
+            ? legacyArea
+            : url.searchParams.get("area");
+        const selected = areaIds.includes(requested) ? requested : "overview";
+        const escaped = CSS.escape(selected);
+
+        const initialStyle = document.createElement("style");
+        initialStyle.id = "research-initial-selection-style";
+        initialStyle.textContent = `
+            research-tabs:not([data-research-ready]) > .research-list
+                > .research-area:not(#${escaped}) {
+                display: none;
+            }
+
+            research-tabs:not([data-research-ready]) > .research-nav
+                > .research-nav-link[data-research-area="${escaped}"] {
+                color: var(--color-white, #fff);
+                background-color: var(--color-primary, #155e75);
+                border-color: var(--color-primary, #155e75);
+                text-decoration: none;
+            }
+        `;
+        document.head.append(initialStyle);
+    </script>
+
     <nav class="research-nav" aria-label="Research areas">
+
+        <a
+            class="research-nav-link"
+            id="research-tab-overview"
+            data-research-area="overview"
+            href="#overview"
+        >
+            Overview
+        </a>
 
         {researchAreas.map(area => (
 
             <a
                 class="research-nav-link"
                 id={`research-tab-${area.id}`}
+                data-research-area={area.id}
                 href={`#${area.id}`}
             >
                 {area.title}
@@ -126,6 +176,49 @@ function resolvePublications(references: RelatedPublication[] = []) {
 
 
     <div class="research-list">
+
+        <!-- Overview is the default view. Reuse existing research images. -->
+        <section
+            class="section research-area research-overview"
+            id="overview"
+            aria-label="Research overview"
+        >
+            <div class="grid grid-3 research-overview-grid">
+
+                {researchAreas.map(area => {
+                    const image = area.groups[0];
+
+                    return (
+                        <article class="card research-overview-card">
+                            {image && (
+                                <img
+                                    class="research-overview-image"
+                                    src={image.image}
+                                    alt={image.image_alt}
+                                    width={image.image_width}
+                                    height={image.image_height}
+                                    decoding="async"
+                                />
+                            )}
+
+                            <h2>{area.title}</h2>
+
+                            <p>{overviewDescriptions[area.id] ?? area.description}</p>
+
+                            <a
+                                class="research-overview-link"
+                                data-research-area={area.id}
+                                href={`#${area.id}`}
+                                aria-label={`Explore ${area.title} research`}
+                            >
+                                Explore research →
+                            </a>
+                        </article>
+                    );
+                })}
+
+            </div>
+        </section>
 
         {researchAreas.map(area => (
 
@@ -305,7 +398,10 @@ function resolvePublications(references: RelatedPublication[] = []) {
             const panels = Array.from(
                 this.querySelectorAll<HTMLElement>(".research-area")
             );
-            const ids = tabs.map(tab => tab.hash.slice(1));
+            const ids = tabs.map(tab => tab.dataset.researchArea ?? tab.hash.slice(1));
+            const overviewLinks = Array.from(
+                this.querySelectorAll<HTMLAnchorElement>(".research-overview-link")
+            );
 
             if (!nav || !tabs.length
                 || tabs.length !== panels.length
@@ -329,28 +425,63 @@ function resolvePublications(references: RelatedPublication[] = []) {
                 panel.tabIndex = 0;
             });
 
-            const select = (id: string, updateHash = false, focus = false) => {
+            // Query parameters select tabs without triggering fragment scrolling.
+            // Keep the original anchor hrefs in the static HTML as a no-JS fallback.
+            function areaUrl(id: string) {
+                const url = new URL(window.location.href);
+                url.hash = "";
+                if (id === "overview") {
+                    url.searchParams.delete("area");
+                } else {
+                    url.searchParams.set("area", id);
+                }
+                return url;
+            }
+
+            const select = (id: string, updateUrl = false, focus = false) => {
                 const selected = ids.includes(id) ? id : ids[0];
 
                 tabs.forEach((tab, index) => {
                     const active = ids[index] === selected;
                     tab.setAttribute("aria-selected", String(active));
                     tab.tabIndex = active ? 0 : -1;
-                    if (focus && active) tab.focus();
+                    if (focus && active) tab.focus({ preventScroll: true });
                 });
 
                 panels.forEach(panel => {
                     panel.hidden = panel.id !== selected;
                 });
 
-                const hash = `#${selected}`;
-                if (updateHash && window.location.hash !== hash) {
-                    window.history.pushState(window.history.state, "", hash);
+                if (updateUrl) {
+                    const url = areaUrl(selected);
+                    if (window.location.href !== url.href) {
+                        window.history.pushState(window.history.state, "", url.href);
+                    }
                 }
+
+                // After enhancement, new-tab and copied links are also free of
+                // fragments. The data attributes keep tab identity stable.
+                tabs.forEach((tab, index) => {
+                    tab.href = areaUrl(ids[index]).href;
+                });
+                overviewLinks.forEach(link => {
+                    const area = link.dataset.researchArea;
+                    if (area && ids.includes(area)) link.href = areaUrl(area).href;
+                });
+
+                // pushState does not emit hashchange or popstate.
+                window.dispatchEvent(new Event("research:area-change"));
             };
 
-            const selectFromLocation = () =>
-                select(window.location.hash.slice(1));
+            const selectFromLocation = () => {
+                const url = new URL(window.location.href);
+                const legacyArea = url.hash.slice(1);
+                // Existing shared /research/#... bookmarks remain valid.
+                const area = ids.includes(legacyArea)
+                    ? legacyArea
+                    : url.searchParams.get("area") ?? "overview";
+                select(area);
+            };
 
             tabs.forEach((tab, index) => {
                 tab.addEventListener("click", event => {
@@ -389,9 +520,28 @@ function resolvePublications(references: RelatedPublication[] = []) {
                 }, options);
             });
 
+            // Overview links open the same tab as the corresponding tab label.
+            overviewLinks.forEach(link => {
+                    link.addEventListener("click", event => {
+                        if (event.button !== 0 || event.metaKey || event.ctrlKey
+                            || event.shiftKey || event.altKey) return;
+
+                        const id = link.dataset.researchArea ?? link.hash.slice(1);
+                        if (!ids.includes(id)) return;
+
+                        event.preventDefault();
+                        select(id, true, true);
+                    }, options);
+                });
+
             window.addEventListener("hashchange", selectFromLocation, options);
             window.addEventListener("popstate", selectFromLocation, options);
             selectFromLocation();
+
+            // The selected tab and hidden attributes are now initialized.
+            // Hand off visibility to the normal controller without a flash.
+            this.dataset.researchReady = "true";
+            document.getElementById("research-initial-selection-style")?.remove();
         }
 
         disconnectedCallback() {
@@ -463,6 +613,41 @@ function resolvePublications(references: RelatedPublication[] = []) {
 
     .research-area[hidden] {
         display: none;
+    }
+
+    .research-overview-card {
+        display: flex;
+        flex-direction: column;
+        border-top: 3px solid var(--color-primary, #183153);
+    }
+
+    .research-overview-image {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        border-radius: var(--radius-md, 8px);
+        margin-bottom: var(--space-4, 1rem);
+    }
+
+    .research-overview-card h2 {
+        margin: 0 0 var(--space-2, 0.5rem);
+        font-size: var(--font-size-xl, 1.25rem);
+    }
+
+    .research-overview-card p {
+        margin: 0 0 var(--space-4, 1rem);
+        color: var(--color-muted, #64748b);
+        line-height: 1.65;
+    }
+
+    .research-overview-link {
+        margin-top: auto;
+        padding-top: var(--space-2, 0.5rem);
+        font-size: var(--font-size-sm, 0.875rem);
+        font-weight: 500;
+        color: var(--color-accent, #2563eb);
     }
 
     .research-area-heading {
@@ -606,16 +791,6 @@ function resolvePublications(references: RelatedPublication[] = []) {
     .publication-icon::after {
         top: 0.43em;
         width: 0.22em;
-    }
-
-    .related-publications a {
-        color: var(--color-primary, #155e75);
-        text-decoration: underline;
-        text-underline-offset: 0.15em;
-    }
-
-    .related-publications a:hover {
-        text-decoration-thickness: 2px;
     }
 
     .publication-venue {
