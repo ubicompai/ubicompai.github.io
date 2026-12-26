@@ -34,8 +34,8 @@ const titleUrl = links.find(link =>
 
 const title = publication.title.trim().replace(/,+$/, "");
 const quotedTitle = /[!?]$/.test(title)
-    ? `“${title}”,`
-    : `“${title},”`;
+    ? `"${title}”,`
+    : `"${title},”`;
 
 const details = getPublicationDetails(publication);
 const publicationAwards = getAwardsByPublication(publication.id);

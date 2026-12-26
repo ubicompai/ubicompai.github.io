@@ -79,15 +79,49 @@ const recentNews = getRecentNews();
 
         <SectionHeading title="About Us" />
 
-        <div class="introduction">
+        <div class:list={["about-layout", {
+            "has-introduction-image": Boolean(site.home.introduction_image)
+        }]}>
 
-            {
-                site.home.introduction.map(
-                    paragraph => (
-                        <p>{paragraph}</p>
+            <div class="introduction">
+
+                {
+                    site.home.introduction.map(
+                        paragraph => (
+                            <p>
+                                {paragraph.split("**").map((part, index) => {
+                                    const content = part.split("*").map((text, i) =>
+                                        i % 2 === 1 ? <em>{text}</em> : text
+                                    );
+
+                                    return index % 2 === 1
+                                        ? <strong>{content}</strong>
+                                        : content;
+                                })}
+                            </p>
+                        )
                     )
-                )
-            }
+                }
+
+            </div>
+
+            {site.home.introduction_image && (
+                <figure class="introduction-figure">
+                    <a
+                        href={site.home.introduction_image}
+                        class="introduction-image-frame"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Open the research vision illustration at full size (new tab)"
+                    >
+                        <img
+                            src={site.home.introduction_image}
+                            alt={site.home.introduction_image_alt}
+                            decoding="async"
+                        />
+                    </a>
+                </figure>
+            )}
 
         </div>
 
@@ -213,8 +247,54 @@ const recentNews = getRecentNews();
 
     /* Introduction */
 
+    .about-layout {
+        display: grid;
+        align-items: center;
+        gap: var(--space-8);
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .about-layout.has-introduction-image {
+        grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+    }
+
     .introduction {
+        min-width: 0;
         max-width: 900px;
+    }
+
+    .introduction-figure {
+        min-width: 0;
+        margin: 0;
+    }
+
+    .introduction-image-frame {
+        display: block;
+        padding: 0.45rem;
+        background-color: var(--color-background);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        cursor: zoom-in;
+    }
+
+    .introduction-image-frame:hover {
+        border-color: var(--color-muted);
+    }
+
+    .introduction-image-frame img {
+        display: block;
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+    }
+
+    .introduction strong {
+        color: #244a73;
+        font-weight: 700;
+    }
+
+    .introduction em {
+        font-style: italic;
     }
 
     .introduction p:last-child {
@@ -223,7 +303,25 @@ const recentNews = getRecentNews();
 
     /* Responsive Design */
 
+    @media (max-width: 1050px) {
+
+        .about-layout.has-introduction-image {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .introduction-figure {
+            width: 100%;
+            max-width: 900px;
+            justify-self: center;
+        }
+
+    }
+
     @media (max-width: 600px) {
+
+        .about-layout {
+            gap: var(--space-6);
+        }
 
         .hero-content {
             padding: var(--space-8)

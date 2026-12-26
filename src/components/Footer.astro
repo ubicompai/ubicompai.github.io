@@ -15,6 +15,8 @@ const department = getOrganization(
     site.department_id
 );
 
+const email = site.contact?.email;
+
 const year = new Date().getFullYear();
 ---
 
@@ -29,6 +31,29 @@ const year = new Date().getFullYear();
                 <a href="/">
                     {site.name}
                 </a>
+
+                {email && (
+                    <p class="footer-contact">
+                        <a href={`mailto:${email}`}>
+                            <svg
+                                width="16"
+                                height="16"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.75"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                                focusable="false"
+                            >
+                                <rect x="3" y="5" width="18" height="14" rx="2" />
+                                <path d="m3 7 9 6 9-6" />
+                            </svg>
+                            <span>{email}</span>
+                        </a>
+                    </p>
+                )}
 
             </div>
 
@@ -96,11 +121,42 @@ const year = new Date().getFullYear();
         gap: var(--space-6);
     }
 
-    .footer-brand a {
+    .footer-brand > a {
         color: var(--color-white);
 
         font-size: var(--font-size-xl);
         font-weight: 600;
+    }
+
+    .footer-contact {
+        margin: var(--space-2) 0 0;
+    }
+
+    .footer-contact a {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-2);
+
+        color: var(--color-footer-text);
+        font-size: var(--font-size-sm);
+        font-weight: 400;
+        text-decoration: none;
+    }
+
+    .footer-contact a:hover {
+        text-decoration: underline;
+    }
+
+    .footer-contact a:focus-visible {
+        outline-color: var(--color-white);
+    }
+
+    .footer-contact svg {
+        flex-shrink: 0;
+    }
+
+    .footer-contact span {
+        overflow-wrap: anywhere;
     }
 
     .footer-affiliation p {

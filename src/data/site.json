@@ -70,22 +70,25 @@
         "banner": null,
         "banner_alt": "UbiComp laboratory",
         "introduction": [
-            "UbiComp Lab at Soonchunhyang University (SCHU) conducts research on intelligent systems that perceive, understand, and interact with the physical world. Building on our foundations in ubiquitous computing and the Internet of Things (IoT), our research spans computer vision, robotics, and AI applications.",
-            "We investigate reliable multimodal visual perception, 3D scene understanding, embodied AI, autonomous robotic systems, and efficient on-device intelligence. We also develop intelligent sensing and practical AI solutions for environmental monitoring, healthcare, and human-centered computing. Our research bridges fundamental AI methods and real-world system development, from sensing and data acquisition to intelligent perception, decision-making, and deployment."
+            "**UbiComp Lab** at Soonchunhyang University (SCHU) **pursues the vision of “*AI Everywhere*”**, extending the original philosophy of ubiquitous computing toward a world where artificial intelligence is seamlessly integrated into everyday environments and accessible anytime, anywhere.",
+            "Our research focuses on intelligent systems that perceive, understand, and interact with the physical world. Building on our foundations in ubiquitous computing and the Internet of Things (IoT), our research **spans computer vision, robotics, and AI applications**.",
+            "We investigate reliable multimodal visual perception, 3D scene understanding, embodied AI, autonomous robotic systems, and efficient on-device intelligence. We also develop intelligent sensing and practical AI solutions for environmental monitoring, healthcare, and human-centered computing. Our research **bridges fundamental AI methods and real-world system development**, from sensing and data acquisition to intelligent perception, decision-making, and deployment."
         ],
+        "introduction_image": "/images/research/research-vision.jpg",
+        "introduction_image_alt": "UbiComp Lab research vision: AI Everywhere. Enabling technologies support computer vision, robotics, and AI applications.",
         "recent_news_count": 10,
         "featured_publications_count": 3,
         "featured_projects_count": 3,
         "featured_albums_count": 3
     },
     "contact": {
-        "email": null,
+        "email": "ubicompteam@gmail.com",
         "phone": null,
         "address": null,
         "office": null
     },
     "links": {
-        "github": "https://github.com/ubicompai",
+        "github": "https://github.com/ubicompteam",
         "youtube": null
     }
 }

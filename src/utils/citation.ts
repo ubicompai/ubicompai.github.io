@@ -167,8 +167,8 @@ export function formatLabReference(
     const title = record.title.trim().replace(/,+$/, '');
 
     const quoted = /[!?]$/.test(title)
-        ? `“${title}”,`
-        : `“${title},”`;
+        ? `"${title}”,`
+        : `"${title},”`;
 
     const details = [
         record.venue,
