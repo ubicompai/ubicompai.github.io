@@ -83,7 +83,7 @@ function formatExperiencePeriod(item: {
     current: boolean;
 }): string {
     if (!item.start_year || !item.start_month) {
-        return formatYearRange(item.start_year, item.end_year, item.current);
+        return formatYearRange(item.start_year, item.end_year, item.current) ?? "";
     }
 
     const start = `${monthNames[item.start_month - 1]} ${item.start_year}`;
