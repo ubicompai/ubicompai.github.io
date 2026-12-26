@@ -1,11 +1,19 @@
 import photos from "../data/photos.json";
 
+// Optional display-only controls for each individual photograph.
+export interface PhotoStyle {
+    position?: string;
+    zoom?: number;
+    aspect_ratio?: string;
+}
+
 export interface Photo {
     image: string;
     caption?: string | null;
     alt?: string | null;
     width?: number;
     height?: number;
+    photo_style?: PhotoStyle | null;
 }
 
 export interface PhotoEvent {

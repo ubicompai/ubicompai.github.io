@@ -1,8 +1,6 @@
 
 ---
-import type { News } from "../utils/news";
-
-import { formatDate } from "../utils/common";
+import { formatNewsDate, type News } from "../utils/news";
 
 
 interface Props {
@@ -25,7 +23,7 @@ const {
         class="news-date"
         datetime={news.date}
     >
-        {formatDate(news.date)}
+        {formatNewsDate(news.date)}
     </time>
 
 

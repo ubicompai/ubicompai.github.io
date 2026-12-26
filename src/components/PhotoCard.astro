@@ -1,5 +1,5 @@
 ---
-import { formatPhotoDate, type PhotoEvent } from "../utils/photos";
+import { formatPhotoDate, type Photo, type PhotoEvent } from "../utils/photos";
 
 interface Props {
     event: PhotoEvent;
@@ -7,6 +7,74 @@ interface Props {
 
 const { event } = Astro.props;
 const headingId = `photo-event-${event.id}`;
+
+// Only accept numeric percentages and valid positive aspect ratios.
+function parsePosition(value: unknown): [number, number] {
+    if (typeof value !== "string") return [50, 50];
+
+    const match = value.trim().match(/^(\d+(?:\.\d+)?)%\s+(\d+(?:\.\d+)?)%$/);
+    if (!match) return [50, 50];
+
+    const position: [number, number] = [Number(match[1]), Number(match[2])];
+    return position.every(n => Number.isFinite(n) && n >= 0 && n <= 100)
+        ? position
+        : [50, 50];
+}
+
+function positiveNumber(value: unknown): value is number {
+    return typeof value === "number" && Number.isFinite(value) && value > 0;
+}
+
+function parseAspectRatio(value: unknown): number | undefined {
+    if (typeof value !== "string") return undefined;
+
+    const match = value.trim().match(/^(\d+(?:\.\d+)?)\s*[/:]\s*(\d+(?:\.\d+)?)$/);
+    if (!match) return undefined;
+
+    const width = Number(match[1]);
+    const height = Number(match[2]);
+    if (!positiveNumber(width) || !positiveNumber(height)) return undefined;
+
+    const ratio = width / height;
+    return positiveNumber(ratio) ? ratio : undefined;
+}
+
+function getPhotoPresentation(photo: Photo) {
+    const controls = photo.photo_style;
+    if (!controls) return undefined;
+
+    const [x, y] = parsePosition(controls.position);
+    const zoom = positiveNumber(controls.zoom) && controls.zoom >= 0.1 && controls.zoom <= 10
+        ? controls.zoom
+        : 1;
+
+    const sourceRatio = positiveNumber(photo.width) && positiveNumber(photo.height)
+        ? photo.width / photo.height
+        : undefined;
+    const frameRatio = parseAspectRatio(controls.aspect_ratio) ?? sourceRatio;
+
+    const style: Record<string, string> = {
+        "--photo-x": `${x}%`,
+        "--photo-y": `${y}%`,
+        "--photo-position": `${x}% ${y}%`,
+        "--photo-zoom": String(zoom)
+    };
+
+    if (frameRatio) style["--photo-aspect-ratio"] = String(frameRatio);
+
+    // When original dimensions are available, calculate the actual image
+    // rectangle relative to the frame. Zooming out can reveal cropped edges
+    // instead of merely shrinking an already-cropped thumbnail.
+    const positioned = Boolean(sourceRatio && frameRatio);
+    if (sourceRatio && frameRatio) {
+        style["--photo-display-width"] =
+            `${100 * Math.max(1, sourceRatio / frameRatio) * zoom}%`;
+        style["--photo-display-height"] =
+            `${100 * Math.max(1, frameRatio / sourceRatio) * zoom}%`;
+    }
+
+    return { style, framed: Boolean(frameRatio), positioned };
+}
 ---
 
 <article class="photo-card" aria-labelledby={headingId}>
@@ -18,28 +86,37 @@ const headingId = `photo-event-${event.id}`;
         </p>
     </header>
 
-    <div class:list={["photo-grid", { "photo-grid-single": event.photos.length === 1 }]}>
-        {event.photos.map((photo, index) => (
-            <figure class="photo-item">
-                <a
-                    class="photo-link"
-                    href={photo.image}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`View full-size photograph: ${event.title}${event.photos.length > 1 ? ` (${index + 1})` : ""}`}
-                >
-                    <img
-                        src={photo.image}
-                        alt={photo.alt ?? event.title}
-                        width={photo.width}
-                        height={photo.height}
-                        loading="lazy"
-                        decoding="async"
-                    />
-                </a>
-                {photo.caption && <figcaption>{photo.caption}</figcaption>}
-            </figure>
-        ))}
+    <div class="photo-grid">
+        {event.photos.map((photo, index) => {
+            const presentation = getPhotoPresentation(photo);
+
+            return (
+                <figure class="photo-item">
+                    <a
+                        class:list={["photo-link", {
+                            "photo-link--styled": Boolean(presentation),
+                            "photo-link--framed": presentation?.framed,
+                            "photo-link--positioned": presentation?.positioned
+                        }]}
+                        style={presentation?.style}
+                        href={photo.image}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`View full-size photograph: ${event.title}${event.photos.length > 1 ? ` (${index + 1})` : ""}`}
+                    >
+                        <img
+                            src={photo.image}
+                            alt={photo.alt ?? event.title}
+                            width={photo.width}
+                            height={photo.height}
+                            loading="lazy"
+                            decoding="async"
+                        />
+                    </a>
+                    {photo.caption && <figcaption>{photo.caption}</figcaption>}
+                </figure>
+            );
+        })}
     </div>
 </article>
 
@@ -73,17 +150,15 @@ const headingId = `photo-event-${event.id}`;
         color: var(--color-text-muted, #56616d);
     }
     .photo-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        align-items: start;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: flex-start;
         gap: var(--space-4, 1rem);
     }
-    .photo-grid-single {
-        grid-template-columns: minmax(0, 1fr);
-        max-width: 768px;
-        margin-inline: auto;
-    }
+    /* All photos use one shared width, regardless of the event photo count. */
     .photo-item {
+        flex: 0 0 calc((100% - var(--space-4, 1rem)) / 2);
         min-width: 0;
         margin: 0;
     }
@@ -105,6 +180,37 @@ const headingId = `photo-event-${event.id}`;
         /* Preserve the whole original photograph, including people at the edges. */
         object-fit: contain;
     }
+    /* The original image remains unchanged and accessible through the link. */
+    .photo-link--styled {
+        background: var(--color-surface, #f8fafc);
+    }
+    .photo-link--styled img {
+        object-position: var(--photo-position);
+        transform-origin: var(--photo-position);
+        transform: scale(var(--photo-zoom));
+    }
+    .photo-link--framed {
+        position: relative;
+        aspect-ratio: var(--photo-aspect-ratio);
+    }
+    .photo-link--framed img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .photo-link--positioned img {
+        inset: auto;
+        left: var(--photo-x);
+        top: var(--photo-y);
+        width: var(--photo-display-width);
+        height: var(--photo-display-height);
+        max-width: none;
+        max-height: none;
+        object-fit: contain;
+        transform: translate(calc(-1 * var(--photo-x)), calc(-1 * var(--photo-y)));
+    }
     figcaption {
         margin: .65rem 0 0;
         color: var(--color-text-muted, #56616d);
@@ -114,6 +220,6 @@ const headingId = `photo-event-${event.id}`;
     }
     @media (max-width: 640px) {
         .photo-card { padding: var(--space-4, 1rem); }
-        .photo-grid { grid-template-columns: minmax(0, 1fr); }
+        .photo-item { flex-basis: 100%; }
     }
 </style>

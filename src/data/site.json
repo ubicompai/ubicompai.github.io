@@ -70,8 +70,8 @@
         "banner": null,
         "banner_alt": "UbiComp laboratory",
         "introduction": [
-            "Welcome to the UbiCompAI Lab at Soonchunhyang University. Our research focuses on visual perception, autonomous robotic systems, and practical artificial intelligence technologies.",
-            "We explore intelligent systems that perceive, understand, and interact with the physical world."
+            "UbiComp Lab at Soonchunhyang University (SCHU) conducts research on intelligent systems that perceive, understand, and interact with the physical world. Building on our foundations in ubiquitous computing and the Internet of Things (IoT), our research spans computer vision, robotics, and AI applications.",
+            "We investigate reliable multimodal visual perception, 3D scene understanding, embodied AI, autonomous robotic systems, and efficient on-device intelligence. We also develop intelligent sensing and practical AI solutions for environmental monitoring, healthcare, and human-centered computing. Our research bridges fundamental AI methods and real-world system development, from sensing and data acquisition to intelligent perception, decision-making, and deployment."
         ],
         "recent_news_count": 10,
         "featured_publications_count": 3,

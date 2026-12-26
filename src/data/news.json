@@ -1,68 +1,1220 @@
 [
     {
-        "id": "news-2026-003",
-        "date": "2026-12-20",
-        "category": "announcement",
-        "title": "New Laboratory Website Under Development",
-        "summary": "We are developing a new data-driven research laboratory website.",
-        "member_ids": [],
-        "publication_ids": [],
+        "id": "news-2026-12-neurips-intervene3d",
+        "date": "2026-12",
+        "category": "publication",
+        "title": "Intervene3D at NeurIPS 2026",
+        "summary": "Constantino Msigwa, Denis Bernard, and Jaeseok Yun presented their work on intervention-based refinement for reliable multimodal 3D object detection at NeurIPS 2026 in Sydney, Australia.",
+        "member_ids": [
+            "jy",
+            "denis-bernard",
+            "constantino-msigwa"
+        ],
+        "publication_ids": [
+            "MsigwaC-neurips26"
+        ],
         "project_ids": [],
         "award_ids": [],
         "album_ids": [],
         "organization_ids": [],
         "image": null,
-        "url": null
+        "url": "/publications/#year-2026"
     },
     {
-        "id": "news-2026-002",
-        "date": "2026-12-10",
+        "id": "news-2026-11-tangram-explorers",
+        "date": "2026-11",
         "category": "award",
-        "title": "Laboratory Members Receive a Best Paper Award",
-        "summary": null,
+        "title": "Tangram Explorers receive a national capstone award",
+        "summary": "Yejin Kwon, Yejin Sim, Jeonga Lee, and Hyeonji Jeong received the Top Excellence Award (Minister of Trade, Industry and Resources Award) for an interactive tangram system based on computer vision and projection mapping.",
         "member_ids": [],
         "publication_ids": [],
         "project_ids": [],
         "award_ids": [
-            "award-2026-001"
+            "creative-capstone-design-2026-top-excellence-award"
         ],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": "/awards/#creative-capstone-design-2026-top-excellence-award"
+    },
+    {
+        "id": "news-2026-10-capstone-ai-hackathon",
+        "date": "2026-10",
+        "category": "award",
+        "title": "Awards at the Capstone Design and AI Hackathon",
+        "summary": "Hyungeun Kim, Seoyoung Heo, and Jimin Kim and their respective joint teams earned the Grand Prize, Excellence Award, and Special Award at the 2026 Capstone Design and AI Hackathon.",
+        "member_ids": [
+            "jimin-kim",
+            "hyungeun-kim",
+            "seoyoung-heo"
+        ],
+        "publication_ids": [],
+        "project_ids": [],
+        "award_ids": [
+            "capstone-ai-hackathon-2026-grand-prize",
+            "capstone-ai-hackathon-2026-excellence-award",
+            "capstone-ai-hackathon-2026-special-award"
+        ],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": "/awards/#capstone-ai-hackathon-2026"
+    },
+    {
+        "id": "news-2026-08-kcc-undergraduate",
+        "date": "2026-08",
+        "category": "award",
+        "title": "Outstanding Paper Award at KCC 2026",
+        "summary": "Yeonji Kim received an Outstanding Paper Award in the undergraduate division for research on the trade-off between point cloud compression efficiency and recognition performance.",
+        "member_ids": [
+            "yeonji-kim"
+        ],
+        "publication_ids": [
+            "KimY-kcc26"
+        ],
+        "project_ids": [],
+        "award_ids": [
+            "kcc-2026-excellence-award"
+        ],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": "/awards/#kcc-2026-excellence-award"
+    },
+    {
+        "id": "news-2026-06-ksmi-spring",
+        "date": "2026-06",
+        "category": "talk",
+        "title": "Talk at the Korean Society of Medical Informatics",
+        "summary": "Jaeseok Yun gave a talk on collecting and analyzing daily lifelog data with smartphones and smartwatches at the society's 2026 spring conference.",
+        "member_ids": [
+            "jy"
+        ],
+        "publication_ids": [],
+        "project_ids": [],
+        "award_ids": [],
         "album_ids": [],
         "organization_ids": [],
         "image": null,
         "url": null
     },
     {
-        "id": "news-2026-001",
-        "date": "2026-11-15",
-        "category": "photo",
-        "title": "New Laboratory Photo Album",
-        "summary": null,
+        "id": "news-2026-06-kcc-posters",
+        "date": "2026-06",
+        "category": "publication",
+        "title": "Six undergraduate papers accepted at KCC 2026",
+        "summary": "Papers by Jimin Kim, Jeongwon Choi, Yeonji Kim, Narae Baek, Jaeyeon Seo, and Seoyoung Oh were accepted for poster presentations.",
+        "member_ids": [
+            "jimin-kim",
+            "jeongwon-choi",
+            "yeonji-kim",
+            "narae-baek",
+            "jaeyeon-seo",
+            "seoyoung-oh"
+        ],
+        "publication_ids": [
+            "KimJ-kcc26",
+            "ChoiJ-kcc26",
+            "KimY-kcc26",
+            "BaekN-kcc26",
+            "SeoJ-kcc26",
+            "OhS-kcc26"
+        ],
+        "project_ids": [],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": "/publications/#year-2026"
+    },
+    {
+        "id": "news-2026-05-msit",
+        "date": "2026-05",
+        "category": "project",
+        "title": "New research project on on-device AI for disaster safety",
+        "summary": "The lab began an MSIT-funded research project integrating on-device AI, 940 MHz LPWA, and private 5G networks for disaster and safety applications.",
         "member_ids": [],
+        "publication_ids": [],
+        "project_ids": [
+            "on-device-ai-disaster-safety"
+        ],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": "/projects/"
+    },
+    {
+        "id": "news-2026-03-undergraduates",
+        "date": "2026-03",
+        "category": "member",
+        "title": "New undergraduate members",
+        "summary": "Welcome to Seoyoung Heo, Edenia Siahaan, and Kihun Yun!",
+        "member_ids": [
+            "seoyoung-heo",
+            "edenia-siahaan",
+            "kihun-yun"
+        ],
         "publication_ids": [],
         "project_ids": [],
         "award_ids": [],
-        "album_ids": [
-            "album-2026-001"
-        ],
+        "album_ids": [],
         "organization_ids": [],
         "image": null,
-        "url": null
+        "url": "/members/undergraduate/"
     },
     {
-        "id": "news-2025-001",
-        "date": "2025-12-15",
-        "category": "event",
-        "title": "Example Year-End Laboratory Meeting",
-        "summary": "Laboratory members gathered for a year-end meeting.",
+        "id": "news-2026-03-graduates",
+        "date": "2026-03",
+        "category": "member",
+        "title": "New graduate members",
+        "summary": "Welcome to Hyodong Hwang, Yeongyun Woo, Peter Mkomange, and John Adam!",
+        "member_ids": [
+            "yeongyun-woo",
+            "hyodong-hwang",
+            "peter-mkomange",
+            "john-adam"
+        ],
+        "publication_ids": [],
+        "project_ids": [],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": "/members/graduate/"
+    },
+    {
+        "id": "news-2026-01-ksc-2025",
+        "date": "2026-01",
+        "category": "award",
+        "title": "Outstanding Paper Award at KSC 2025",
+        "summary": "Hyodong Hwang received an Outstanding Paper Award in the undergraduate division for research on data selection strategies for deep learning on low-cost distributed AIoT clusters.",
+        "member_ids": [
+            "hyodong-hwang"
+        ],
+        "publication_ids": [
+            "HwangH-ksc25"
+        ],
+        "project_ids": [],
+        "award_ids": [
+            "ksc-2025-excellence-award"
+        ],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": "/awards/#ksc-2025-excellence-award"
+    },
+    {
+        "id": "news-2025-12-ksc-poster",
+        "date": "2025-12",
+        "category": "publication",
+        "title": "Undergraduate paper accepted at KSC 2025",
+        "summary": "Hyodong Hwang's paper was accepted for a poster presentation at the Korea Software Congress.",
+        "member_ids": [
+            "hyodong-hwang"
+        ],
+        "publication_ids": [
+            "HwangH-ksc25"
+        ],
+        "project_ids": [],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": "/publications/#year-2025"
+    },
+    {
+        "id": "news-2025-11-iotj-calibration",
+        "date": "2025-11",
+        "category": "publication",
+        "title": "Paper accepted in IEEE Internet of Things Journal",
+        "summary": "A study on real-time sensing and calibration of low-cost particulate matter sensors by Godwin Msigwa, Minji An, and Ester Ntambala was accepted for publication.",
+        "member_ids": [
+            "godwin-msigwa",
+            "ester-ntambala",
+            "minji-an"
+        ],
+        "publication_ids": [
+            "MsigwaG-ieeeiotj26"
+        ],
+        "project_ids": [],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": "/publications/#year-2026"
+    },
+    {
+        "id": "news-2025-10-kbs-mri",
+        "date": "2025-10",
+        "category": "publication",
+        "title": "Paper accepted in Knowledge-Based Systems",
+        "summary": "Research by Denis Bernard and Constantino Msigwa on MRI feature extraction for brain tumor classification was accepted for publication.",
+        "member_ids": [
+            "denis-bernard",
+            "constantino-msigwa"
+        ],
+        "publication_ids": [
+            "BernardD-kbs25"
+        ],
+        "project_ids": [],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": "/publications/#year-2025"
+    },
+    {
+        "id": "news-2025-09-nrf",
+        "date": "2025-09",
+        "category": "project",
+        "title": "New research project on LiDAR-based vehicle classification",
+        "summary": "The lab began an MSIT-funded, NRF-managed research project on partial LiDAR point clouds for vehicle model classification.",
         "member_ids": [],
+        "publication_ids": [],
+        "project_ids": [
+            "smartpole-lidar-vehicle-classification"
+        ],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [
+            "nrf"
+        ],
+        "image": null,
+        "url": "/projects/"
+    },
+    {
+        "id": "news-2025-09-undergraduates",
+        "date": "2025-09",
+        "category": "member",
+        "title": "New undergraduate members",
+        "summary": "Welcome to Yeonji Kim, Narae Baek, Jaeyeon Seo, Sunnatulloh Mamurov, and Seoyoung Oh!",
+        "member_ids": [
+            "yeonji-kim",
+            "narae-baek",
+            "jaeyeon-seo",
+            "seoyoung-oh",
+            "sunnatulloh-mamurov"
+        ],
+        "publication_ids": [],
+        "project_ids": [],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": "/members/undergraduate/"
+    },
+    {
+        "id": "news-2025-08-minji-an",
+        "date": "2025-08",
+        "category": "graduation",
+        "title": "Minji An completes her master's degree",
+        "summary": "Congratulations to Minji An on completing her master's degree at Soonchunhyang University.",
+        "member_ids": [
+            "minji-an"
+        ],
         "publication_ids": [],
         "project_ids": [],
         "award_ids": [],
         "album_ids": [],
         "organization_ids": [
-            "sch"
+            "schu"
         ],
         "image": null,
+        "url": "/members/alumni/"
+    },
+    {
+        "id": "news-2025-07-iotj-virtual-sensors",
+        "date": "2025-07",
+        "category": "publication",
+        "title": "Paper accepted in IEEE Internet of Things Journal",
+        "summary": "Research by Minji An and Godwin Msigwa on AIoT-based virtual sensors for particulate matter estimation was accepted for publication.",
+        "member_ids": [
+            "godwin-msigwa",
+            "minji-an"
+        ],
+        "publication_ids": [
+            "AnM-ieeeiotj25"
+        ],
+        "project_ids": [],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": "/publications/#year-2025"
+    },
+    {
+        "id": "news-2025-06-kcc-posters",
+        "date": "2025-06",
+        "category": "publication",
+        "title": "Three undergraduate papers accepted at KCC 2025",
+        "summary": "Papers by Woojin Lim, Junhyun Seok, and Yeongyun Woo were accepted for poster presentations.",
+        "member_ids": [
+            "yeongyun-woo",
+            "junhyun-seok",
+            "woojin-lim"
+        ],
+        "publication_ids": [
+            "LimW-kcc25",
+            "SeokJ-kcc25",
+            "WooY-kcc25"
+        ],
+        "project_ids": [],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": "/publications/#year-2025"
+    },
+    {
+        "id": "news-2025-05-bio-korea",
+        "date": "2025-05",
+        "category": "talk",
+        "title": "Talk at BIO KOREA 2025",
+        "summary": "Jaeseok Yun spoke about lifelog data analysis using everyday digital devices and AI applications.",
+        "member_ids": [
+            "jy"
+        ],
+        "publication_ids": [],
+        "project_ids": [],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
         "url": null
+    },
+    {
+        "id": "news-2025-04-msit",
+        "date": "2025-04",
+        "category": "project",
+        "title": "New research project on cooperative on-device AI",
+        "summary": "The lab began an MSIT-funded research project on cooperative perception, decision-making, and response across intelligent objects.",
+        "member_ids": [],
+        "publication_ids": [],
+        "project_ids": [
+            "cooperative-on-device-ai"
+        ],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": "/projects/"
+    },
+    {
+        "id": "news-2025-03-bk21",
+        "date": "2025-03",
+        "category": "project",
+        "title": "Participation in Brain Korea 21",
+        "summary": "The lab joined the NRF-supported BK21 Educational Research Group for AIoT-Energy Convergence Technology.",
+        "member_ids": [],
+        "publication_ids": [],
+        "project_ids": [
+            "aiot-energy-convergence-bk21"
+        ],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [
+            "nrf"
+        ],
+        "image": null,
+        "url": "/projects/"
+    },
+    {
+        "id": "news-2025-03-undergraduates",
+        "date": "2025-03",
+        "category": "member",
+        "title": "New undergraduate members",
+        "summary": "Welcome to Jimin Kim, Jeongwon Choi, and Hyodong Hwang!",
+        "member_ids": [
+            "hyodong-hwang",
+            "jimin-kim",
+            "jeongwon-choi"
+        ],
+        "publication_ids": [],
+        "project_ids": [],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": "/members/undergraduate/"
+    },
+    {
+        "id": "news-2024-10-iot-ecg",
+        "date": "2024-10",
+        "category": "publication",
+        "title": "Paper accepted in Internet of Things",
+        "summary": "Research by Constantino Msigwa and Denis Bernard on ECG classification for wearable healthcare was accepted for publication.",
+        "member_ids": [
+            "denis-bernard",
+            "constantino-msigwa"
+        ],
+        "publication_ids": [
+            "MsigwaC-iot24"
+        ],
+        "project_ids": [],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": "/publications/#year-2024"
+    },
+    {
+        "id": "news-2024-09-undergraduate",
+        "date": "2024-09",
+        "category": "member",
+        "title": "New undergraduate member",
+        "summary": "Welcome to Yeongyun Woo!",
+        "member_ids": [
+            "yeongyun-woo"
+        ],
+        "publication_ids": [],
+        "project_ids": [],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": "/members/undergraduate/"
+    },
+    {
+        "id": "news-2024-08-masters",
+        "date": "2024-08",
+        "category": "graduation",
+        "title": "Graduate degree completions",
+        "summary": "Congratulations to Geonwoo Ji and Ester Ntambala on completing their master's degrees.",
+        "member_ids": [
+            "geonwoo-ji",
+            "ester-ntambala"
+        ],
+        "publication_ids": [],
+        "project_ids": [],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [
+            "schu"
+        ],
+        "image": null,
+        "url": "/members/alumni/"
+    },
+    {
+        "id": "news-2024-07-kcc-undergraduate",
+        "date": "2024-07",
+        "category": "award",
+        "title": "Best Paper Award at KCC 2024",
+        "summary": "Ilhan Yu received the Best Paper Award in the undergraduate division for work on low-cost data analysis scenarios in IoT environments.",
+        "member_ids": [
+            "ilhan-yu"
+        ],
+        "publication_ids": [
+            "YuI-kcc24"
+        ],
+        "project_ids": [],
+        "award_ids": [
+            "kcc-2024-top-excellence-award"
+        ],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": "/awards/#kcc-2024-top-excellence-award"
+    },
+    {
+        "id": "news-2024-05-kcc-posters",
+        "date": "2024-05",
+        "category": "publication",
+        "title": "Three undergraduate papers accepted at KCC 2024",
+        "summary": "Papers by Ilhan Yu, Sion Jeon, and Hyunjin Choi were accepted for poster presentations.",
+        "member_ids": [
+            "sion-jeon",
+            "ilhan-yu",
+            "hyunjin-choi"
+        ],
+        "publication_ids": [
+            "YuI-kcc24",
+            "JeonS-kcc24",
+            "ChoiH-kcc24"
+        ],
+        "project_ids": [],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": "/publications/#year-2024"
+    },
+    {
+        "id": "news-2024-05-ksh-ppg",
+        "date": "2024-05",
+        "category": "talk",
+        "title": "Talk at the Korean Society of Hypertension",
+        "summary": "Jaeseok Yun spoke about non-invasive blood pressure estimation using PPG in patient monitors at the society's 60th spring conference.",
+        "member_ids": [
+            "jy"
+        ],
+        "publication_ids": [],
+        "project_ids": [],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": null
+    },
+    {
+        "id": "news-2024-05-eaai-af",
+        "date": "2024-05",
+        "category": "publication",
+        "title": "Paper accepted in Engineering Applications of Artificial Intelligence",
+        "summary": "Research by Godwin Msigwa and Ester Ntambala on atrial fibrillation classification from ECG signals was accepted for publication.",
+        "member_ids": [
+            "godwin-msigwa",
+            "ester-ntambala"
+        ],
+        "publication_ids": [
+            "MsigwaG-eaai24"
+        ],
+        "project_ids": [],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": "/publications/#year-2024"
+    },
+    {
+        "id": "news-2024-05-iotj-healthcare",
+        "date": "2024-05",
+        "category": "publication",
+        "title": "Paper accepted in IEEE Internet of Things Journal",
+        "summary": "A paper by Geonwoo Ji, Constantino Msigwa, and Denis Bernard on smart healthcare data collection and standardization was accepted for publication.",
+        "member_ids": [
+            "denis-bernard",
+            "constantino-msigwa",
+            "geonwoo-ji"
+        ],
+        "publication_ids": [
+            "JiG-ieeeiotj24"
+        ],
+        "project_ids": [],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": "/publications/#year-2024"
+    },
+    {
+        "id": "news-2024-03-kiise-computing",
+        "date": "2024-03",
+        "category": "publication",
+        "title": "Paper accepted in KIISE Transactions on Computing Practices",
+        "summary": "Chaewon Song's paper was accepted for publication.",
+        "member_ids": [
+            "chaewon-song"
+        ],
+        "publication_ids": [
+            "SongC-ktcp24"
+        ],
+        "project_ids": [],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": "/publications/#year-2024"
+    },
+    {
+        "id": "news-2024-03-undergraduates",
+        "date": "2024-03",
+        "category": "member",
+        "title": "New undergraduate members",
+        "summary": "Welcome to Hyunjin Choi, Junhyun Seok, and Junseon Yeom!",
+        "member_ids": [
+            "junhyun-seok",
+            "hyunjin-choi",
+            "junseon-yeom"
+        ],
+        "publication_ids": [],
+        "project_ids": [],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": "/members/undergraduate/"
+    },
+    {
+        "id": "news-2023-11-ibec",
+        "date": "2023-11",
+        "category": "talk",
+        "title": "Talk at IBEC 2023",
+        "summary": "Jaeseok Yun spoke about everyday health-data collection using wearable and mobile devices at the International Biomedical Engineering Conference.",
+        "member_ids": [
+            "jy"
+        ],
+        "publication_ids": [],
+        "project_ids": [],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": null
+    },
+    {
+        "id": "news-2023-08-constantino-msigwa",
+        "date": "2023-08",
+        "category": "graduation",
+        "title": "Constantino Msigwa completes his master's degree",
+        "summary": "Constantino Msigwa completed his master's degree and began doctoral studies at Soonchunhyang University.",
+        "member_ids": [
+            "constantino-msigwa"
+        ],
+        "publication_ids": [],
+        "project_ids": [],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [
+            "schu"
+        ],
+        "image": null,
+        "url": "/members/alumni/"
+    },
+    {
+        "id": "news-2023-05-kcc-presentations",
+        "date": "2023-05",
+        "category": "publication",
+        "title": "Two papers accepted at KCC 2023",
+        "summary": "A paper by Minji An, Chanyeong Park, and Hyeonjung Noh was accepted for an oral presentation; a paper by Sion Jeon, Kyeongho Jang, and Geonwoo Ji was accepted for a poster.",
+        "member_ids": [
+            "geonwoo-ji",
+            "minji-an",
+            "kyeongho-jang",
+            "sion-jeon",
+            "chanyeong-park",
+            "hyeonjung-noh"
+        ],
+        "publication_ids": [
+            "AnM-kcc23",
+            "JeonS-kcc23"
+        ],
+        "project_ids": [],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": "/publications/#year-2023"
+    },
+    {
+        "id": "news-2023-03-jeongwon-cha",
+        "date": "2023-03",
+        "category": "member",
+        "title": "New undergraduate member",
+        "summary": "Welcome to Jeongwon Cha!",
+        "member_ids": [
+            "jeongwon-cha"
+        ],
+        "publication_ids": [],
+        "project_ids": [],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": "/members/undergraduate/"
+    },
+    {
+        "id": "news-2023-03-keti-internships",
+        "date": "2023-03",
+        "category": "career",
+        "title": "Research internships at KETI",
+        "summary": "Seongchan Lee and Chaewon Song began research assistant internships at the Korea Electronics Technology Institute.",
+        "member_ids": [
+            "seongchan-lee",
+            "chaewon-song"
+        ],
+        "publication_ids": [],
+        "project_ids": [],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": null
+    },
+    {
+        "id": "news-2023-02-bachelors",
+        "date": "2023-02",
+        "category": "graduation",
+        "title": "Undergraduate degree completions",
+        "summary": "Congratulations to Seongchan Lee, Changwon Lee, and Chaewon Song on earning their bachelor's degrees.",
+        "member_ids": [
+            "seongchan-lee",
+            "changwon-lee",
+            "chaewon-song"
+        ],
+        "publication_ids": [],
+        "project_ids": [],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [
+            "schu"
+        ],
+        "image": null,
+        "url": "/members/alumni/"
+    },
+    {
+        "id": "news-2023-02-denis-bernard",
+        "date": "2023-02",
+        "category": "graduation",
+        "title": "Denis Bernard completes his master's degree",
+        "summary": "Denis Bernard completed his master's degree and began doctoral studies at Soonchunhyang University.",
+        "member_ids": [
+            "denis-bernard"
+        ],
+        "publication_ids": [],
+        "project_ids": [],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [
+            "schu"
+        ],
+        "image": null,
+        "url": "/members/graduate/"
+    },
+    {
+        "id": "news-2022-12-sw-festival",
+        "date": "2022-12",
+        "category": "award",
+        "title": "Special Award at the 2022 SW Talent Festival",
+        "summary": "Chaewon Song, Seungah Oh, and Changwon Lee received the Special Award (KIISE President Award) at the student software developer festival.",
+        "member_ids": [
+            "changwon-lee",
+            "chaewon-song",
+            "seungah-oh"
+        ],
+        "publication_ids": [],
+        "project_ids": [],
+        "award_ids": [
+            "sw-talent-festival-2022-special-award"
+        ],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": "/awards/#sw-talent-festival-2022-special-award"
+    },
+    {
+        "id": "news-2022-12-bigcomp",
+        "date": "2022-12",
+        "category": "publication",
+        "title": "Paper accepted at IEEE BigComp 2023",
+        "summary": "A paper by Geonwoo Ji, Constantino Msigwa, and Denis Bernard was accepted for a poster presentation.",
+        "member_ids": [
+            "denis-bernard",
+            "constantino-msigwa",
+            "geonwoo-ji"
+        ],
+        "publication_ids": [
+            "JiG-bigcomp23"
+        ],
+        "project_ids": [],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": "/publications/#year-2023"
+    },
+    {
+        "id": "news-2022-11-iotj-ppg",
+        "date": "2022-11",
+        "category": "publication",
+        "title": "Paper accepted in IEEE Internet of Things Journal",
+        "summary": "Research by Denis Bernard and Constantino Msigwa on PPG-based blood pressure estimation for medical edge devices was accepted for publication.",
+        "member_ids": [
+            "denis-bernard",
+            "constantino-msigwa"
+        ],
+        "publication_ids": [
+            "BernardD-ieeeiotj23"
+        ],
+        "project_ids": [],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": "/publications/#year-2023"
+    },
+    {
+        "id": "news-2022-11-kics",
+        "date": "2022-11",
+        "category": "talk",
+        "title": "Short-course lecture at KICS",
+        "summary": "Jaeseok Yun lectured on IoT-based medical edge devices in a KICS short course on emerging IoT standards and sensor technologies.",
+        "member_ids": [
+            "jy"
+        ],
+        "publication_ids": [],
+        "project_ids": [],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": null
+    },
+    {
+        "id": "news-2022-10-eaai",
+        "date": "2022-10",
+        "category": "publication",
+        "title": "Paper accepted in Engineering Applications of Artificial Intelligence",
+        "summary": "A lab paper was accepted for publication in the journal.",
+        "member_ids": [],
+        "publication_ids": [],
+        "project_ids": [],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": "/publications/"
+    },
+    {
+        "id": "news-2022-09-graduates",
+        "date": "2022-09",
+        "category": "member",
+        "title": "New graduate members",
+        "summary": "Welcome to Godwin Msigwa and Ester Ntambala!",
+        "member_ids": [
+            "godwin-msigwa",
+            "ester-ntambala"
+        ],
+        "publication_ids": [],
+        "project_ids": [],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": "/members/graduate/"
+    },
+    {
+        "id": "news-2022-08-piuda",
+        "date": "2022-08",
+        "category": "award",
+        "title": "Top Excellence Award at the Piuda Project",
+        "summary": "Chaewon Song, Seonju Park, Seungah Oh, and Hyeree Lee received the Top Excellence Award (NIPA President Award) at the Piuda Project software development competition.",
+        "member_ids": [
+            "chaewon-song",
+            "seungah-oh"
+        ],
+        "publication_ids": [],
+        "project_ids": [],
+        "award_ids": [
+            "piuda-project-2022-top-excellence-award"
+        ],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": "/awards/#piuda-project-2022-top-excellence-award"
+    },
+    {
+        "id": "news-2022-06-undergraduates",
+        "date": "2022-06",
+        "category": "member",
+        "title": "New undergraduate members",
+        "summary": "Welcome to Chanyeong Park, Ilhan Yu, Kyeongho Jang, and Sion Jeon!",
+        "member_ids": [
+            "kyeongho-jang",
+            "sion-jeon",
+            "chanyeong-park",
+            "ilhan-yu"
+        ],
+        "publication_ids": [],
+        "project_ids": [],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": "/members/undergraduate/"
+    },
+    {
+        "id": "news-2022-05-ksci",
+        "date": "2022-05",
+        "category": "publication",
+        "title": "Paper published in the Journal of the Korea Society of Computer and Information",
+        "summary": "A paper by Geonwoo Ji and Changwon Lee was published.",
+        "member_ids": [
+            "geonwoo-ji",
+            "changwon-lee"
+        ],
+        "publication_ids": [
+            "JiG-jksci22"
+        ],
+        "project_ids": [],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": "/publications/#year-2022"
+    },
+    {
+        "id": "news-2022-05-ksh-healthcare",
+        "date": "2022-05",
+        "category": "talk",
+        "title": "Talk at the Korean Society of Hypertension",
+        "summary": "Jaeseok Yun spoke about digital healthcare using wearable and mobile devices at the society's 56th spring conference.",
+        "member_ids": [
+            "jy"
+        ],
+        "publication_ids": [],
+        "project_ids": [],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": null
+    },
+    {
+        "id": "news-2022-05-motie",
+        "date": "2022-05",
+        "category": "project",
+        "title": "New research project on connected intelligent sensors",
+        "summary": "The lab announced a project supported by the Ministry of Trade, Industry and Energy on a connected intelligent sensor platform.",
+        "member_ids": [],
+        "publication_ids": [],
+        "project_ids": [
+            "connected-intelligent-sensor-platform"
+        ],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": "/projects/"
+    },
+    {
+        "id": "news-2022-04-msit",
+        "date": "2022-04",
+        "category": "project",
+        "title": "New research project on cooperative scene perception",
+        "summary": "The lab began an MSIT-funded project on cooperative scene perception for autonomous IoT devices.",
+        "member_ids": [],
+        "publication_ids": [],
+        "project_ids": [
+            "cooperative-scene-perception"
+        ],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": "/projects/"
+    },
+    {
+        "id": "news-2022-04-iemek",
+        "date": "2022-04",
+        "category": "publication",
+        "title": "Paper published in IEMEK Journal of Embedded Systems and Applications",
+        "summary": "A paper by Seongchan Lee and colleagues was published.",
+        "member_ids": [
+            "seongchan-lee"
+        ],
+        "publication_ids": [
+            "LeeS-iemek22"
+        ],
+        "project_ids": [],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": "/publications/#year-2022"
+    },
+    {
+        "id": "news-2022-03-knih",
+        "date": "2022-03",
+        "category": "project",
+        "title": "New research project on healthcare wearables",
+        "summary": "The lab began a project supported by the Korea National Institute of Health on comparative analysis of healthcare wearable devices.",
+        "member_ids": [],
+        "publication_ids": [],
+        "project_ids": [
+            "healthcare-wearable-comparison"
+        ],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": "/projects/"
+    },
+    {
+        "id": "news-2022-03-sensors-mask",
+        "date": "2022-03",
+        "category": "publication",
+        "title": "Paper published in Sensors",
+        "summary": "Research by Constantino Msigwa, Seungwoo Baek, and colleagues on wearable sensing for mask-wearing detection was published.",
+        "member_ids": [
+            "constantino-msigwa",
+            "seungwoo-baek"
+        ],
+        "publication_ids": [
+            "MsigwaC-sensors22"
+        ],
+        "project_ids": [],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": "/publications/#year-2022"
+    },
+    {
+        "id": "news-2022-01-undergraduates",
+        "date": "2022-01",
+        "category": "member",
+        "title": "New undergraduate members",
+        "summary": "Welcome to Minji An, Hyeonjung Noh, Sunjin Na, and Woojin Lim!",
+        "member_ids": [
+            "minji-an",
+            "hyeonjung-noh",
+            "woojin-lim",
+            "sunjin-na"
+        ],
+        "publication_ids": [],
+        "project_ids": [],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": "/members/undergraduate/"
+    },
+    {
+        "id": "news-2021-12-eunsol-gist",
+        "date": "2021-12",
+        "category": "career",
+        "title": "Eunsol An admitted to GIST graduate school",
+        "summary": "Congratulations to former member Eunsol An on admission to graduate studies at Gwangju Institute of Science and Technology.",
+        "member_ids": [
+            "eunsol-an"
+        ],
+        "publication_ids": [],
+        "project_ids": [],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": null
+    },
+    {
+        "id": "news-2021-11-kiise-computing",
+        "date": "2021-11",
+        "category": "publication",
+        "title": "Paper published in KIISE Transactions on Computing Practices",
+        "summary": "A paper by Eunsol An and colleagues was published.",
+        "member_ids": [
+            "eunsol-an"
+        ],
+        "publication_ids": [
+            "AnE-ktcp21"
+        ],
+        "project_ids": [],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": "/publications/#year-2021"
+    },
+    {
+        "id": "news-2021-10-isu-unist",
+        "date": "2021-10",
+        "category": "career",
+        "title": "Isu Jeong admitted to UNIST graduate school",
+        "summary": "Former member Isu Jeong was admitted to Ulsan National Institute of Science and Technology and began a research internship at KETI.",
+        "member_ids": [
+            "isu-jeong"
+        ],
+        "publication_ids": [],
+        "project_ids": [],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": null
+    },
+    {
+        "id": "news-2021-08-eunsol-an",
+        "date": "2021-08",
+        "category": "graduation",
+        "title": "Eunsol An completes her bachelor's degree",
+        "summary": "Eunsol An completed her bachelor's degree and began a research internship at Gwangju Institute of Science and Technology.",
+        "member_ids": [
+            "eunsol-an"
+        ],
+        "publication_ids": [],
+        "project_ids": [],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [
+            "schu"
+        ],
+        "image": null,
+        "url": "/members/alumni/"
+    },
+    {
+        "id": "news-2021-05-iotj-pm",
+        "date": "2021-05",
+        "category": "publication",
+        "title": "Paper published in IEEE Internet of Things Journal",
+        "summary": "A lab paper on IoT-enabled particulate matter monitoring and forecasting was published.",
+        "member_ids": [],
+        "publication_ids": [
+            "YunJ-ieeeiotj21"
+        ],
+        "project_ids": [],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": "/publications/#year-2021"
+    },
+    {
+        "id": "news-2021-03-undergraduates",
+        "date": "2021-03",
+        "category": "member",
+        "title": "New undergraduate members",
+        "summary": "Welcome to Changwon Lee, Yeonju Kim, Seungah Oh, and Chaewon Song!",
+        "member_ids": [
+            "changwon-lee",
+            "chaewon-song",
+            "seungah-oh",
+            "yeonju-kim"
+        ],
+        "publication_ids": [],
+        "project_ids": [],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": "/members/undergraduate/"
+    },
+    {
+        "id": "news-2021-03-graduates",
+        "date": "2021-03",
+        "category": "member",
+        "title": "New graduate members",
+        "summary": "Welcome to Denis Bernard and Constantino Msigwa!",
+        "member_ids": [
+            "denis-bernard",
+            "constantino-msigwa"
+        ],
+        "publication_ids": [],
+        "project_ids": [],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [],
+        "image": null,
+        "url": "/members/graduate/"
+    },
+    {
+        "id": "news-2021-02-bachelors",
+        "date": "2021-02",
+        "category": "graduation",
+        "title": "Undergraduate degree completions",
+        "summary": "Seungwoo Baek and Isu Jeong completed their bachelor's degrees. Seungwoo Baek began graduate studies at Gwangju Institute of Science and Technology.",
+        "member_ids": [
+            "seungwoo-baek",
+            "isu-jeong"
+        ],
+        "publication_ids": [],
+        "project_ids": [],
+        "award_ids": [],
+        "album_ids": [],
+        "organization_ids": [
+            "schu"
+        ],
+        "image": null,
+        "url": "/members/alumni/"
     }
 ]

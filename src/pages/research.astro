@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import ResearchOverview from "../components/ResearchOverview.astro";
 
 import researchDetails from "../data/research-details.json";
 import { getPublication, type Publication } from "../utils/publications";
@@ -35,15 +36,6 @@ interface ResearchAreaDetail {
 }
 
 const researchAreas: ResearchAreaDetail[] = researchDetails;
-
-const overviewDescriptions: Record<string, string> = {
-    "computer-vision":
-        "Multimodal perception, 3D geometry, and visual representation learning.",
-    "robotics":
-        "Embodied AI, autonomous robotic systems, and embedded AI.",
-    "ai-applications":
-        "Environmental AI, medical AI, and human-centered computing."
-};
 
 
 const pageTitle = "Research";
@@ -183,41 +175,7 @@ function resolvePublications(references: RelatedPublication[] = []) {
             id="overview"
             aria-label="Research overview"
         >
-            <div class="grid grid-3 research-overview-grid">
-
-                {researchAreas.map(area => {
-                    const image = area.groups[0];
-
-                    return (
-                        <article class="card research-overview-card">
-                            {image && (
-                                <img
-                                    class="research-overview-image"
-                                    src={image.image}
-                                    alt={image.image_alt}
-                                    width={image.image_width}
-                                    height={image.image_height}
-                                    decoding="async"
-                                />
-                            )}
-
-                            <h2>{area.title}</h2>
-
-                            <p>{overviewDescriptions[area.id] ?? area.description}</p>
-
-                            <a
-                                class="research-overview-link"
-                                data-research-area={area.id}
-                                href={`#${area.id}`}
-                                aria-label={`Explore ${area.title} research`}
-                            >
-                                Explore research →
-                            </a>
-                        </article>
-                    );
-                })}
-
-            </div>
+            <ResearchOverview withinResearch />
         </section>
 
         {researchAreas.map(area => (
@@ -613,41 +571,6 @@ function resolvePublications(references: RelatedPublication[] = []) {
 
     .research-area[hidden] {
         display: none;
-    }
-
-    .research-overview-card {
-        display: flex;
-        flex-direction: column;
-        border-top: 3px solid var(--color-primary, #183153);
-    }
-
-    .research-overview-image {
-        display: block;
-        width: 100%;
-        height: auto;
-        aspect-ratio: 16 / 9;
-        object-fit: cover;
-        border-radius: var(--radius-md, 8px);
-        margin-bottom: var(--space-4, 1rem);
-    }
-
-    .research-overview-card h2 {
-        margin: 0 0 var(--space-2, 0.5rem);
-        font-size: var(--font-size-xl, 1.25rem);
-    }
-
-    .research-overview-card p {
-        margin: 0 0 var(--space-4, 1rem);
-        color: var(--color-muted, #64748b);
-        line-height: 1.65;
-    }
-
-    .research-overview-link {
-        margin-top: auto;
-        padding-top: var(--space-2, 0.5rem);
-        font-size: var(--font-size-sm, 0.875rem);
-        font-weight: 500;
-        color: var(--color-accent, #2563eb);
     }
 
     .research-area-heading {

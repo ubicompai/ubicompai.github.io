@@ -1,0 +1,93 @@
+---
+import researchAreas from "../data/research-details.json";
+
+interface Props {
+    withinResearch?: boolean;
+}
+
+const { withinResearch = false } = Astro.props;
+const Heading = withinResearch ? "h2" : "h3";
+
+// Shared concise descriptions for Home and the Research Overview.
+const overviewDescriptions: Record<string, string> = {
+    "computer-vision":
+        "Multimodal perception, 3D geometry, and visual representation learning.",
+    "robotics":
+        "Embodied AI, autonomous robotic systems, and embedded AI.",
+    "ai-applications":
+        "Environmental AI, medical AI, and human-centered computing."
+};
+---
+
+<div class="grid grid-3 research-overview-grid">
+
+    {researchAreas.map(area => {
+        const image = area.groups[0];
+
+        return (
+            <article class="card research-overview-card">
+                {image && (
+                    <img
+                        class="research-overview-image"
+                        src={image.image}
+                        alt={image.image_alt}
+                        width={image.image_width}
+                        height={image.image_height}
+                        decoding="async"
+                    />
+                )}
+
+                <Heading>{area.title}</Heading>
+
+                <p>{overviewDescriptions[area.id] ?? area.description}</p>
+
+                <a
+                    class="research-overview-link"
+                    data-research-area={area.id}
+                    href={withinResearch ? `#${area.id}` : `/research/?area=${encodeURIComponent(area.id)}`}
+                    aria-label={`Explore ${area.title} research`}
+                >
+                    Explore research →
+                </a>
+            </article>
+        );
+    })}
+
+</div>
+
+<style>
+    .research-overview-card {
+        display: flex;
+        flex-direction: column;
+        border-top: 3px solid var(--color-primary, #183153);
+    }
+
+    .research-overview-image {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        border-radius: var(--radius-md, 8px);
+        margin-bottom: var(--space-4, 1rem);
+    }
+
+    .research-overview-card h2,
+    .research-overview-card h3 {
+        margin: 0 0 var(--space-2, 0.5rem);
+        font-size: var(--font-size-xl, 1.25rem);
+    }
+
+    .research-overview-card p {
+        margin: 0 0 var(--space-4, 1rem);
+        color: var(--color-muted, #64748b);
+        line-height: 1.65;
+    }
+
+    .research-overview-link {
+        margin-top: auto;
+        padding-top: var(--space-2, 0.5rem);
+        font-size: var(--font-size-sm, 0.875rem);
+        font-weight: 500;
+    }
+</style>

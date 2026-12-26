@@ -1,4 +1,24 @@
 [
+   {
+        "id": "neurips-2026",
+        "title": "NeurIPS 2026",
+        "date": "2026-12-08",
+        "location": "Sydney, Australia",
+        "photos": [
+            {
+                "image": "/images/photos/neurips-2026.jpg",
+                "caption": "Constantino Msigwa, J. Yun",
+                "alt": "Lab group photograph at NeurIPS 2026 in Sydney",
+                "width": 1280,
+                "height": 960,
+                "photo_style": {
+                    "position": "90% 60%",
+                    "zoom": 1.2,
+                    "aspect_ratio": "16 / 9"
+                }
+            }
+        ]
+    },
     {
         "id": "kcc-2026",
         "title": "KCC 2026",
@@ -10,7 +30,12 @@
                 "caption": "N. Baek, S. Oh, Y. Kim, Y. Woo, H. Hwang, J. Yun, J. Choi, J. Kim, J. Seo",
                 "alt": "Lab group photograph at KCC 2026 in Jeju",
                 "width": 1280,
-                "height": 960
+                "height": 960,
+                "photo_style": {
+                    "position": "40% 60%",
+                    "zoom": 1.0,
+                    "aspect_ratio": "16 / 10"
+                }
             }
         ]
     },
@@ -29,7 +54,7 @@
             },
             {
                 "image": "/images/photos/schu-commencement-2025-08-02.jpg",
-                "caption": "M. An and J. Yun",
+                "caption": "Minji An and J. Yun",
                 "alt": "Two-person photograph at SCHU commencement in August 2025",
                 "width": 1177,
                 "height": 883
@@ -47,7 +72,12 @@
                 "caption": "H. Hwang, W. Lim, M. An, Y. Woo, J. Yun, J. Choi, J. Seok, J. Kim",
                 "alt": "Lab group photograph at KCC 2025 in Jeju",
                 "width": 1280,
-                "height": 960
+                "height": 960,
+                "photo_style": {
+                    "position": "40% 70%",
+                    "zoom": 1.0,
+                    "aspect_ratio": "16 / 10"
+                }
             }
         ]
     },
@@ -62,7 +92,12 @@
                 "caption": "Colorlog team: Haneul Yeo, Sangah Han, J. Yun, Heesoo Song, Seohyeon Yim",
                 "alt": "Colorlog team group photograph at the SCHU Library",
                 "width": 1280,
-                "height": 960
+                "height": 960,
+                "photo_style": {
+                    "position": "50% 100%",
+                    "zoom": 1.0,
+                    "aspect_ratio": "16 / 10"
+                }
             }
         ]
     },
@@ -74,7 +109,7 @@
         "photos": [
             {
                 "image": "/images/photos/schu-commencement-2024-08-01.jpg",
-                "caption": "J. Yun, E. Ntambala, G. Ji, G. Msigwa",
+                "caption": "J. Yun, Ester Ntambala, Geonwoo Ji, Godwin Msigwa",
                 "alt": "Photograph at SCHU commencement in August 2024",
                 "width": 1280,
                 "height": 960
@@ -99,14 +134,24 @@
                 "caption": "S. Yim, I. Yu, S. Jeon, G. Ji, J. Yun, M. An, H. Choi",
                 "alt": "First lab group photograph at KCC 2024 in Jeju",
                 "width": 1280,
-                "height": 961
+                "height": 961,
+                "photo_style": {
+                    "position": "40% 60%",
+                    "zoom": 1.0,
+                    "aspect_ratio": "16 / 10"
+                }
             },
             {
                 "image": "/images/photos/kcc-2024-02.jpg",
                 "caption": "S. Yim, H. Choi, I. Yu, M. An, G. Ji, J. Yun, S. Jeon",
                 "alt": "Second lab group photograph at KCC 2024 in Jeju",
                 "width": 1280,
-                "height": 961
+                "height": 961,
+                "photo_style": {
+                    "position": "40% 100%",
+                    "zoom": 1.1,
+                    "aspect_ratio": "16 / 10"
+                }
             }
         ]
     },

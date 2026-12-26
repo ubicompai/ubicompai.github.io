@@ -78,3 +78,30 @@ export function getNewsByCategory(
         item => item.category === category
     );
 }
+// Format dates without inventing a day for month-only archive records.
+
+export function formatNewsDate(date: string): string {
+
+    const match = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(date);
+
+    if (!match) {
+        return date;
+    }
+
+    const [, year, month, day] = match;
+
+    const isoDate = `${year}-${month}-${day ?? "01"}`;
+    const parsed = new Date(`${isoDate}T00:00:00Z`);
+
+    if (Number.isNaN(parsed.getTime()) ||
+        parsed.toISOString().slice(0, 10) !== isoDate) {
+        return date;
+    }
+
+    return new Intl.DateTimeFormat("en-US", {
+        year: "numeric",
+        month: "short",
+        ...(day ? { day: "numeric" } : {}),
+        timeZone: "UTC"
+    }).format(parsed);
+}
